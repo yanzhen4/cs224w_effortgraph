@@ -1,0 +1,29 @@
+{
+  "clean_worktree_commit": "da06e17",
+  "metrics_check_before_copying_ignored_caches": 46,
+  "checks": {
+    "repro-results": {
+      "policies": [
+        "median",
+        "mean_agreement",
+        "single_cv"
+      ],
+      "exact_actions_and_cv_actions": true,
+      "exact_rewards_and_model_selection": true
+    },
+    "repro-results-cpu": {
+      "policies": [
+        "median",
+        "mean_agreement",
+        "single_cv"
+      ],
+      "exact_actions_and_cv_actions": true,
+      "exact_rewards_and_model_selection": true
+    }
+  },
+  "minilm_views_sha256": {
+    "original_cuda": "a4b04f9e99e8101d156877d00a773da61266632d72811a235db37392c1260646",
+    "rebuilt_cpu": "ce5b2923a07252dbd33cab0e2769a76c50f2072860ac7c88e31bb9759d51b88e"
+  },
+  "validation_trials": 0
+}

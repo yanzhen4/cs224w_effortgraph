@@ -29,10 +29,10 @@ def load_questions(ids):
     return [values[sample_id] for sample_id in ids]
 
 
-def load_views(ids):
+def load_views(ids, source=VIEW_FILE):
     from sol_features import QueryViews, lexical_features
 
-    with np.load(VIEW_FILE) as cached:
+    with np.load(source) as cached:
         assert list(cached['ids']) == ids
         assert cached['encoder_revision'].item() == REVISION
         body, choice, stats = (cached[field] for field in ('body', 'choice', 'choice_stats'))
@@ -40,12 +40,17 @@ def load_views(ids):
     return QueryViews(body, choice, stats, lexical)
 
 
-def encode(texts, model, tokenizer, device, torch):
+def encode(texts, model, tokenizer, device, torch, segment='all'):
     tokens = tokenizer(texts, add_special_tokens=False, truncation=False, verbose=False)['input_ids']
     spans = []
     sizes = []
     for sequence in tokens:
-        windows = [sequence[j:j + WINDOW] for j in range(0, len(sequence), WINDOW)] or [[]]
+        if segment == 'head':
+            windows = [sequence[:WINDOW]]
+        elif segment == 'tail':
+            windows = [sequence[-WINDOW:]]
+        else:
+            windows = [sequence[j:j + WINDOW] for j in range(0, len(sequence), WINDOW)] or [[]]
         sizes.append([max(len(window), 1) for window in windows])
         spans.extend({'input_ids': [tokenizer.cls_token_id, *window, tokenizer.sep_token_id]}
                      for window in windows)

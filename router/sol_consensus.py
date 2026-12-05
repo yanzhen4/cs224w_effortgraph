@@ -83,7 +83,7 @@ def groups(rule_names):
 
 
 def fit(args):
-    split = exp.load_split(with_views=True, with_signal=True)
+    split = exp.load_split(with_views=True, with_signal=True, view_file=args.views)
     families = ABLATION if args.ablation else FAMILIES
     stage = 'consensus_ablation' if args.ablation else 'consensus'
     all_groups = groups(('median',) if args.ablation else RULES)
@@ -132,6 +132,7 @@ def fit(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=exp.OUTPUT)
+    parser.add_argument('--views', type=Path, default=exp.VIEW_FILE)
     parser.add_argument('--ablation', action='store_true')
     fit(parser.parse_args())
 

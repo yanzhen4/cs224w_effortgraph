@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-05T10:11:51.838916+00:00",
-  "current_branch": "T · 96-repeat nested robustness with fixed quality and cost",
+  "updated_utc": "2026-12-05T10:25:59.980718+00:00",
+  "current_branch": "T · expanded nested CV running; validation results locked",
   "target_composite": 0.3,
   "completed_experiments": [
     {
@@ -105,8 +105,28 @@
       "train_cv_candidates": 16
     },
     {
+      "stage": "analysis_domain_transfer",
+      "artifact": "analysis_domain_transfer.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_graph_null",
+      "artifact": "analysis_graph_null.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_reproducibility",
+      "artifact": "analysis_reproducibility.json",
+      "validation_trials": 0
+    },
+    {
       "stage": "analysis_sample_size",
       "artifact": "analysis_sample_size.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_segment_graph",
+      "artifact": "analysis_segment_graph.json",
       "validation_trials": 0
     },
     {
@@ -122,6 +142,11 @@
     {
       "stage": "analysis_stability_task_blocked",
       "artifact": "analysis_stability_task_blocked.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_task_transfer",
+      "artifact": "analysis_task_transfer.json",
       "validation_trials": 0
     },
     {

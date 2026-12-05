@@ -7,6 +7,7 @@ import numpy as np
 
 import sol_experiment as exp
 from sol_audit import read_trials
+from sol_views import load_questions
 
 
 def training_variation(split):
@@ -148,6 +149,35 @@ def paired_interval(diff, groups, draws=20000):
                                                                      interval.tolist()))}
 
 
+def text_overlap(split):
+    def normalized(row):
+        question, options = row
+        return (' '.join(question.casefold().split()), tuple(' '.join(o.casefold().split()) for o in options))
+
+    train = set(map(normalized, load_questions(split.train_ids)))
+    valid = list(map(normalized, load_questions(split.valid_ids)))
+    nearest = exp.similarity(split.valid, split.train).max(axis=1)
+    return {'exact_question_and_options_matches': sum(row in train for row in valid),
+            'minilm_cosine_above_095': int((nearest > 0.95).sum()),
+            'nearest_cosine_quantiles': dict(zip(('p50', 'p90', 'p99', 'max'),
+                                                  np.quantile(nearest, (0.5, 0.9, 0.99, 1)).tolist()))}
+
+
+def slate_oracles(split):
+    norm = split.train_y.normalizer()
+    train = exp.reward_cube(split.train_y, norm).mean(axis=0)
+    valid = exp.reward_cube(split.valid_y, norm)
+    rank = np.argsort(-train, axis=0, kind='stable')
+    result = {}
+    for count in (1, 2, 3, 9):
+        allowed = rank[:count]
+        scores = np.column_stack([valid[:, allowed[:, j], j].max(axis=1) for j in range(len(exp.SETTINGS))])
+        result[str(count)] = {'metrics': exp.metrics(scores),
+                              'allowed': {name: [exp.ACTION_NAMES[i] for i in allowed[:, j]]
+                                          for j, name in enumerate(exp.SETTINGS)}}
+    return result
+
+
 def validation_diagnostics(split, trials):
     refs = exp.references(split)
     policies = {name: np.array(refs[name]['picks']) for name in ('fixed per setting (training selected)',
@@ -160,6 +190,7 @@ def validation_diagnostics(split, trials):
     for stage, name in [('structure', 'structured_split'), ('structure', 'structured_split_no_semantic'),
                         ('views', 'body_graph'), ('views', 'views_ablation'),
                         ('signal', 'confidence_graph'), ('signal', 'confidence_ablation'),
+                        ('retrieval', 'retrieval_topic'), ('retrieval', 'retrieval_ablation'),
                         ('consensus', 'median'), ('consensus_ablation', 'median')]:
         if stage in trials:
             policies[stage + '/' + name] = np.array(trials[stage]['results'][name]['picks'])
@@ -169,12 +200,17 @@ def validation_diagnostics(split, trials):
     fixed = values['fixed per setting (training selected)']
     deltas = {name: paired_interval(rewards - fixed, split.valid.dataset) for name, rewards in values.items()}
     pairs = [('views/body_graph', 'views/views_ablation'), ('structure/structured_split', 'structure/structured_split_no_semantic'),
-             ('signal/confidence_graph', 'signal/confidence_ablation'), ('consensus/median', 'consensus_ablation/median')]
+             ('signal/confidence_graph', 'signal/confidence_ablation'), ('consensus/median', 'consensus_ablation/median'),
+             ('retrieval/retrieval_topic', 'retrieval/retrieval_ablation')]
     graph = {a: paired_interval(values[a] - values[b], split.valid.dataset)
              for a, b in pairs if a in values and b in values}
+    pair = 'consensus/median', 'retrieval/retrieval_ablation'
+    simpler = paired_interval(values[pair[0]] - values[pair[1]], split.valid.dataset) if all(k in values for k in pair) else None
     return {'per_dataset_and_action': rows, 'paired_vs_fixed_per_setting': deltas, 'graph_ablation': graph,
+            'consensus_vs_simple_structure': simpler,
             'best_validation': '/'.join(best_val[:2]), 'best_train_cv': '/'.join(best_cv[:2]),
-            'bootstrap_strata': 'dataset', 'bootstrap_replicates': 20000}
+            'bootstrap_strata': 'dataset', 'bootstrap_replicates': 20000, 'question_text_overlap': text_overlap(split),
+            'oracle_within_train_ranked_slates': slate_oracles(split)}
 
 
 def main():

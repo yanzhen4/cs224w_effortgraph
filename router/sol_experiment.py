@@ -62,7 +62,7 @@ class Split:
     valid_y: Outcomes
 
 
-def load_split(with_views=False, with_signal=False, with_retrieval=False):
+def load_split(with_views=False, with_signal=False, with_retrieval=False, view_file=VIEW_FILE):
     manifest = json.loads(MANIFEST.read_text())
     assert [tuple(c) for c in manifest['configs']] == data.CONFIGS
     assert tuple(manifest['settings']) == SETTINGS
@@ -80,7 +80,7 @@ def load_split(with_views=False, with_signal=False, with_retrieval=False):
     index = {sample_id: row for row, sample_id in enumerate(table.ids)}
     selected = np.array([index[q] for q in train_ids + valid_ids])
     subtype, style = load_question_features(train_ids + valid_ids)
-    views = load_views(train_ids + valid_ids) if with_views else None
+    views = load_views(train_ids + valid_ids, view_file) if with_views else None
     signal = load_signal(train_ids + valid_ids) if with_signal else None
     retrieval = load_embeddings(train_ids + valid_ids) if with_retrieval else None
     features = Features(table.dataset[selected], table.group[selected], query[selected], subtype, style,

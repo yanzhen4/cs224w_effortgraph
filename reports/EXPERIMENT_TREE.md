@@ -26,7 +26,11 @@
 ├── Q. 基于配对差值不确定度的图切换（0.27119，回退）
 ├── R. 动作胜负的折外图概率模型（0.27105，保留对照）
 ├── S. 谱图坐标回归（仅训练 CV，回退）
-└── T. 96 次扩展嵌套 CV，检验仅动态均衡设置（进行中）
+├── T. 96 次扩展嵌套 CV，检验仅动态均衡设置（进行中）
+├── U. 同任务随机换边（题干图均衡增益小且可测）
+├── V. 任务节点跨组传递（125 种整任务留出，回退）
+├── W. 长题题头、题尾与双视图（检查截断，回退）
+└── X. 整数据集留出（图和结构策略均回退到固定动作）
 ```
 
 ## 0. 已有 GNN + MLP head
@@ -35,6 +39,9 @@
 
 ```sh
 /home/ubuntu/CS224W/.venvs/effortgraph/bin/python router/evaluate_graph_checkpoints.py
+../.venvs/effortgraph/bin/python reports/plot_graph_checkpoints.py \
+  --source runs/router/sol_3h_20261205/prior_gnn_checkpoints.json \
+  --svg runs/router/sol_3h_20261205/prior_gnn_curves.svg
 ```
 
 完整 [GNN 末轮结果](../runs/router/sol_3h_20261205/prior_gnn_summary.json) 和 [120 个快照预测与曲线数据](../runs/router/sol_3h_20261205/prior_gnn_checkpoints.json) 已从 L4 同步。 [更新的验证曲线](../runs/router/sol_3h_20261205/prior_gnn_curves.svg)
@@ -279,3 +286,23 @@ done
 ```
 
 [检索编码器](../runs/router/sol_3h_20261205/retrieval.json) · [配对切换](../runs/router/sol_3h_20261205/paired_gate.json) · [成对胜负](../runs/router/sol_3h_20261205/dueling.json) · [训练谱诊断](../runs/router/sol_3h_20261205/analysis_spectral_cv.json)
+
+## U–X. 训练图信号与外推边界
+
+| 诊断 | 结果 | 决策 |
+|---|---|---|
+| U. 同任务内打乱题干边的训练节点对应关系，1023 次 | 保持配对的均衡增益 +0.00095，打乱后均值 -0.00074，单侧置换尾部比例 0.0303 | 保留弱图信号证据 |
+| V. 任务名图，穷举 125 个三任务留出组合 | 固定策略 0.26875，任务图 0.26673，按数据集中心化后 0.26821 | 回退到固定动作 |
+| W. 只编码题头、只编码题尾、双视图 | 训练 CV 最优 0.26860，去除分段边的最优 0.26821，已有结构策略 0.27159 | 停止该支 |
+| X. 训练集内整数据集留出 | 图和结构策略对三个留出数据集均选择同一组固定动作，汇总综合 0.27387 | 保留为外推对照 |
+
+训练与验证共有两对题的原始 MiniLM 最近余弦大于 0.95，题干和选项的规范化全文匹配数为零。一对 LiveBench 数学题的原始向量余弦为 1.00000，题尾视图可区分这两题。U–X 的固定验证集试验数为零。
+
+```sh
+../.venvs/effortgraph/bin/python router/sol_graph_null.py --draws 1023 --workers 1
+../.venvs/effortgraph/bin/python router/sol_task_transfer.py
+../.venvs/effortgraph/bin/python router/sol_segment_graph.py --extract
+../.venvs/effortgraph/bin/python router/sol_domain_transfer.py
+```
+
+[置换](../runs/router/sol_3h_20261205/analysis_graph_null.json) · [任务图](../runs/router/sol_3h_20261205/analysis_task_transfer.json) · [分段](../runs/router/sol_3h_20261205/analysis_segment_graph.json) · [整数据集留出](../runs/router/sol_3h_20261205/analysis_domain_transfer.json)
