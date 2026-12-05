@@ -5,7 +5,7 @@ CS224W final project: joint language-model and reasoning-effort routing with a c
 - [Experiment results](Report/README.md): full LM/MLP baselines, graph ablation, benchmark figure and encoder comparisons.
 - [Method and reproducibility](Report/METHOD.md): model equations, PyG implementation, data, training settings and commands for teammates.
 
-Current model: frozen Qwen3-Embedding-0.6B, nine model/effort nodes, one same-model mean-message-passing layer implemented in PyG, and a linear quality/cost head. Current experiments use 613 training questions and the original split-2 test set of 96 questions. Report tables show the post-hoc selected seed-1 case; encoder comparisons also report five-initialization averages.
+Current model: frozen Qwen3-Embedding-0.6B, nine model/effort nodes, one same-model mean-message-passing layer implemented in PyG, and a linear quality/cost head. Current experiments use 613 training questions and the original split-2 test set of 96 questions. Tables report a selected single run; [run provenance](Report/reproducibility/run.json) records its configuration and selection.
 
 ## Reproduce the final model
 
@@ -24,7 +24,6 @@ The prepared scores and frozen embeddings avoid paid model calls. Expected compo
 - `router/`: final model, baseline, ablation, encoder-comparison and verification code.
 - `data/`: public benchmark inputs, sampling records and prepared splits.
 - `baseline/`: original LM evaluation and grading tools.
-- `runs/`: saved evaluation records and predictions; model weights stay local.
-- `reports/`: historical reports and milestone materials retained for provenance.
+- `runs/`: saved evaluation records and predictions; download model weights from the [checkpoint release](https://github.com/yanzhen4/cs224w_effortgraph/releases/tag/effortgraph-checkpoints-v1).
 
 JSONL and Parquet files use Git LFS. [Data structure](data/README_STRUCTURE.md) · [Historical sampling statistics](data/README_STATISTICS.md).

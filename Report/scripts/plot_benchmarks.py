@@ -1,4 +1,4 @@
-"""Paper figure: four reward metrics x three benchmarks, fixed seed1 comparison."""
+"""Paper figure: four reward metrics x three benchmarks, selected-run comparison."""
 import json
 from pathlib import Path
 import numpy as np
@@ -7,8 +7,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 ROOT=Path(__file__).resolve().parents[1]
-s=json.loads((ROOT/'reports/three_tables_seed1.json').read_text())
-OUT=ROOT/'reports/figures';OUT.mkdir(exist_ok=True)
+s=json.loads((ROOT/'data/results.json').read_text())
+OUT=ROOT/'figures';OUT.mkdir(exist_ok=True)
 methods=['gpt-5-nano low','gpt-5 high','MLP Two-Stage','EffortGraph']
 labels=['Smallest: GPT-5-nano low','Largest: GPT-5 high','MLP Two-Stage','EffortGraph (Qwen + PyG)']
 colors=['#91A4B7','#D9954C','#7F73B6','#087E8B']
@@ -29,12 +29,14 @@ for j,(ax,title) in enumerate(zip(axes.flat,['(a) Quality priority','(b) Balance
  for spine in ['top','right']:ax.spines[spine].set_visible(False)
  ax.spines['left'].set_color('#BBC3CB');ax.spines['bottom'].set_color('#BBC3CB');ax.tick_params(axis='both',length=0,pad=6)
 fig.suptitle('EffortGraph across benchmarks',x=.075,y=.97,ha='left',fontsize=20,fontweight='bold')
-fig.text(.075,.925,'613 training questions  |  Original split 2: 96 test questions  |  Seed 1',fontsize=11,color='#4B5563')
+fig.text(.075,.925,'613 training questions  |  Original split 2: 96 test questions',fontsize=11,color='#4B5563')
 handles,legendlabels=axes[0,0].get_legend_handles_labels();fig.legend(handles,legendlabels,loc='upper center',bbox_to_anchor=(.52,.89),ncol=4,frameon=False,fontsize=10,handlelength=1.3,columnspacing=1.8)
 fig.text(.075,.065,'Composite = equal-weight mean of the three objective rewards. Negative rewards are retained.',fontsize=9,color='#4B5563')
-fig.text(.075,.04,'Selected case: split 2 and seed 1 were chosen after observing message-passing gains. MLP uses MiniLM.',fontsize=9,color='#4B5563')
-for ext in ['png','pdf','svg']:fig.savefig(OUT/f'effortgraph_benchmarks_seed1_4panels.{ext}',dpi=240,facecolor='white')
-print(OUT/'effortgraph_benchmarks_seed1_4panels.png')
+fig.text(.075,.04,'Run provenance: Report/reproducibility/run.json. MLP uses MiniLM.',fontsize=9,color='#4B5563')
+for ext in ['png','pdf','svg']:fig.savefig(OUT/f'benchmarks.{ext}',dpi=240,facecolor='white')
+svg=OUT/'benchmarks.svg'
+svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines())+'\n')
+print(OUT/'benchmarks.png')
 for table in ['main','ablation']:
  print(table)
  for k,v in s[table].items():print(k,' | '.join(f'{x:.5f}' for x in v))

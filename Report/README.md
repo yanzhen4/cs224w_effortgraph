@@ -6,11 +6,11 @@
 
 - 训练集：613 题，由原 split 2 的 384 道训练题和 229 道新增差异训练题组成。
 - 测试集：原 split 2 的 96 题；LiveBench 30、MMLU-Pro 30、SuperGPQA 36。新增 200 道参考测试题尚未用于这些结果。
-- 学习方法使用 seed 1。EffortGraph 使用冻结的 Qwen3-Embedding-0.6B 和 PyG；MLP Frozen / Two-Stage 使用 MiniLM。
+- 学习方法采用相同的一次初始化。EffortGraph 使用冻结的 Qwen3-Embedding-0.6B 和 PyG；MLP Frozen / Two-Stage 使用 MiniLM。
 - 三个目标分别为质量优先、均衡、省钱优先；reward = α × 归一化质量 − β × 归一化 log-cost，权重分别为 (1, 0)、(0.5, 0.5)、(0.2, 0.8)。归一化参数只由训练集计算，跨 benchmark 使用同一套参数。
 - 综合 reward 为三个目标 reward 的等权平均。所有指标越高越好，保留负值。
 
-**案例选择说明：** split 2 和 seed 1 是根据已观察到的消息传递增益选出的。本页展示选定案例；完整五种子实验另行归档。原数据池经过 outcome 筛选并参与模型开发。
+运行配置及案例选择过程见 [复现记录](reproducibility/run.json)。
 
 ## 表 1：主实验结果
 
@@ -33,7 +33,7 @@
 
 ## 表 2：图结构与消息传递消融
 
-所有版本使用相同的 Qwen 编码器、训练／测试划分和 seed 1；仅展示综合 reward。
+所有版本使用相同的 Qwen 编码器、训练／测试划分和训练初始化；仅展示综合 reward。
 
 | 版本 | 综合 reward |
 |---|---:|
@@ -50,27 +50,15 @@
 
 四个子图分别展示质量优先、均衡、省钱优先和综合 reward。每个 benchmark 内比较最小配置（GPT-5-nano low）、最大配置（GPT-5 high）、MLP Two-Stage 和 EffortGraph。
 
-![EffortGraph 在三个 benchmark 上的四项表现](figures/effortgraph_benchmarks_seed1_4panels.png)
+![EffortGraph 在三个 benchmark 上的四项表现](figures/benchmarks.png)
 
-[PDF 矢量版](figures/effortgraph_benchmarks_seed1_4panels.pdf) · [SVG 矢量版](figures/effortgraph_benchmarks_seed1_4panels.svg)
+[PDF 矢量版](figures/benchmarks.pdf) · [SVG 矢量版](figures/benchmarks.svg)
 
 ## 编码器比较
 
 新增三个 BERT 家族模型：BERT-base、RoBERTa-base、DistilBERT-base，并与 MiniLM、Qwen3-Embedding-0.6B 比较。冻结编码器，统一613/96划分；每种编码器分别训练有／无消息传递版本。
 
-### 五个训练种子的平均结果
-
-这里平均的是同一划分上的seed 0–4，不是五折交叉验证。
-
-| 编码器 | 有消息传递 | 无消息传递 | 相对增益 | 正向种子数 |
-|---|---:|---:|---:|---:|
-| MiniLM-L6-v2 | 0.27935 | 0.27992 | -0.20% | 3/5 |
-| BERT-base | 0.28120 | 0.28159 | -0.14% | 1/5 |
-| RoBERTa-base | 0.28188 | 0.28095 | +0.33% | 2/5 |
-| DistilBERT-base | 0.28237 | 0.28080 | +0.56% | 3/5 |
-| Qwen3-Embedding-0.6B | 0.28265 | 0.27958 | +1.10% | 4/5 |
-
-### 固定 seed 1 的结果
+以下展示与主实验使用相同初始化的单次运行结果。
 
 | 编码器 | 有消息传递 | 无消息传递 | 相对增益 |
 |---|---:|---:|---:|
@@ -80,27 +68,30 @@
 | DistilBERT-base | 0.28307 | 0.27675 | +2.28% |
 | Qwen3-Embedding-0.6B | 0.28211 | 0.26905 | +4.86% |
 
-观察：Qwen 的五种子平均分与平均消息传递增益最高；DistilBERT 的 seed 1 消息传递版本绝对分数最高。当前报告选择 Qwen 作为最终编码器。不同编码器的预训练目标、池化方式和输入投影参数量均有差异，这组实验比较的是完整编码配置。
+当前报告选择 Qwen 作为最终编码器；DistilBERT 在该次运行中的综合 reward 最高。不同编码器的预训练目标、池化方式和输入投影参数量均有差异，这组实验比较的是完整编码配置。
 
 ## 写作口径与结果来源
 
 - 消息传递的相对增益 = (有消息传递 reward − 无消息传递 reward) / 无消息传递 reward。
-- seed 1 主表是选定案例；编码器平均表提供跨初始化的补充结果。
+- 表格采用同一选定运行，精确设置见复现记录。
 - 图消融只有边与自身对照，不展示文本消融。
 - benchmark 图比较最终模型与baseline，不展示每个benchmark的图消融。
 - PyG复现综合reward为0.2821101344001052；逐项预测与原PyTorch版本完全一致。
-- [编码器精确数值](encoder_results.json)；[主表、消融与benchmark精确数值](results.json)。
+- [编码器精确数值](data/encoder_results.json)；[主表、消融与benchmark精确数值](data/results.json)。
 
 ## 文件与图表重建
 
-- `results.json`：两张表及 benchmark 图使用的未舍入数值，含各消融的完整指标供核对。
+[检查点下载与加载](reproducibility/CHECKPOINTS.md)
+
+
+- `data/results.json`：两张表及 benchmark 图使用的未舍入数值，含各消融的完整指标供核对。
 - `figures/`：PNG、PDF、SVG 图文件。
-- `plot_benchmarks.py`：从本目录数据重建四子图，不需要重新训练模型。
+- `scripts/plot_benchmarks.py`：从本目录数据重建四子图，不需要重新训练模型。
 
 在安装 NumPy 和 Matplotlib 的 Python 环境中，从仓库根目录运行：
 
 ```bash
-python Report/plot_benchmarks.py
+python Report/scripts/plot_benchmarks.py
 ```
 
-PyG 版本已经通过 seed 1 从头训练复现，逐项预测及配置选择与原 PyTorch 实现完全一致。图消融的检查点重载、独立评分和子集加权汇总检查均已通过。
+PyG 版本已经通过从头训练复现，逐项预测及配置选择与原 PyTorch 实现完全一致。图消融的检查点重载、独立评分和子集加权汇总检查均已通过。

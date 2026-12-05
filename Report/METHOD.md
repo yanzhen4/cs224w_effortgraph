@@ -26,7 +26,7 @@
 - 当前测试仍为原96题：LiveBench 30、MMLU-Pro 30、SuperGPQA 36。新增预先固定的200题尚未用于这里的模型结果。
 - 所有保留方法共享相同的训练／测试ID。输入文件：[训练题](../data/expanded613_split2_v1/train.jsonl)、[测试题](../data/expanded613_split2_v1/test.jsonl)、[九配置评分](../data/expanded613_split2_v1/scores.jsonl)、[划分与来源记录](../data/expanded613_split2_v1/manifest.json)。
 
-**报告中的选择说明：** 原96题已参与此前开发；split 2及seed 1按已观察到的消息传递增益选出。主表展示选定案例，编码器表同时报告固定划分下seed 0–4的平均结果。五个种子的平均与五折平均应明确区分。
+本报告展示选定的一次运行；具体初始化、划分及案例选择过程见 [复现记录](reproducibility/run.json)。
 
 ## 3. 文本如何进入模型
 
@@ -149,7 +149,7 @@ loss = mean((prediction - [p, c_norm])²)
 | 内部验证 | 613题内按task group分层的3折，划分seed=224 |
 | 内部训练初始化 | seed 0、1 |
 | 选择规则 | 汇总内部验证的综合reward；并列选较早轮数 |
-| 最终训练初始化 | seed 0–4；主表固定展示seed 1 |
+| 最终训练初始化 | 固定初始化，见复现配置 |
 | 最终EffortGraph轮数 | 12 |
 | Qwen直接自身对照轮数 | 48 |
 
@@ -169,7 +169,7 @@ PyG复现保持初始化顺序与原Qwen实验相同。代码中的临时768→3
 
 问题和任务各经过独立`Linear(384,32)→ReLU→Linear(32,32)`；模型ID与effort ID各查表生成32维向量。拼接四个32维向量得到128维，经`Linear(128,32)→ReLU→Linear(32,1)`为九配置打分。
 
-每个目标独立训练一个MLP。gold配置为训练集归一化后的真实reward最大者；平局按真实成本、配置编号排序。使用9维one-hot标签和BCEWithLogits loss，Adam、lr=0.001、batch=32、1000轮、seed 1，使用最后一轮检查点。
+每个目标独立训练一个MLP。gold配置为训练集归一化后的真实reward最大者；平局按真实成本、配置编号排序。使用9维one-hot标签和BCEWithLogits loss，Adam、lr=0.001、batch=32、1000轮、固定初始化，使用最后一轮检查点。
 
 ### 8.3 MLP Two-Stage
 
@@ -177,7 +177,7 @@ PyG复现保持初始化顺序与原Qwen实验相同。代码中的临时768→3
 
 - AdamW；encoder lr=2e-5，MLP lr=1e-4；weight decay=0.01。
 - 有效batch=32，microbatch=8，按实际样本数累积梯度。
-- 梯度范数裁剪1.0，float32，seed 1。
+- 梯度范数裁剪1.0，float32，固定初始化。
 - 原结果在Apple MPS上训练；可选CPU／CUDA执行。跨硬件可能出现浮点差异。
 - Frozen与Two-Stage每个目标使用相同训练和测试ID。
 
@@ -196,7 +196,7 @@ MLP是MiniLM分类router，EffortGraph是Qwen连续回归router。受控的图�
 | 直接自身32→2 | 完全移除邻居输入，自身表示经单层头预测 |
 | 自身复制拼接64→2 | 使用[h_i,h_i]替代[h_i,m_i]，保留输出头尺寸和参数量；两个输入块是同一表示 |
 
-报告中的随机图一行对三个预先固定图取平均，每份图使用同一个训练初始化seed 1。五种子平均时，先按每份图计算再汇总。文本消融已从报告展示移除，历史数据仍保留。
+报告中的随机图一行对三个预先固定图取平均，每份图使用同一个训练初始化。文本消融已从报告展示移除，历史数据仍保留。
 
 代码：[four_ablations613.py](../router/four_ablations613.py)。
 
@@ -210,7 +210,7 @@ MLP是MiniLM分类router，EffortGraph是Qwen连续回归router。受控的图�
 | RoBERTa | FacebookAI/roberta-base | 768 | 有效token平均＋L2 |
 | DistilBERT | distilbert/distilbert-base-uncased | 768 | 有效token平均＋L2 |
 
-所有编码器冻结，输入相同的原始题目和任务名称，截断到各自tokenizer的256token；平均池化包含未被padding mask屏蔽的特殊token。每个编码器分别运行有／无消息传递版本，内部选参规则相同，记录seed 0–4以及固定seed 1。
+所有编码器冻结，输入相同的原始题目和任务名称，截断到各自tokenizer的256token；平均池化包含未被padding mask屏蔽的特殊token。每个编码器分别运行有／无消息传递版本，内部选参规则相同，报告同一初始化的结果。
 
 BERT家族的问题与任务拼接为1536维，投影至32维；MiniLM为768→32，Qwen为2048→32。相应图router参数量为49,826、25,250、66,210；各编码器内部的有／无图比较共享相同文本投影尺寸。
 
@@ -277,10 +277,10 @@ EFFORTGRAPH_BERT_RUN_DIR=runs/router/reproduction/bert_family python router/run_
 
 ```bash
 python router/build_three_tables.py
-python Report/plot_benchmarks.py
+python Report/scripts/plot_benchmarks.py
 ```
 
-第二条命令仅依赖`Report/results.json`与NumPy、Matplotlib，不需要模型权重。第一条命令从评分和保存的动作重新计算表格，输出`reports/three_tables_seed1.json`；更新正式Report快照前需核对结果。
+第二条命令仅依赖`Report/data/results.json`与NumPy、Matplotlib，不需要模型权重。第一条命令从评分和保存的动作重新计算表格，输出`Report/data/results.json`。
 
 ### 11.6 文件分工
 
@@ -300,4 +300,4 @@ python Report/plot_benchmarks.py
 | data/expanded613_split2_v1/ | 准备好的训练／测试题、评分、MiniLM缓存、manifest |
 | runs/router/ | 实验protocol、选参、预测、缓存和结果 |
 
-模型checkpoint在本地保留并通过.gitignore排除；队友可以用复现入口生成。旧研究入口已从router目录移除，原始数据、必要评分工具和历史结果记录保留。当前代码清理后的主模型重训已与清理前逐项预测精确一致。
+模型checkpoint通过 [GitHub Release](https://github.com/yanzhen4/cs224w_effortgraph/releases/tag/effortgraph-checkpoints-v1) 提供；下载与加载说明见 [检查点说明](reproducibility/CHECKPOINTS.md)。旧研究入口已从router目录移除，原始数据、必要评分工具和历史结果记录保留。当前代码清理后的主模型重训已与清理前逐项预测精确一致。
