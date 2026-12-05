@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-05T10:55:46.631607+00:00",
-  "current_branch": "T / AA / AB · nested and initialization robustness",
+  "updated_utc": "2026-12-05T11:54:44.538432+00:00",
+  "current_branch": "Final reproducibility audit; all planned training complete",
   "target_composite": 0.3,
   "completed_experiments": [
     {
@@ -111,6 +111,21 @@
       "train_cv_candidates": 16
     },
     {
+      "stage": "analysis_cluster_generalization",
+      "artifact": "analysis_cluster_generalization.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_consensus_components_stratified",
+      "artifact": "analysis_consensus_components_stratified.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_consensus_components_task_blocked",
+      "artifact": "analysis_consensus_components_task_blocked.json",
+      "validation_trials": 0
+    },
+    {
       "stage": "analysis_dataset_selector",
       "artifact": "analysis_dataset_selector.json",
       "validation_trials": 0
@@ -121,8 +136,28 @@
       "validation_trials": 0
     },
     {
+      "stage": "analysis_finalists_stratified",
+      "artifact": "analysis_finalists_stratified.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_finalists_task_blocked",
+      "artifact": "analysis_finalists_task_blocked.json",
+      "validation_trials": 0
+    },
+    {
       "stage": "analysis_gnn_expected_regret_cv",
       "artifact": "analysis_gnn_expected_regret_cv.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_gnn_initializations",
+      "artifact": "analysis_gnn_initializations.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_gnn_topology",
+      "artifact": "analysis_gnn_topology.json",
       "validation_trials": 0
     },
     {
@@ -136,8 +171,18 @@
       "validation_trials": 0
     },
     {
+      "stage": "analysis_risk_coverage",
+      "artifact": "analysis_risk_coverage.json",
+      "validation_trials": 0
+    },
+    {
       "stage": "analysis_sample_size",
       "artifact": "analysis_sample_size.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_sample_size_task_blocked",
+      "artifact": "analysis_sample_size_task_blocked.json",
       "validation_trials": 0
     },
     {
@@ -148,6 +193,21 @@
     {
       "stage": "analysis_spectral_cv",
       "artifact": "analysis_spectral_cv.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_stability_extended_stratified",
+      "artifact": "analysis_stability_extended_stratified.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_stability_extended_task_blocked",
+      "artifact": "analysis_stability_extended_task_blocked.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_stability_groups",
+      "artifact": "analysis_stability_groups.json",
       "validation_trials": 0
     },
     {

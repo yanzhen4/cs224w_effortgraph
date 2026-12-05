@@ -1,0 +1,484 @@
+{
+  "validation_trials": 0,
+  "epoch": 20,
+  "margin": 0.015,
+  "fold_repeats": 2,
+  "planned_initializations": 12,
+  "completed_initializations": 12,
+  "only_balanced_is_adaptive": true,
+  "summary": {
+    "fixed": {
+      "reward": {
+        "quality": 0.7869377001115226,
+        "balanced": 0.1332414446060866,
+        "cost": -0.11941573145037941,
+        "composite": 0.2669211377557433
+      },
+      "paired_composite_gain": 0.0,
+      "sd_across_initializations": 0.0
+    },
+    "outcomes/outcome_edges": {
+      "reward": {
+        "quality": 0.7869377001115226,
+        "balanced": 0.14009160820252348,
+        "cost": -0.11941573145037941,
+        "composite": 0.26920452562122227
+      },
+      "paired_composite_gain": 0.0022833878654789502,
+      "sd_across_initializations": 0.0004983342744873077
+    },
+    "outcomes/self_only": {
+      "reward": {
+        "quality": 0.7869377001115226,
+        "balanced": 0.13541025780084257,
+        "cost": -0.11941573145037941,
+        "composite": 0.2676440754873286
+      },
+      "paired_composite_gain": 0.000722937731585313,
+      "sd_across_initializations": 0.001214113258937248
+    },
+    "expected_regret/outcome_edges": {
+      "reward": {
+        "quality": 0.7869377001115226,
+        "balanced": 0.1289199649865431,
+        "cost": -0.11941573145037941,
+        "composite": 0.26548064454922876
+      },
+      "paired_composite_gain": -0.0014404932065145055,
+      "sd_across_initializations": 0.0009377728058602274
+    },
+    "expected_regret/self_only": {
+      "reward": {
+        "quality": 0.7869377001115226,
+        "balanced": 0.12237793916256712,
+        "cost": -0.11941573145037941,
+        "composite": 0.2632999692745701
+      },
+      "paired_composite_gain": -0.00362116848117316,
+      "sd_across_initializations": 0.0012356680902226773
+    }
+  },
+  "replicates": [
+    {
+      "initialization": 0,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13324144460608664,
+          "cost": -0.11941573145037938,
+          "composite": 0.2669211377557433
+        },
+        "outcomes/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.1396371175740346,
+          "cost": -0.11941573145037938,
+          "composite": 0.26905302874505926
+        },
+        "outcomes/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13917915495580763,
+          "cost": -0.11941573145037938,
+          "composite": 0.2689003745389836
+        },
+        "expected_regret/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13305912006848977,
+          "cost": -0.11941573145037938,
+          "composite": 0.26686036290987764
+        },
+        "expected_regret/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.1270433444670939,
+          "cost": -0.11941573145037938,
+          "composite": 0.264855104376079
+        }
+      }
+    },
+    {
+      "initialization": 1,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13324144460608664,
+          "cost": -0.11941573145037938,
+          "composite": 0.2669211377557433
+        },
+        "outcomes/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13731541221421484,
+          "cost": -0.11941573145037938,
+          "composite": 0.2682791269584527
+        },
+        "outcomes/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13945150711051316,
+          "cost": -0.11941573145037938,
+          "composite": 0.2689911585905521
+        },
+        "expected_regret/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13396984670964232,
+          "cost": -0.11941573145037938,
+          "composite": 0.2671639384569285
+        },
+        "expected_regret/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.1245939032881102,
+          "cost": -0.11941573145037938,
+          "composite": 0.2640386239830845
+        }
+      }
+    },
+    {
+      "initialization": 2,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13324144460608664,
+          "cost": -0.11941573145037938,
+          "composite": 0.2669211377557433
+        },
+        "outcomes/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13880507646419324,
+          "cost": -0.11941573145037938,
+          "composite": 0.2687756817084455
+        },
+        "outcomes/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13389409588390092,
+          "cost": -0.11941573145037938,
+          "composite": 0.26713868818168135
+        },
+        "expected_regret/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.12328192151121244,
+          "cost": -0.11941573145037938,
+          "composite": 0.26360129672411853
+        },
+        "expected_regret/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.12323870752926085,
+          "cost": -0.11941573145037938,
+          "composite": 0.263586892063468
+        }
+      }
+    },
+    {
+      "initialization": 3,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13324144460608664,
+          "cost": -0.11941573145037938,
+          "composite": 0.2669211377557433
+        },
+        "outcomes/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.1389088092905666,
+          "cost": -0.11941573145037938,
+          "composite": 0.2688102593172366
+        },
+        "outcomes/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.1348625003624043,
+          "cost": -0.11941573145037938,
+          "composite": 0.26746148967451583
+        },
+        "expected_regret/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.12857768025814875,
+          "cost": -0.11941573145037938,
+          "composite": 0.26536654963976397
+        },
+        "expected_regret/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.1246753906802657,
+          "cost": -0.11941573145037938,
+          "composite": 0.2640657864471363
+        }
+      }
+    },
+    {
+      "initialization": 4,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13324144460608664,
+          "cost": -0.11941573145037938,
+          "composite": 0.2669211377557433
+        },
+        "outcomes/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.14197637172666253,
+          "cost": -0.11941573145037938,
+          "composite": 0.2698327801292686
+        },
+        "outcomes/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13539012607987264,
+          "cost": -0.11941573145037938,
+          "composite": 0.26763736491367196
+        },
+        "expected_regret/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.1292278655352804,
+          "cost": -0.11941573145037938,
+          "composite": 0.26558327806547455
+        },
+        "expected_regret/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.11888044170205471,
+          "cost": -0.11941573145037938,
+          "composite": 0.2621341367877326
+        }
+      }
+    },
+    {
+      "initialization": 5,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13324144460608664,
+          "cost": -0.11941573145037938,
+          "composite": 0.2669211377557433
+        },
+        "outcomes/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.14001856261051632,
+          "cost": -0.11941573145037938,
+          "composite": 0.26918017709055314
+        },
+        "outcomes/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.1324638361168094,
+          "cost": -0.11941573145037938,
+          "composite": 0.2666619349259842
+        },
+        "expected_regret/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.12935582491509293,
+          "cost": -0.11941573145037938,
+          "composite": 0.2656259311920787
+        },
+        "expected_regret/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.12405614381690047,
+          "cost": -0.11941573145037938,
+          "composite": 0.26385937082601457
+        }
+      }
+    },
+    {
+      "initialization": 6,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13324144460608664,
+          "cost": -0.11941573145037938,
+          "composite": 0.2669211377557433
+        },
+        "outcomes/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.1394502013376651,
+          "cost": -0.11941573145037938,
+          "composite": 0.2689907233329361
+        },
+        "outcomes/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13668749505194824,
+          "cost": -0.11941573145037938,
+          "composite": 0.2680698212376971
+        },
+        "expected_regret/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.12974345775260876,
+          "cost": -0.11941573145037938,
+          "composite": 0.26575514213791734
+        },
+        "expected_regret/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.12677956881431474,
+          "cost": -0.11941573145037938,
+          "composite": 0.26476717915848597
+        }
+      }
+    },
+    {
+      "initialization": 7,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13324144460608664,
+          "cost": -0.11941573145037938,
+          "composite": 0.2669211377557433
+        },
+        "outcomes/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.14009309273676396,
+          "cost": -0.11941573145037938,
+          "composite": 0.26920502046596906
+        },
+        "outcomes/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.1271283560006203,
+          "cost": -0.11941573145037938,
+          "composite": 0.2648834415539212
+        },
+        "expected_regret/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.12575181216782516,
+          "cost": -0.11941573145037938,
+          "composite": 0.26442459360965614
+        },
+        "expected_regret/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.11626502169333908,
+          "cost": -0.11941573145037938,
+          "composite": 0.26126233011816075
+        }
+      }
+    },
+    {
+      "initialization": 8,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13324144460608664,
+          "cost": -0.11941573145037938,
+          "composite": 0.2669211377557433
+        },
+        "outcomes/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.14052638820670754,
+          "cost": -0.11941573145037938,
+          "composite": 0.2693494522892836
+        },
+        "outcomes/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.14027216256696318,
+          "cost": -0.11941573145037938,
+          "composite": 0.2692647104093688
+        },
+        "expected_regret/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.1278017945561065,
+          "cost": -0.11941573145037938,
+          "composite": 0.2651079210724166
+        },
+        "expected_regret/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.12383475283782726,
+          "cost": -0.11941573145037938,
+          "composite": 0.2637855738329902
+        }
+      }
+    },
+    {
+      "initialization": 9,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13324144460608664,
+          "cost": -0.11941573145037938,
+          "composite": 0.2669211377557433
+        },
+        "outcomes/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.14229108804925983,
+          "cost": -0.11941573145037938,
+          "composite": 0.26993768557013437
+        },
+        "outcomes/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13274584391443087,
+          "cost": -0.11941573145037938,
+          "composite": 0.2667559375251914
+        },
+        "expected_regret/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.1289219500758942,
+          "cost": -0.11941573145037938,
+          "composite": 0.2654813062456791
+        },
+        "expected_regret/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.12094398606038714,
+          "cost": -0.11941573145037938,
+          "composite": 0.2628219849071768
+        }
+      }
+    },
+    {
+      "initialization": 10,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13324144460608664,
+          "cost": -0.11941573145037938,
+          "composite": 0.2669211377557433
+        },
+        "outcomes/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.14222770636448057,
+          "cost": -0.11941573145037938,
+          "composite": 0.2699165583418746
+        },
+        "outcomes/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13716641158597095,
+          "cost": -0.11941573145037938,
+          "composite": 0.2682294600823714
+        },
+        "expected_regret/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.1289502846448401,
+          "cost": -0.11941573145037938,
+          "composite": 0.26549075110199444
+        },
+        "expected_regret/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.12236491318466361,
+          "cost": -0.11941573145037938,
+          "composite": 0.2632956272819356
+        }
+      }
+    },
+    {
+      "initialization": 11,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13324144460608664,
+          "cost": -0.11941573145037938,
+          "composite": 0.2669211377557433
+        },
+        "outcomes/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.13984947185521626,
+          "cost": -0.11941573145037938,
+          "composite": 0.26912381350545317
+        },
+        "outcomes/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.1356816039808692,
+          "cost": -0.11941573145037938,
+          "composite": 0.2677345242140041
+        },
+        "expected_regret/outcome_edges": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.12839802164337602,
+          "cost": -0.11941573145037938,
+          "composite": 0.2653066634348397
+        },
+        "expected_regret/self_only": {
+          "quality": 0.7869377001115226,
+          "balanced": 0.11585909587658802,
+          "cost": -0.11941573145037938,
+          "composite": 0.2611270215125771
+        }
+      }
+    }
+  ],
+  "code_sha256": "f7fcc74da0d438e8b0e582340d8b41fa028a8eea8d6e82418a45a7a45257cb5f"
+}

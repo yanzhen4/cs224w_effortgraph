@@ -25,5 +25,30 @@
     "original_cuda": "a4b04f9e99e8101d156877d00a773da61266632d72811a235db37392c1260646",
     "rebuilt_cpu": "ce5b2923a07252dbd33cab0e2769a76c50f2072860ac7c88e31bb9759d51b88e"
   },
-  "validation_trials": 0
+  "validation_trials": 0,
+  "separate_cuda_signal_replay": {
+    "maximum_absolute_feature_difference": 0.0,
+    "query_count": 480,
+    "initial_elapsed_seconds": 39.355,
+    "replay_elapsed_seconds": 38.148,
+    "saved_routes_replayed_exactly": [
+      "consensus/median",
+      "consensus/mean_agreement",
+      "consensus/single_cv",
+      "consensus_ablation/median",
+      "dataset_selector/dataset_selector"
+    ]
+  },
+  "stdlib_score_table_audit": {
+    "policies": 47,
+    "references": 13,
+    "maximum_absolute_metric_difference": 1.6653345369377348e-16,
+    "matched_unique_score_rows": 4320,
+    "manifest_sha256": "e3bbefa4363d1acbab00f0042a3b59a8a9e33ad3a9f912773b9431da8e297048"
+  },
+  "dataset_selector_clean_replay": {
+    "commit": "492df11",
+    "metric_parity_for_saved_policies": 47,
+    "actions_and_fit_choices_exact": true
+  }
 }

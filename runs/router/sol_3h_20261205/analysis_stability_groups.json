@@ -1,0 +1,1943 @@
+{
+  "repeats": 96,
+  "validation_trials": 0,
+  "results": {
+    "stratified": {
+      "fixed": {
+        "all": {
+          "quality": 0.0,
+          "balanced": 0.0,
+          "cost": 0.0,
+          "composite": 0.0
+        },
+        "task_cluster_interval_95": {
+          "quality": [
+            0.0,
+            0.0
+          ],
+          "balanced": [
+            0.0,
+            0.0
+          ],
+          "cost": [
+            0.0,
+            0.0
+          ],
+          "composite": [
+            0.0,
+            0.0
+          ]
+        },
+        "by_task": {
+          "livebench/coding": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "livebench/data_analysis": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "livebench/instruction_following": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "livebench/math": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "livebench/reasoning": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "mmlu_pro/health": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "mmlu_pro/history": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "mmlu_pro/law": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "mmlu_pro/math": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "mmlu_pro/physics": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "supergpqa/Biology": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "supergpqa/Chemistry": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "supergpqa/Clinical Medicine": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "supergpqa/Mathematics": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "supergpqa/Physics": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          }
+        },
+        "by_dataset": {
+          "livebench": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "mmlu_pro": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "supergpqa": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          }
+        }
+      },
+      "cv_max": {
+        "all": {
+          "quality": -0.01075501253141447,
+          "balanced": 0.007845797743201752,
+          "cost": -0.0005730574235745616,
+          "composite": -0.0011607574039290932
+        },
+        "task_cluster_interval_95": {
+          "quality": [
+            -0.015428005242801296,
+            -0.006595372073145465
+          ],
+          "balanced": [
+            -0.009388640865154037,
+            0.02790486471264034
+          ],
+          "cost": [
+            -0.000949845849123142,
+            -0.0002235547554181705
+          ],
+          "composite": [
+            -0.007381140239329507,
+            0.005747933857611702
+          ]
+        },
+        "by_task": {
+          "livebench/coding": {
+            "quality": -0.019927536231884056,
+            "balanced": 0.016747722577445657,
+            "cost": -0.0025231832377717407,
+            "composite": -0.0019009989640700468
+          },
+          "livebench/data_analysis": {
+            "quality": -0.0022569444444444503,
+            "balanced": -0.00738110715364583,
+            "cost": -0.0002592619704861118,
+            "composite": -0.0032991045228587972
+          },
+          "livebench/instruction_following": {
+            "quality": -0.02356409143619792,
+            "balanced": 0.0009977711132812498,
+            "cost": 0.0,
+            "composite": -0.007522106774305557
+          },
+          "livebench/math": {
+            "quality": -0.006011801422309026,
+            "balanced": -0.005042015315972225,
+            "cost": -0.001044285373263889,
+            "composite": -0.00403270070384838
+          },
+          "livebench/reasoning": {
+            "quality": -0.0013020833333333333,
+            "balanced": -0.0029580662773437505,
+            "cost": -0.003293856114149307,
+            "composite": -0.0025180019082754637
+          },
+          "mmlu_pro/health": {
+            "quality": -0.0031702898550724635,
+            "balanced": 0.07221273159465577,
+            "cost": -0.0001761061639492754,
+            "composite": 0.022955445191878008
+          },
+          "mmlu_pro/history": {
+            "quality": -0.019531250000000003,
+            "balanced": -0.03508918048871528,
+            "cost": -0.00026612391145833334,
+            "composite": -0.018295518133391208
+          },
+          "mmlu_pro/law": {
+            "quality": -0.012586805555555554,
+            "balanced": -0.01609803940321181,
+            "cost": -8.777454166666666e-05,
+            "composite": -0.009590873166811344
+          },
+          "mmlu_pro/math": {
+            "quality": -0.00954861111111111,
+            "balanced": 0.13964911048611103,
+            "cost": 0.0,
+            "composite": 0.043366833124999976
+          },
+          "mmlu_pro/physics": {
+            "quality": -0.00390625,
+            "balanced": -0.02066923857291666,
+            "cost": 0.0,
+            "composite": -0.008191829524305553
+          },
+          "supergpqa/Biology": {
+            "quality": -0.029761904761904764,
+            "balanced": -0.0037675890212053574,
+            "cost": -0.0007982295282738099,
+            "composite": -0.011442574437127977
+          },
+          "supergpqa/Chemistry": {
+            "quality": -0.0029761904761904765,
+            "balanced": 0.008561900675223222,
+            "cost": -0.0004908671134672618,
+            "composite": 0.0016982810285218282
+          },
+          "supergpqa/Clinical Medicine": {
+            "quality": -0.015997023809523808,
+            "balanced": -0.013912503843749997,
+            "cost": -2.6864745907738098e-05,
+            "composite": -0.009978797466393848
+          },
+          "supergpqa/Mathematics": {
+            "quality": -0.005028735632183908,
+            "balanced": 0.00826499225323276,
+            "cost": 0.0,
+            "composite": 0.001078752207016284
+          },
+          "supergpqa/Physics": {
+            "quality": -0.005387931034482759,
+            "balanced": -0.011409804237068964,
+            "cost": 0.0,
+            "composite": -0.005599245090517241
+          }
+        },
+        "by_dataset": {
+          "livebench": {
+            "quality": -0.0105342136857493,
+            "balanced": 0.00033609744599089536,
+            "cost": -0.0014148814912464986,
+            "composite": -0.0038709992436683008
+          },
+          "mmlu_pro": {
+            "quality": -0.009803921568627449,
+            "balanced": 0.027629550211659665,
+            "cost": -0.00010541180374649861,
+            "composite": 0.005906738946428572
+          },
+          "supergpqa": {
+            "quality": -0.011737089201877934,
+            "balanced": -0.0024402037242517586,
+            "cost": -0.00025948534404342726,
+            "composite": -0.004812259423391039
+          }
+        }
+      },
+      "cv_paired_bound": {
+        "all": {
+          "quality": -0.0054797166299067985,
+          "balanced": 0.00762596261844846,
+          "cost": -0.000297532551178728,
+          "composite": 0.0006162378124543111
+        },
+        "task_cluster_interval_95": {
+          "quality": [
+            -0.007856400290425117,
+            -0.0033854014249266547
+          ],
+          "balanced": [
+            -0.007248809424674398,
+            0.02537129812974986
+          ],
+          "cost": [
+            -0.0005822099709042321,
+            -9.660931592689292e-05
+          ],
+          "composite": [
+            -0.0046380676684021115,
+            0.006706978588517671
+          ]
+        },
+        "by_task": {
+          "livebench/coding": {
+            "quality": -0.008152173913043478,
+            "balanced": 0.006758395296195645,
+            "cost": -0.000553273374094203,
+            "composite": -0.0006490173303140121
+          },
+          "livebench/data_analysis": {
+            "quality": -0.009375000000000003,
+            "balanced": -0.005650929182291667,
+            "cost": -0.0007708618333333331,
+            "composite": -0.005265597005208334
+          },
+          "livebench/instruction_following": {
+            "quality": -0.009548611111545141,
+            "balanced": 0.001234682780815972,
+            "cost": 0.0,
+            "composite": -0.00277130944357639
+          },
+          "livebench/math": {
+            "quality": -0.0014323188619791668,
+            "balanced": -0.0031053724014756955,
+            "cost": -0.00030092382595486107,
+            "composite": -0.0016128716964699077
+          },
+          "livebench/reasoning": {
+            "quality": -0.00043402777777777775,
+            "balanced": -0.0018355434526909718,
+            "cost": -0.002543065146701389,
+            "composite": -0.0016042121257233797
+          },
+          "mmlu_pro/health": {
+            "quality": -0.0009057971014492753,
+            "balanced": 0.06455817227128623,
+            "cost": 0.0,
+            "composite": 0.02121745838994565
+          },
+          "mmlu_pro/history": {
+            "quality": -0.012586805555555554,
+            "balanced": -0.02447023526649306,
+            "cost": 0.0,
+            "composite": -0.012352346940682872
+          },
+          "mmlu_pro/law": {
+            "quality": -0.006076388888888888,
+            "balanced": -0.0112495160546875,
+            "cost": 0.0,
+            "composite": -0.005775301647858795
+          },
+          "mmlu_pro/math": {
+            "quality": -0.0030381944444444445,
+            "balanced": 0.12671511981336794,
+            "cost": 0.0,
+            "composite": 0.041225641789641165
+          },
+          "mmlu_pro/physics": {
+            "quality": -0.001736111111111111,
+            "balanced": -0.018169838641927075,
+            "cost": 0.0,
+            "composite": -0.0066353165843460625
+          },
+          "supergpqa/Biology": {
+            "quality": -0.01488095238095238,
+            "balanced": -0.003216517471726191,
+            "cost": -0.0003150143991815475,
+            "composite": -0.0061374947506200395
+          },
+          "supergpqa/Chemistry": {
+            "quality": -0.0018601190476190475,
+            "balanced": 0.007040815153645834,
+            "cost": -0.00017000926153273808,
+            "composite": 0.001670228948164683
+          },
+          "supergpqa/Clinical Medicine": {
+            "quality": -0.006696428571428571,
+            "balanced": -0.007643798729538689,
+            "cost": 0.0,
+            "composite": -0.004780075766989087
+          },
+          "supergpqa/Mathematics": {
+            "quality": -0.0028735632183908046,
+            "balanced": 0.004060043866020118,
+            "cost": 0.0,
+            "composite": 0.00039549354920977105
+          },
+          "supergpqa/Physics": {
+            "quality": -0.002514367816091954,
+            "balanced": -0.009532804279094824,
+            "cost": 0.0,
+            "composite": -0.004015724031728926
+          }
+        },
+        "by_dataset": {
+          "livebench": {
+            "quality": -0.005768562907825631,
+            "balanced": -0.0005809143052345959,
+            "cost": -0.0008359807306547618,
+            "composite": -0.002395152647904996
+          },
+          "mmlu_pro": {
+            "quality": -0.004901960784313725,
+            "balanced": 0.027165131753326313,
+            "cost": 0.0,
+            "composite": 0.007421056989670862
+          },
+          "supergpqa": {
+            "quality": -0.005721830985915493,
+            "balanced": -0.001870817474031688,
+            "cost": -9.563846830985912e-05,
+            "composite": -0.0025627623094190135
+          }
+        }
+      },
+      "cv_semantic": {
+        "all": {
+          "quality": -0.009092238889583335,
+          "balanced": 0.008085991001452839,
+          "cost": -0.0006113428688870615,
+          "composite": -0.0005391969190058527
+        },
+        "task_cluster_interval_95": {
+          "quality": [
+            -0.013761130198936343,
+            -0.00523552844312477
+          ],
+          "balanced": [
+            -0.008811203124437304,
+            0.027665629306159723
+          ],
+          "cost": [
+            -0.0010272765135575074,
+            -0.00021478750118550984
+          ],
+          "composite": [
+            -0.006634003973457656,
+            0.006274610976128311
+          ]
+        },
+        "by_task": {
+          "livebench/coding": {
+            "quality": -0.015851449275362316,
+            "balanced": 0.01664801489628623,
+            "cost": -0.003200381641304348,
+            "composite": -0.0008012720067934787
+          },
+          "livebench/data_analysis": {
+            "quality": -0.002131076388888896,
+            "balanced": -0.0068021671032986114,
+            "cost": -6.367960546875089e-05,
+            "composite": -0.002998974365885419
+          },
+          "livebench/instruction_following": {
+            "quality": -0.021249276621527775,
+            "balanced": 0.003950571713975694,
+            "cost": 0.0,
+            "composite": -0.005766234969184027
+          },
+          "livebench/math": {
+            "quality": -0.004260651630208333,
+            "balanced": -0.006880334076822918,
+            "cost": -0.001044285373263889,
+            "composite": -0.004061757026765047
+          },
+          "livebench/reasoning": {
+            "quality": -0.001736111111111111,
+            "balanced": -0.004282357511718756,
+            "cost": -0.0033078944166666673,
+            "composite": -0.003108787679832178
+          },
+          "mmlu_pro/health": {
+            "quality": -0.002264492753623188,
+            "balanced": 0.07210449688994562,
+            "cost": -0.0001761061639492754,
+            "composite": 0.023221299324124384
+          },
+          "mmlu_pro/history": {
+            "quality": -0.020399305555555556,
+            "balanced": -0.0340436002873264,
+            "cost": -0.00026612391145833334,
+            "composite": -0.018236343251446765
+          },
+          "mmlu_pro/law": {
+            "quality": -0.008680555555555554,
+            "balanced": -0.015845198432291666,
+            "cost": -8.777454166666666e-05,
+            "composite": -0.00820450950983796
+          },
+          "mmlu_pro/math": {
+            "quality": -0.006510416666666667,
+            "balanced": 0.1367546731158853,
+            "cost": 0.0,
+            "composite": 0.04341475214973955
+          },
+          "mmlu_pro/physics": {
+            "quality": -0.003472222222222222,
+            "balanced": -0.016539396421874995,
+            "cost": 0.0,
+            "composite": -0.006670539548032405
+          },
+          "supergpqa/Biology": {
+            "quality": -0.029389880952380956,
+            "balanced": -0.003259198254464285,
+            "cost": -0.0007972791235119049,
+            "composite": -0.011148786110119048
+          },
+          "supergpqa/Chemistry": {
+            "quality": -0.004836309523809526,
+            "balanced": 0.006562217175223217,
+            "cost": -0.0005835297842261904,
+            "composite": 0.00038079262239583373
+          },
+          "supergpqa/Clinical Medicine": {
+            "quality": -0.00818452380952381,
+            "balanced": -0.013794732671502972,
+            "cost": -5.407974553571429e-05,
+            "composite": -0.0073444454088541665
+          },
+          "supergpqa/Mathematics": {
+            "quality": -0.0014367816091954023,
+            "balanced": 0.00961020337392241,
+            "cost": 0.0,
+            "composite": 0.0027244739215756693
+          },
+          "supergpqa/Physics": {
+            "quality": -0.005747126436781609,
+            "balanced": -0.010519023698994249,
+            "cost": 0.0,
+            "composite": -0.005422050045258618
+          }
+        },
+        "by_dataset": {
+          "livebench": {
+            "quality": -0.008988521944327735,
+            "balanced": 0.0003912727323179248,
+            "cost": -0.0015091546490721293,
+            "composite": -0.003368801287027313
+          },
+          "mmlu_pro": {
+            "quality": -0.008315826330532213,
+            "balanced": 0.02811965462062321,
+            "cost": -0.00010541180374649861,
+            "composite": 0.006566138828781498
+          },
+          "supergpqa": {
+            "quality": -0.00982981220657277,
+            "balanced": -0.002254392777802228,
+            "cost": -0.000282935790786385,
+            "composite": -0.004122380258387128
+          }
+        }
+      },
+      "cv_without_semantic": {
+        "all": {
+          "quality": -0.010790341568092105,
+          "balanced": 0.008467758645202848,
+          "cost": -0.00024040929394188602,
+          "composite": -0.0008543307389437142
+        },
+        "task_cluster_interval_95": {
+          "quality": [
+            -0.015486112089405908,
+            -0.006492967707888997
+          ],
+          "balanced": [
+            -0.00885760625664335,
+            0.02873363781067299
+          ],
+          "cost": [
+            -0.0005887799338998086,
+            4.3693369600785304e-05
+          ],
+          "composite": [
+            -0.006953121135100347,
+            0.006021207472266219
+          ]
+        },
+        "by_task": {
+          "livebench/coding": {
+            "quality": -0.028079710144927543,
+            "balanced": 0.015896355276721008,
+            "cost": 0.00033045296920289796,
+            "composite": -0.003950967299667879
+          },
+          "livebench/data_analysis": {
+            "quality": -0.014683159722222222,
+            "balanced": -0.006953614300347222,
+            "cost": -0.0013357410824652782,
+            "composite": -0.007657505035011575
+          },
+          "livebench/instruction_following": {
+            "quality": -0.020381221065538194,
+            "balanced": -0.0007802109357638894,
+            "cost": 0.0,
+            "composite": -0.007053810667100695
+          },
+          "livebench/math": {
+            "quality": -0.0034042218181423605,
+            "balanced": -0.0038318829492187526,
+            "cost": 0.0,
+            "composite": -0.0024120349224537045
+          },
+          "livebench/reasoning": {
+            "quality": 0.0,
+            "balanced": -0.000762923046875,
+            "cost": -0.002737080768663195,
+            "composite": -0.0011666679385127316
+          },
+          "mmlu_pro/health": {
+            "quality": -0.0022644927536231885,
+            "balanced": 0.07168955746105071,
+            "cost": 0.0,
+            "composite": 0.023141688235809175
+          },
+          "mmlu_pro/history": {
+            "quality": -0.018663194444444444,
+            "balanced": -0.03042533294618055,
+            "cost": 0.0,
+            "composite": -0.016362842463541666
+          },
+          "mmlu_pro/law": {
+            "quality": -0.010416666666666666,
+            "balanced": -0.015946576290798608,
+            "cost": 0.0,
+            "composite": -0.008787747652488425
+          },
+          "mmlu_pro/math": {
+            "quality": -0.00954861111111111,
+            "balanced": 0.14208609994270824,
+            "cost": 0.0,
+            "composite": 0.04417916294386571
+          },
+          "mmlu_pro/physics": {
+            "quality": -0.001736111111111111,
+            "balanced": -0.024159582362413185,
+            "cost": 0.0,
+            "composite": -0.008631897824508098
+          },
+          "supergpqa/Biology": {
+            "quality": -0.028273809523809524,
+            "balanced": -0.003988909701636905,
+            "cost": 0.0001623294445684524,
+            "composite": -0.010700129926959324
+          },
+          "supergpqa/Chemistry": {
+            "quality": -0.004836309523809523,
+            "balanced": 0.009748091921875004,
+            "cost": -0.00024118264136904758,
+            "composite": 0.0015568665855654777
+          },
+          "supergpqa/Clinical Medicine": {
+            "quality": -0.013020833333333332,
+            "balanced": -0.010068031520461313,
+            "cost": 3.5702283854166664e-05,
+            "composite": -0.007684387523313493
+          },
+          "supergpqa/Mathematics": {
+            "quality": -0.00610632183908046,
+            "balanced": 0.010113798083692529,
+            "cost": 0.0,
+            "composite": 0.0013358254148706896
+          },
+          "supergpqa/Physics": {
+            "quality": -0.0014367816091954023,
+            "balanced": -0.013475983533764366,
+            "cost": 0.0,
+            "composite": -0.004970921714319923
+          }
+        },
+        "by_dataset": {
+          "livebench": {
+            "quality": -0.01318554450315126,
+            "balanced": 0.0005859581663165255,
+            "cost": -0.0007575403876925772,
+            "composite": -0.004452375574842437
+          },
+          "mmlu_pro": {
+            "quality": -0.008578431372549019,
+            "balanced": 0.028287146402048307,
+            "cost": 0.0,
+            "composite": 0.006569571676499762
+          },
+          "supergpqa": {
+            "quality": -0.010636737089201879,
+            "balanced": -0.001536275763791078,
+            "cost": -8.508630721830973e-06,
+            "composite": -0.004060507161238263
+          }
+        }
+      },
+      "balanced_cv_max": {
+        "all": {
+          "quality": 0.0,
+          "balanced": 0.007845797743201752,
+          "cost": 0.0,
+          "composite": 0.0026152659144005838
+        },
+        "task_cluster_interval_95": {
+          "quality": [
+            0.0,
+            0.0
+          ],
+          "balanced": [
+            -0.009388640865154037,
+            0.02790486471264034
+          ],
+          "cost": [
+            0.0,
+            0.0
+          ],
+          "composite": [
+            -0.0031295469550513457,
+            0.009301621570880114
+          ]
+        },
+        "by_task": {
+          "livebench/coding": {
+            "quality": 0.0,
+            "balanced": 0.016747722577445657,
+            "cost": 0.0,
+            "composite": 0.005582574192481885
+          },
+          "livebench/data_analysis": {
+            "quality": 0.0,
+            "balanced": -0.00738110715364583,
+            "cost": 0.0,
+            "composite": -0.002460369051215277
+          },
+          "livebench/instruction_following": {
+            "quality": 0.0,
+            "balanced": 0.0009977711132812498,
+            "cost": 0.0,
+            "composite": 0.0003325903710937499
+          },
+          "livebench/math": {
+            "quality": 0.0,
+            "balanced": -0.005042015315972225,
+            "cost": 0.0,
+            "composite": -0.0016806717719907418
+          },
+          "livebench/reasoning": {
+            "quality": 0.0,
+            "balanced": -0.0029580662773437505,
+            "cost": 0.0,
+            "composite": -0.0009860220924479168
+          },
+          "mmlu_pro/health": {
+            "quality": 0.0,
+            "balanced": 0.07221273159465577,
+            "cost": 0.0,
+            "composite": 0.024070910531551925
+          },
+          "mmlu_pro/history": {
+            "quality": 0.0,
+            "balanced": -0.03508918048871528,
+            "cost": 0.0,
+            "composite": -0.011696393496238426
+          },
+          "mmlu_pro/law": {
+            "quality": 0.0,
+            "balanced": -0.01609803940321181,
+            "cost": 0.0,
+            "composite": -0.005366013134403936
+          },
+          "mmlu_pro/math": {
+            "quality": 0.0,
+            "balanced": 0.13964911048611103,
+            "cost": 0.0,
+            "composite": 0.04654970349537035
+          },
+          "mmlu_pro/physics": {
+            "quality": 0.0,
+            "balanced": -0.02066923857291666,
+            "cost": 0.0,
+            "composite": -0.00688974619097222
+          },
+          "supergpqa/Biology": {
+            "quality": 0.0,
+            "balanced": -0.0037675890212053574,
+            "cost": 0.0,
+            "composite": -0.0012558630070684525
+          },
+          "supergpqa/Chemistry": {
+            "quality": 0.0,
+            "balanced": 0.008561900675223222,
+            "cost": 0.0,
+            "composite": 0.002853966891741074
+          },
+          "supergpqa/Clinical Medicine": {
+            "quality": 0.0,
+            "balanced": -0.013912503843749997,
+            "cost": 0.0,
+            "composite": -0.004637501281249999
+          },
+          "supergpqa/Mathematics": {
+            "quality": 0.0,
+            "balanced": 0.00826499225323276,
+            "cost": 0.0,
+            "composite": 0.002754997417744253
+          },
+          "supergpqa/Physics": {
+            "quality": 0.0,
+            "balanced": -0.011409804237068964,
+            "cost": 0.0,
+            "composite": -0.003803268079022988
+          }
+        },
+        "by_dataset": {
+          "livebench": {
+            "quality": 0.0,
+            "balanced": 0.00033609744599089536,
+            "cost": 0.0,
+            "composite": 0.00011203248199696511
+          },
+          "mmlu_pro": {
+            "quality": 0.0,
+            "balanced": 0.027629550211659665,
+            "cost": 0.0,
+            "composite": 0.009209850070553222
+          },
+          "supergpqa": {
+            "quality": 0.0,
+            "balanced": -0.0024402037242517586,
+            "cost": 0.0,
+            "composite": -0.0008134012414172529
+          }
+        }
+      },
+      "balanced_cv_paired_bound": {
+        "all": {
+          "quality": 0.0,
+          "balanced": 0.00762596261844846,
+          "cost": 0.0,
+          "composite": 0.00254198753948282
+        },
+        "task_cluster_interval_95": {
+          "quality": [
+            0.0,
+            0.0
+          ],
+          "balanced": [
+            -0.007248809424674398,
+            0.02537129812974986
+          ],
+          "cost": [
+            0.0,
+            0.0
+          ],
+          "composite": [
+            -0.002416269808224799,
+            0.008457099376583288
+          ]
+        },
+        "by_task": {
+          "livebench/coding": {
+            "quality": 0.0,
+            "balanced": 0.006758395296195645,
+            "cost": 0.0,
+            "composite": 0.002252798432065215
+          },
+          "livebench/data_analysis": {
+            "quality": 0.0,
+            "balanced": -0.005650929182291667,
+            "cost": 0.0,
+            "composite": -0.0018836430607638889
+          },
+          "livebench/instruction_following": {
+            "quality": 0.0,
+            "balanced": 0.001234682780815972,
+            "cost": 0.0,
+            "composite": 0.00041156092693865734
+          },
+          "livebench/math": {
+            "quality": 0.0,
+            "balanced": -0.0031053724014756955,
+            "cost": 0.0,
+            "composite": -0.0010351241338252318
+          },
+          "livebench/reasoning": {
+            "quality": 0.0,
+            "balanced": -0.0018355434526909718,
+            "cost": 0.0,
+            "composite": -0.0006118478175636573
+          },
+          "mmlu_pro/health": {
+            "quality": 0.0,
+            "balanced": 0.06455817227128623,
+            "cost": 0.0,
+            "composite": 0.02151939075709541
+          },
+          "mmlu_pro/history": {
+            "quality": 0.0,
+            "balanced": -0.02447023526649306,
+            "cost": 0.0,
+            "composite": -0.00815674508883102
+          },
+          "mmlu_pro/law": {
+            "quality": 0.0,
+            "balanced": -0.0112495160546875,
+            "cost": 0.0,
+            "composite": -0.0037498386848958333
+          },
+          "mmlu_pro/math": {
+            "quality": 0.0,
+            "balanced": 0.12671511981336794,
+            "cost": 0.0,
+            "composite": 0.04223837327112265
+          },
+          "mmlu_pro/physics": {
+            "quality": 0.0,
+            "balanced": -0.018169838641927075,
+            "cost": 0.0,
+            "composite": -0.006056612880642358
+          },
+          "supergpqa/Biology": {
+            "quality": 0.0,
+            "balanced": -0.003216517471726191,
+            "cost": 0.0,
+            "composite": -0.001072172490575397
+          },
+          "supergpqa/Chemistry": {
+            "quality": 0.0,
+            "balanced": 0.007040815153645834,
+            "cost": 0.0,
+            "composite": 0.002346938384548611
+          },
+          "supergpqa/Clinical Medicine": {
+            "quality": 0.0,
+            "balanced": -0.007643798729538689,
+            "cost": 0.0,
+            "composite": -0.0025479329098462298
+          },
+          "supergpqa/Mathematics": {
+            "quality": 0.0,
+            "balanced": 0.004060043866020118,
+            "cost": 0.0,
+            "composite": 0.0013533479553400393
+          },
+          "supergpqa/Physics": {
+            "quality": 0.0,
+            "balanced": -0.009532804279094824,
+            "cost": 0.0,
+            "composite": -0.0031776014263649416
+          }
+        },
+        "by_dataset": {
+          "livebench": {
+            "quality": 0.0,
+            "balanced": -0.0005809143052345959,
+            "cost": 0.0,
+            "composite": -0.00019363810174486532
+          },
+          "mmlu_pro": {
+            "quality": 0.0,
+            "balanced": 0.027165131753326313,
+            "cost": 0.0,
+            "composite": 0.009055043917775438
+          },
+          "supergpqa": {
+            "quality": 0.0,
+            "balanced": -0.001870817474031688,
+            "cost": 0.0,
+            "composite": -0.0006236058246772293
+          }
+        }
+      }
+    },
+    "task_blocked": {
+      "fixed": {
+        "all": {
+          "quality": 0.0,
+          "balanced": 0.0,
+          "cost": 0.0,
+          "composite": 0.0
+        },
+        "task_cluster_interval_95": {
+          "quality": [
+            0.0,
+            0.0
+          ],
+          "balanced": [
+            0.0,
+            0.0
+          ],
+          "cost": [
+            0.0,
+            0.0
+          ],
+          "composite": [
+            0.0,
+            0.0
+          ]
+        },
+        "by_task": {
+          "livebench/coding": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "livebench/data_analysis": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "livebench/instruction_following": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "livebench/math": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "livebench/reasoning": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "mmlu_pro/health": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "mmlu_pro/history": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "mmlu_pro/law": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "mmlu_pro/math": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "mmlu_pro/physics": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "supergpqa/Biology": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "supergpqa/Chemistry": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "supergpqa/Clinical Medicine": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "supergpqa/Mathematics": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "supergpqa/Physics": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          }
+        },
+        "by_dataset": {
+          "livebench": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "mmlu_pro": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          },
+          "supergpqa": {
+            "quality": 0.0,
+            "balanced": 0.0,
+            "cost": 0.0,
+            "composite": 0.0
+          }
+        }
+      },
+      "cv_max": {
+        "all": {
+          "quality": -0.0071984315917763145,
+          "balanced": -0.005396854038706145,
+          "cost": -0.00018676537253289473,
+          "composite": -0.0042606836676717845
+        },
+        "task_cluster_interval_95": {
+          "quality": [
+            -0.01295178605184391,
+            -0.0025676315694996114
+          ],
+          "balanced": [
+            -0.010444184613304255,
+            -0.0006800917321824177
+          ],
+          "cost": [
+            -0.0004115145487390351,
+            -2.872956690179353e-05
+          ],
+          "composite": [
+            -0.006868378135636186,
+            -0.0020886217936135656
+          ]
+        },
+        "by_task": {
+          "livebench/coding": {
+            "quality": -0.043025362318840576,
+            "balanced": -0.00030042260461956525,
+            "cost": -0.0004711713111413044,
+            "composite": -0.014598985411533816
+          },
+          "livebench/data_analysis": {
+            "quality": -0.0012196180555555556,
+            "balanced": -0.010912153819878465,
+            "cost": 0.0,
+            "composite": -0.004043923958478007
+          },
+          "livebench/instruction_following": {
+            "quality": 0.0014503761566840277,
+            "balanced": -0.0005579441297743057,
+            "cost": -0.00045608187456597227,
+            "composite": 0.00014545005078124993
+          },
+          "livebench/math": {
+            "quality": -0.00873717497092014,
+            "balanced": 0.003891838472656248,
+            "cost": -0.0019651131471354164,
+            "composite": -0.0022701498817997694
+          },
+          "livebench/reasoning": {
+            "quality": -0.00043402777777777775,
+            "balanced": -0.010993062115885417,
+            "cost": 0.0,
+            "composite": -0.0038090299645543984
+          },
+          "mmlu_pro/health": {
+            "quality": -0.005434782608695652,
+            "balanced": 0.006531358105525366,
+            "cost": -8.80530819746377e-05,
+            "composite": 0.0003361741382850256
+          },
+          "mmlu_pro/history": {
+            "quality": 0.00043402777777777775,
+            "balanced": -0.02245814103689237,
+            "cost": 0.0,
+            "composite": -0.007341371086371531
+          },
+          "mmlu_pro/law": {
+            "quality": -0.023871527777777776,
+            "balanced": -0.0314178156293403,
+            "cost": 0.0,
+            "composite": -0.018429781135706026
+          },
+          "mmlu_pro/math": {
+            "quality": -0.005208333333333333,
+            "balanced": 0.008893659357204847,
+            "cost": 0.0,
+            "composite": 0.0012284420079571713
+          },
+          "mmlu_pro/physics": {
+            "quality": -0.004340277777777778,
+            "balanced": -0.0008846214140624979,
+            "cost": 0.0,
+            "composite": -0.0017416330639467587
+          },
+          "supergpqa/Biology": {
+            "quality": 0.0,
+            "balanced": -0.010125341086309523,
+            "cost": 0.0,
+            "composite": -0.0033751136954365078
+          },
+          "supergpqa/Chemistry": {
+            "quality": -0.0003720238095238095,
+            "balanced": -0.005186205679315477,
+            "cost": 0.0,
+            "composite": -0.0018527431629464287
+          },
+          "supergpqa/Clinical Medicine": {
+            "quality": -0.012276785714285714,
+            "balanced": -0.0002417060866815476,
+            "cost": 0.0,
+            "composite": -0.00417283060032242
+          },
+          "supergpqa/Mathematics": {
+            "quality": -0.008620689655172414,
+            "balanced": 8.03474256465518e-05,
+            "cost": 0.0,
+            "composite": -0.002846780743175287
+          },
+          "supergpqa/Physics": {
+            "quality": -0.00035919540229885057,
+            "balanced": -0.007394388935344825,
+            "cost": 0.0,
+            "composite": -0.002584528112547892
+          }
+        },
+        "by_dataset": {
+          "livebench": {
+            "quality": -0.010118941217436972,
+            "balanced": -0.003803541496936273,
+            "cost": -0.0005793749636729692,
+            "composite": -0.004833952559348737
+          },
+          "mmlu_pro": {
+            "quality": -0.007703081232492997,
+            "balanced": -0.007988107671656171,
+            "cost": -1.7018662902661067e-05,
+            "composite": -0.005236069189017276
+          },
+          "supergpqa": {
+            "quality": -0.004328051643192489,
+            "balanced": -0.0045605512932805166,
+            "cost": 0.0,
+            "composite": -0.002962867645491002
+          }
+        }
+      },
+      "cv_paired_bound": {
+        "all": {
+          "quality": -0.003117809429029606,
+          "balanced": -0.003898294443695177,
+          "cost": -1.8480837993421053e-05,
+          "composite": -0.0023448615702394014
+        },
+        "task_cluster_interval_95": {
+          "quality": [
+            -0.006249341873449836,
+            -0.000824880017452007
+          ],
+          "balanced": [
+            -0.008166788126566456,
+            -3.0984870230519976e-05
+          ],
+          "cost": [
+            -4.953675098167539e-05,
+            0.0
+          ],
+          "composite": [
+            -0.004217141460443921,
+            -0.0007399560229069425
+          ]
+        },
+        "by_task": {
+          "livebench/coding": {
+            "quality": -0.02445652173913044,
+            "balanced": 0.0002519888872282609,
+            "cost": 0.0,
+            "composite": -0.008068177617300725
+          },
+          "livebench/data_analysis": {
+            "quality": 0.0,
+            "balanced": -0.00694301442925347,
+            "cost": 0.0,
+            "composite": -0.00231433814308449
+          },
+          "livebench/instruction_following": {
+            "quality": 0.00032552083333333326,
+            "balanced": -0.00022708924045138892,
+            "cost": -4.468992578125e-05,
+            "composite": 1.791388903356478e-05
+          },
+          "livebench/math": {
+            "quality": -0.0023818090151909725,
+            "balanced": 0.002298746188802083,
+            "cost": -0.0002479233424479167,
+            "composite": -0.00011032872294560212
+          },
+          "livebench/reasoning": {
+            "quality": 0.0,
+            "balanced": -0.006837887893229168,
+            "cost": 0.0,
+            "composite": -0.0022792959644097224
+          },
+          "mmlu_pro/health": {
+            "quality": -0.001358695652173913,
+            "balanced": 0.0041705284836956544,
+            "cost": 0.0,
+            "composite": 0.0009372776105072471
+          },
+          "mmlu_pro/history": {
+            "quality": 0.0,
+            "balanced": -0.01776194114279515,
+            "cost": 0.0,
+            "composite": -0.005920647047598384
+          },
+          "mmlu_pro/law": {
+            "quality": -0.010416666666666666,
+            "balanced": -0.03082235995225698,
+            "cost": 0.0,
+            "composite": -0.013746342206307882
+          },
+          "mmlu_pro/math": {
+            "quality": -0.0013020833333333333,
+            "balanced": 0.007040123975260419,
+            "cost": 0.0,
+            "composite": 0.0019126802139756954
+          },
+          "mmlu_pro/physics": {
+            "quality": -0.0026041666666666665,
+            "balanced": -0.0018123559960937406,
+            "cost": 0.0,
+            "composite": -0.0014721742209201358
+          },
+          "supergpqa/Biology": {
+            "quality": 0.0,
+            "balanced": -0.0025435187206101187,
+            "cost": 0.0,
+            "composite": -0.0008478395735367063
+          },
+          "supergpqa/Chemistry": {
+            "quality": -0.0003720238095238095,
+            "balanced": -0.0026070157801339274,
+            "cost": 0.0,
+            "composite": -0.000993013196552579
+          },
+          "supergpqa/Clinical Medicine": {
+            "quality": -0.004464285714285714,
+            "balanced": -0.00026390606249999986,
+            "cost": 0.0,
+            "composite": -0.0015760639255952378
+          },
+          "supergpqa/Mathematics": {
+            "quality": -0.0021551724137931034,
+            "balanced": 0.0002562320653735632,
+            "cost": 0.0,
+            "composite": -0.0006329801161398468
+          },
+          "supergpqa/Physics": {
+            "quality": 0.0,
+            "balanced": -0.004045430982758622,
+            "cost": 0.0,
+            "composite": -0.001348476994252874
+          }
+        },
+        "by_dataset": {
+          "livebench": {
+            "quality": -0.00514160433919818,
+            "balanced": -0.0023128247443102235,
+            "cost": -5.901444065126051e-05,
+            "composite": -0.002504481174719888
+          },
+          "mmlu_pro": {
+            "quality": -0.003151260504201681,
+            "balanced": -0.007938106215598746,
+            "cost": 0.0,
+            "composite": -0.003696455573266809
+          },
+          "supergpqa": {
+            "quality": -0.0013937793427230049,
+            "balanced": -0.0018414866505281698,
+            "cost": 0.0,
+            "composite": -0.0010784219977503916
+          }
+        }
+      },
+      "cv_semantic": {
+        "all": {
+          "quality": -0.0047179678226973686,
+          "balanced": -0.006913347801480266,
+          "cost": -0.00026554173360745614,
+          "composite": -0.003965619119261697
+        },
+        "task_cluster_interval_95": {
+          "quality": [
+            -0.008671255278472283,
+            -0.0016025563305135015
+          ],
+          "balanced": [
+            -0.013046405248285478,
+            -0.001184444618241756
+          ],
+          "cost": [
+            -0.0006478436319627194,
+            -2.872956690179353e-05
+          ],
+          "composite": [
+            -0.006322592152584878,
+            -0.0018301527122730778
+          ]
+        },
+        "by_task": {
+          "livebench/coding": {
+            "quality": -0.030344202898550724,
+            "balanced": -0.001181501601449275,
+            "cost": -0.0004711713111413044,
+            "composite": -0.010665625270380437
+          },
+          "livebench/data_analysis": {
+            "quality": 0.0,
+            "balanced": -0.016887200552951374,
+            "cost": 0.0,
+            "composite": -0.0056290668509837915
+          },
+          "livebench/instruction_following": {
+            "quality": 0.0014503761566840277,
+            "balanced": -0.00014301085894097222,
+            "cost": -0.00045608187456597227,
+            "composite": 0.00028376114105902774
+          },
+          "livebench/math": {
+            "quality": -0.007575144460503474,
+            "balanced": 0.005019453745659719,
+            "cost": -0.0032124055308159725,
+            "composite": -0.0019226987485532424
+          },
+          "livebench/reasoning": {
+            "quality": -0.00043402777777777775,
+            "balanced": -0.011763259901041668,
+            "cost": 0.0,
+            "composite": -0.004065762559606482
+          },
+          "mmlu_pro/health": {
+            "quality": -0.004981884057971015,
+            "balanced": 0.0067477124085145,
+            "cost": -8.80530819746377e-05,
+            "composite": 0.0005592584228562826
+          },
+          "mmlu_pro/history": {
+            "quality": 0.00043402777777777775,
+            "balanced": -0.033617581303819456,
+            "cost": 0.0,
+            "composite": -0.01106118450868056
+          },
+          "mmlu_pro/law": {
+            "quality": -0.015190972222222222,
+            "balanced": -0.03314707548394098,
+            "cost": 0.0,
+            "composite": -0.01611268256872107
+          },
+          "mmlu_pro/math": {
+            "quality": -0.0013020833333333333,
+            "balanced": 0.007698166090711788,
+            "cost": 0.0,
+            "composite": 0.002132027585792818
+          },
+          "mmlu_pro/physics": {
+            "quality": -0.004774305555555555,
+            "balanced": 0.0027105014205728983,
+            "cost": 0.0,
+            "composite": -0.0006879347116608856
+          },
+          "supergpqa/Biology": {
+            "quality": 0.0,
+            "balanced": -0.015073071960937504,
+            "cost": 0.0,
+            "composite": -0.0050243573203125015
+          },
+          "supergpqa/Chemistry": {
+            "quality": -0.0003720238095238095,
+            "balanced": -0.004428590741071432,
+            "cost": 0.0,
+            "composite": -0.0016002048501984137
+          },
+          "supergpqa/Clinical Medicine": {
+            "quality": -0.004092261904761905,
+            "balanced": -0.0005783788809523809,
+            "cost": 0.0,
+            "composite": -0.0015568802619047618
+          },
+          "supergpqa/Mathematics": {
+            "quality": -0.006106321839080459,
+            "balanced": -0.00032469203484195404,
+            "cost": 0.0,
+            "composite": -0.002143671291307471
+          },
+          "supergpqa/Physics": {
+            "quality": -0.0007183908045977011,
+            "balanced": -0.008976469501436784,
+            "cost": 0.0,
+            "composite": -0.0032316201020114953
+          }
+        },
+        "by_dataset": {
+          "livebench": {
+            "quality": -0.007187628341386556,
+            "balanced": -0.0050231172978816505,
+            "cost": -0.0008309297301295519,
+            "composite": -0.004347225123132586
+          },
+          "mmlu_pro": {
+            "quality": -0.005164565826330534,
+            "balanced": -0.010061734094450289,
+            "cost": -1.7018662902661067e-05,
+            "composite": -0.005081106194561161
+          },
+          "supergpqa": {
+            "quality": -0.00227406103286385,
+            "balanced": -0.005858977808978873,
+            "cost": 0.0,
+            "composite": -0.0027110129472809074
+          }
+        }
+      },
+      "cv_without_semantic": {
+        "all": {
+          "quality": -0.007974970320751097,
+          "balanced": -0.003443859663870617,
+          "cost": -1.297707294407895e-05,
+          "composite": -0.003810602352521931
+        },
+        "task_cluster_interval_95": {
+          "quality": [
+            -0.016016498973306693,
+            -0.002175682338995129
+          ],
+          "balanced": [
+            -0.007569154416424541,
+            0.00022925643820125897
+          ],
+          "cost": [
+            -3.8931218832236854e-05,
+            0.0
+          ],
+          "composite": [
+            -0.006884811283688009,
+            -0.001351484017525585
+          ]
+        },
+        "by_task": {
+          "livebench/coding": {
+            "quality": -0.06476449275362317,
+            "balanced": 0.00037613597282608693,
+            "cost": 0.0,
+            "composite": -0.02146278559359903
+          },
+          "livebench/data_analysis": {
+            "quality": -0.0012196180555555556,
+            "balanced": -0.0034667478576388875,
+            "cost": 0.0,
+            "composite": -0.0015621219710648144
+          },
+          "livebench/instruction_following": {
+            "quality": -0.0005967881944444445,
+            "balanced": -0.0005344296762152777,
+            "cost": -0.00020547032161458338,
+            "composite": -0.00044556273075810186
+          },
+          "livebench/math": {
+            "quality": -0.008568540495225695,
+            "balanced": 0.00010033606293402813,
+            "cost": 0.0,
+            "composite": -0.002822734810763889
+          },
+          "livebench/reasoning": {
+            "quality": 0.0,
+            "balanced": -0.005765422921440971,
+            "cost": 0.0,
+            "composite": -0.0019218076404803237
+          },
+          "mmlu_pro/health": {
+            "quality": -0.002717391304347826,
+            "balanced": 0.006329995305253627,
+            "cost": 0.0,
+            "composite": 0.001204201333635267
+          },
+          "mmlu_pro/history": {
+            "quality": 0.0,
+            "balanced": -0.013526352118923628,
+            "cost": 0.0,
+            "composite": -0.00450878403964121
+          },
+          "mmlu_pro/law": {
+            "quality": -0.01953125,
+            "balanced": -0.029192074414062533,
+            "cost": 0.0,
+            "composite": -0.016241108138020845
+          },
+          "mmlu_pro/math": {
+            "quality": -0.006076388888888888,
+            "balanced": 0.008772189713975696,
+            "cost": 0.0,
+            "composite": 0.000898600275028936
+          },
+          "mmlu_pro/physics": {
+            "quality": -0.00043402777777777775,
+            "balanced": -0.0027751983142361106,
+            "cost": 0.0,
+            "composite": -0.0010697420306712963
+          },
+          "supergpqa/Biology": {
+            "quality": 0.0,
+            "balanced": -0.0034821524899553576,
+            "cost": 0.0,
+            "composite": -0.0011607174966517858
+          },
+          "supergpqa/Chemistry": {
+            "quality": 0.0,
+            "balanced": -0.00371290303608631,
+            "cost": 0.0,
+            "composite": -0.0012376343453621033
+          },
+          "supergpqa/Clinical Medicine": {
+            "quality": -0.013392857142857142,
+            "balanced": -7.741971763392856e-05,
+            "cost": 0.0,
+            "composite": -0.0044900922868303566
+          },
+          "supergpqa/Mathematics": {
+            "quality": -0.007902298850574712,
+            "balanced": 0.0007212870528017237,
+            "cost": 0.0,
+            "composite": -0.0023936705992576627
+          },
+          "supergpqa/Physics": {
+            "quality": 0.0,
+            "balanced": -0.00575485933656609,
+            "cost": 0.0,
+            "composite": -0.00191828644552203
+          }
+        },
+        "by_dataset": {
+          "livebench": {
+            "quality": -0.014611950043855043,
+            "balanced": -0.0018768001516106432,
+            "cost": -4.143939259453782e-05,
+            "composite": -0.005510063196020074
+          },
+          "mmlu_pro": {
+            "quality": -0.005777310924369748,
+            "balanced": -0.006182559253588943,
+            "cost": 0.0,
+            "composite": -0.003986623392652897
+          },
+          "supergpqa": {
+            "quality": -0.004254694835680751,
+            "balanced": -0.0024619922750146713,
+            "cost": 0.0,
+            "composite": -0.002238895703565141
+          }
+        }
+      },
+      "balanced_cv_max": {
+        "all": {
+          "quality": 0.0,
+          "balanced": -0.005396854038706145,
+          "cost": 0.0,
+          "composite": -0.0017989513462353815
+        },
+        "task_cluster_interval_95": {
+          "quality": [
+            0.0,
+            0.0
+          ],
+          "balanced": [
+            -0.010444184613304255,
+            -0.0006800917321824177
+          ],
+          "cost": [
+            0.0,
+            0.0
+          ],
+          "composite": [
+            -0.0034813948711014185,
+            -0.00022669724406080592
+          ]
+        },
+        "by_task": {
+          "livebench/coding": {
+            "quality": 0.0,
+            "balanced": -0.00030042260461956525,
+            "cost": 0.0,
+            "composite": -0.00010014086820652174
+          },
+          "livebench/data_analysis": {
+            "quality": 0.0,
+            "balanced": -0.010912153819878465,
+            "cost": 0.0,
+            "composite": -0.0036373846066261547
+          },
+          "livebench/instruction_following": {
+            "quality": 0.0,
+            "balanced": -0.0005579441297743057,
+            "cost": 0.0,
+            "composite": -0.00018598137659143522
+          },
+          "livebench/math": {
+            "quality": 0.0,
+            "balanced": 0.003891838472656248,
+            "cost": 0.0,
+            "composite": 0.001297279490885416
+          },
+          "livebench/reasoning": {
+            "quality": 0.0,
+            "balanced": -0.010993062115885417,
+            "cost": 0.0,
+            "composite": -0.0036643540386284723
+          },
+          "mmlu_pro/health": {
+            "quality": 0.0,
+            "balanced": 0.006531358105525366,
+            "cost": 0.0,
+            "composite": 0.0021771193685084555
+          },
+          "mmlu_pro/history": {
+            "quality": 0.0,
+            "balanced": -0.02245814103689237,
+            "cost": 0.0,
+            "composite": -0.0074860470122974565
+          },
+          "mmlu_pro/law": {
+            "quality": 0.0,
+            "balanced": -0.0314178156293403,
+            "cost": 0.0,
+            "composite": -0.010472605209780099
+          },
+          "mmlu_pro/math": {
+            "quality": 0.0,
+            "balanced": 0.008893659357204847,
+            "cost": 0.0,
+            "composite": 0.0029645531190682826
+          },
+          "mmlu_pro/physics": {
+            "quality": 0.0,
+            "balanced": -0.0008846214140624979,
+            "cost": 0.0,
+            "composite": -0.00029487380468749927
+          },
+          "supergpqa/Biology": {
+            "quality": 0.0,
+            "balanced": -0.010125341086309523,
+            "cost": 0.0,
+            "composite": -0.0033751136954365078
+          },
+          "supergpqa/Chemistry": {
+            "quality": 0.0,
+            "balanced": -0.005186205679315477,
+            "cost": 0.0,
+            "composite": -0.0017287352264384924
+          },
+          "supergpqa/Clinical Medicine": {
+            "quality": 0.0,
+            "balanced": -0.0002417060866815476,
+            "cost": 0.0,
+            "composite": -8.056869556051587e-05
+          },
+          "supergpqa/Mathematics": {
+            "quality": 0.0,
+            "balanced": 8.03474256465518e-05,
+            "cost": 0.0,
+            "composite": 2.6782475215517265e-05
+          },
+          "supergpqa/Physics": {
+            "quality": 0.0,
+            "balanced": -0.007394388935344825,
+            "cost": 0.0,
+            "composite": -0.0024647963117816083
+          }
+        },
+        "by_dataset": {
+          "livebench": {
+            "quality": 0.0,
+            "balanced": -0.003803541496936273,
+            "cost": 0.0,
+            "composite": -0.0012678471656454244
+          },
+          "mmlu_pro": {
+            "quality": 0.0,
+            "balanced": -0.007988107671656171,
+            "cost": 0.0,
+            "composite": -0.0026627025572187237
+          },
+          "supergpqa": {
+            "quality": 0.0,
+            "balanced": -0.0045605512932805166,
+            "cost": 0.0,
+            "composite": -0.001520183764426839
+          }
+        }
+      },
+      "balanced_cv_paired_bound": {
+        "all": {
+          "quality": 0.0,
+          "balanced": -0.003898294443695177,
+          "cost": 0.0,
+          "composite": -0.0012994314812317257
+        },
+        "task_cluster_interval_95": {
+          "quality": [
+            0.0,
+            0.0
+          ],
+          "balanced": [
+            -0.008166788126566456,
+            -3.0984870230519976e-05
+          ],
+          "cost": [
+            0.0,
+            0.0
+          ],
+          "composite": [
+            -0.0027222627088554856,
+            -1.0328290076839993e-05
+          ]
+        },
+        "by_task": {
+          "livebench/coding": {
+            "quality": 0.0,
+            "balanced": 0.0002519888872282609,
+            "cost": 0.0,
+            "composite": 8.399629574275362e-05
+          },
+          "livebench/data_analysis": {
+            "quality": 0.0,
+            "balanced": -0.00694301442925347,
+            "cost": 0.0,
+            "composite": -0.00231433814308449
+          },
+          "livebench/instruction_following": {
+            "quality": 0.0,
+            "balanced": -0.00022708924045138892,
+            "cost": 0.0,
+            "composite": -7.56964134837963e-05
+          },
+          "livebench/math": {
+            "quality": 0.0,
+            "balanced": 0.002298746188802083,
+            "cost": 0.0,
+            "composite": 0.0007662487296006943
+          },
+          "livebench/reasoning": {
+            "quality": 0.0,
+            "balanced": -0.006837887893229168,
+            "cost": 0.0,
+            "composite": -0.0022792959644097224
+          },
+          "mmlu_pro/health": {
+            "quality": 0.0,
+            "balanced": 0.0041705284836956544,
+            "cost": 0.0,
+            "composite": 0.0013901761612318847
+          },
+          "mmlu_pro/history": {
+            "quality": 0.0,
+            "balanced": -0.01776194114279515,
+            "cost": 0.0,
+            "composite": -0.005920647047598384
+          },
+          "mmlu_pro/law": {
+            "quality": 0.0,
+            "balanced": -0.03082235995225698,
+            "cost": 0.0,
+            "composite": -0.01027411998408566
+          },
+          "mmlu_pro/math": {
+            "quality": 0.0,
+            "balanced": 0.007040123975260419,
+            "cost": 0.0,
+            "composite": 0.002346707991753473
+          },
+          "mmlu_pro/physics": {
+            "quality": 0.0,
+            "balanced": -0.0018123559960937406,
+            "cost": 0.0,
+            "composite": -0.0006041186653645802
+          },
+          "supergpqa/Biology": {
+            "quality": 0.0,
+            "balanced": -0.0025435187206101187,
+            "cost": 0.0,
+            "composite": -0.0008478395735367063
+          },
+          "supergpqa/Chemistry": {
+            "quality": 0.0,
+            "balanced": -0.0026070157801339274,
+            "cost": 0.0,
+            "composite": -0.0008690052600446425
+          },
+          "supergpqa/Clinical Medicine": {
+            "quality": 0.0,
+            "balanced": -0.00026390606249999986,
+            "cost": 0.0,
+            "composite": -8.796868749999996e-05
+          },
+          "supergpqa/Mathematics": {
+            "quality": 0.0,
+            "balanced": 0.0002562320653735632,
+            "cost": 0.0,
+            "composite": 8.541068845785439e-05
+          },
+          "supergpqa/Physics": {
+            "quality": 0.0,
+            "balanced": -0.004045430982758622,
+            "cost": 0.0,
+            "composite": -0.001348476994252874
+          }
+        },
+        "by_dataset": {
+          "livebench": {
+            "quality": 0.0,
+            "balanced": -0.0023128247443102235,
+            "cost": 0.0,
+            "composite": -0.0007709415814367411
+          },
+          "mmlu_pro": {
+            "quality": 0.0,
+            "balanced": -0.007938106215598746,
+            "cost": 0.0,
+            "composite": -0.002646035405199582
+          },
+          "supergpqa": {
+            "quality": 0.0,
+            "balanced": -0.0018414866505281698,
+            "cost": 0.0,
+            "composite": -0.00061382888350939
+          }
+        }
+      }
+    }
+  },
+  "interval_resampling": "task clusters within each dataset, 20000 draws"
+}

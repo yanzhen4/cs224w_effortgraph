@@ -74,6 +74,10 @@ def make_batch(groups, support, targets, raw, mode):
     edges = graph.graph_edges(groups, support, normalized)
     if mode == 'self_only':
         edges = {name: (edge[:, :0], value[:0]) for name, (edge, value) in edges.items()}
+    elif mode == 'topology_only':
+        for name in ('qc', 'cq'):
+            edge, value = edges[name]
+            edges[name] = edge, torch.zeros_like(value)
     return edges, prior, normalized
 
 
