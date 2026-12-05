@@ -134,7 +134,8 @@
     "two_stage_baselines": "all three checkpoints replayed on CPU with identical 96-test-question actions",
     "graph_ablations": "all six retained arms replayed exactly for seed1",
     "bert_family": "three encoders, graph/self, seed1 checkpoints replay exactly",
-    "clean_checkout_main": "main model trained from published files without local model weights; reward 0.2821101344001052"
+    "clean_checkout_main": "main model trained from published files without local model weights; reward 0.2821101344001052",
+    "clean_checkout_graph_suite": "all six retained graph arms x five seeds, plus both baseline references, exactly reproduce original rewards; no local checkpoints required"
   },
   "policy": "Only router research code cleaned; original benchmark data, grading tools and experiment evidence retained."
 }
