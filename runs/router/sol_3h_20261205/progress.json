@@ -1,0 +1,82 @@
+{
+  "updated_utc": "2026-12-05T09:43:32.219481+00:00",
+  "current_branch": "G · train-only diagnostics",
+  "target_composite": 0.3,
+  "completed_experiments": [
+    {
+      "stage": "prior GNN replay",
+      "artifact": "prior_gnn_checkpoints.json",
+      "historical_checkpoints_evaluated": 120
+    },
+    {
+      "stage": "calibration",
+      "artifact": "calibration.json",
+      "validation_trials": 3,
+      "train_cv_candidates": 24
+    },
+    {
+      "stage": "diffusion",
+      "artifact": "diffusion.json",
+      "validation_trials": 3,
+      "train_cv_candidates": 18
+    },
+    {
+      "stage": "neighbors",
+      "artifact": "neighbors.json",
+      "validation_trials": 3,
+      "train_cv_candidates": 28
+    },
+    {
+      "stage": "signal",
+      "artifact": "signal.json",
+      "validation_trials": 4,
+      "train_cv_candidates": 16
+    },
+    {
+      "stage": "structure",
+      "artifact": "structure.json",
+      "validation_trials": 4,
+      "train_cv_candidates": 63
+    },
+    {
+      "stage": "views",
+      "artifact": "views.json",
+      "validation_trials": 4,
+      "train_cv_candidates": 16
+    }
+  ],
+  "validation_trials": 21,
+  "train_cv_candidates": 165,
+  "best_validation": {
+    "stage": "views",
+    "policy": "body_graph",
+    "metrics": {
+      "quality": 0.7706277777777778,
+      "balanced": 0.15602792656989872,
+      "cost": -0.10915179687103609,
+      "composite": 0.2725013024922135
+    },
+    "train_cv": {
+      "quality": 0.7869377001115226,
+      "balanced": 0.1444075531649785,
+      "cost": -0.11944517867045873,
+      "composite": 0.2706333582020141
+    }
+  },
+  "best_train_cv": {
+    "stage": "structure",
+    "policy": "structured_split_no_semantic",
+    "metrics": {
+      "quality": 0.7706277777777778,
+      "balanced": 0.15020247371658763,
+      "cost": -0.1077211212392017,
+      "composite": 0.2710363767517212
+    },
+    "train_cv": {
+      "quality": 0.7869377001115226,
+      "balanced": 0.14711027603141535,
+      "cost": -0.11929158442393216,
+      "composite": 0.27158546390633526
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "audited_policies": [
+    {
+      "stage": "calibration",
+      "policy": "oof_semantic",
+      "metrics": {
+        "quality": 0.7681277777777776,
+        "balanced": 0.15386317123986515,
+        "cost": -0.10915179687103606,
+        "composite": 0.2709463840488689
+      }
+    },
+    {
+      "stage": "calibration",
+      "policy": "oof_style",
+      "metrics": {
+        "quality": 0.7531277777777777,
+        "balanced": 0.14042021993846146,
+        "cost": -0.10915179687103606,
+        "composite": 0.2614654002817344
+      }
+    },
+    {
+      "stage": "calibration",
+      "policy": "oof_ablation",
+      "metrics": {
+        "quality": 0.7606277777777777,
+        "balanced": 0.150900411138781,
+        "cost": -0.10915179687103606,
+        "composite": 0.2674587973485075
+      }
+    },
+    {
+      "stage": "diffusion",
+      "policy": "diffusion",
+      "metrics": {
+        "quality": 0.7606277777777777,
+        "balanced": 0.15648968836591357,
+        "cost": -0.10947026000777711,
+        "composite": 0.269215735378638
+      }
+    },
+    {
+      "stage": "diffusion",
+      "policy": "kernel",
+      "metrics": {
+        "quality": 0.7506277777777777,
+        "balanced": 0.14102342969243295,
+        "cost": -0.10915179687103606,
+        "composite": 0.26083313686639154
+      }
+    },
+    {
+      "stage": "diffusion",
+      "policy": "kernel_task_only",
+      "metrics": {
+        "quality": 0.7506277777777777,
+        "balanced": 0.1423362055399864,
+        "cost": -0.10915179687103606,
+        "composite": 0.261270728815576
+      }
+    },
+    {
+      "stage": "neighbors",
+      "policy": "global",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.14552687162784234,
+        "cost": -0.10915179687103606,
+        "composite": 0.2690009508448613
+      }
+    },
+    {
+      "stage": "neighbors",
+      "policy": "task_prior",
+      "metrics": {
+        "quality": 0.7631277777777776,
+        "balanced": 0.14704146539734475,
+        "cost": -0.10915179687103606,
+        "composite": 0.2670058154346954
+      }
+    },
+    {
+      "stage": "neighbors",
+      "policy": "knn",
+      "metrics": {
+        "quality": 0.7606277777777777,
+        "balanced": 0.146811026578352,
+        "cost": -0.10915179687103606,
+        "composite": 0.26609566916169786
+      }
+    },
+    {
+      "stage": "signal",
+      "policy": "confidence_graph",
+      "metrics": {
+        "quality": 0.7531277777777777,
+        "balanced": 0.1594227555823745,
+        "cost": -0.10915179687103606,
+        "composite": 0.2677995788297054
+      }
+    },
+    {
+      "stage": "signal",
+      "policy": "confidence_linear",
+      "metrics": {
+        "quality": 0.7531277777777777,
+        "balanced": 0.1638773281969839,
+        "cost": -0.1104667821093565,
+        "composite": 0.268846107955135
+      }
+    },
+    {
+      "stage": "signal",
+      "policy": "surprisal_graph",
+      "metrics": {
+        "quality": 0.7531277777777777,
+        "balanced": 0.15745978587680143,
+        "cost": -0.10915179687103606,
+        "composite": 0.26714525559451435
+      }
+    },
+    {
+      "stage": "signal",
+      "policy": "confidence_ablation",
+      "metrics": {
+        "quality": 0.7531277777777777,
+        "balanced": 0.14912880123997144,
+        "cost": -0.10915179687103606,
+        "composite": 0.264368260715571
+      }
+    },
+    {
+      "stage": "structure",
+      "policy": "task_gate",
+      "metrics": {
+        "quality": 0.7506277777777777,
+        "balanced": 0.14672850740890633,
+        "cost": -0.10915179687103606,
+        "composite": 0.2627348294385493
+      }
+    },
+    {
+      "stage": "structure",
+      "policy": "structured_direct",
+      "metrics": {
+        "quality": 0.7606277777777777,
+        "balanced": 0.14822252249376233,
+        "cost": -0.10848927074152502,
+        "composite": 0.2667870098433383
+      }
+    },
+    {
+      "stage": "structure",
+      "policy": "structured_split",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.14686512540743535,
+        "cost": -0.11016473990448511,
+        "composite": 0.2691093877602426
+      }
+    },
+    {
+      "stage": "structure",
+      "policy": "structured_split_no_semantic",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.1502024737165876,
+        "cost": -0.1077211212392017,
+        "composite": 0.2710363767517212
+      }
+    },
+    {
+      "stage": "views",
+      "policy": "body_graph",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.15602792656989872,
+        "cost": -0.10915179687103606,
+        "composite": 0.27250130249221344
+      }
+    },
+    {
+      "stage": "views",
+      "policy": "multi_view_graph",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.15580989444669363,
+        "cost": -0.10915179687103606,
+        "composite": 0.27242862511781174
+      }
+    },
+    {
+      "stage": "views",
+      "policy": "lexical_graph",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.1509439988184818,
+        "cost": -0.10915179687103606,
+        "composite": 0.2708066599084078
+      }
+    },
+    {
+      "stage": "views",
+      "policy": "views_ablation",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.15459651202449373,
+        "cost": -0.10915179687103606,
+        "composite": 0.2720241643104118
+      }
+    }
+  ],
+  "changed_outcome_rows": 420,
+  "manifest_sha256": "e3bbefa4363d1acbab00f0042a3b59a8a9e33ad3a9f912773b9431da8e297048",
+  "poisoning": "all validation and excluded outcomes replaced",
+  "original_predictions_equal": true,
+  "poisoned_predictions_equal": true
+}

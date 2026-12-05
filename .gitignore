@@ -17,6 +17,7 @@ runs/**/process.json
 runs/**/status.json
 runs/**/launcher.json
 runs/**/runner.lock
+runs/router/sol_3h_20261205/query_views.npz
 reports/milestone/*.aux
 reports/milestone/*.log
 reports/milestone/*.out
