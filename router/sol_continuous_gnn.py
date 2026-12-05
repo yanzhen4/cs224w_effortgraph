@@ -109,9 +109,9 @@ def inference(model, context, support, support_y, query, mode):
         return estimate(model, features, edges, groups, targets, prior).cpu().numpy().astype(np.float64)
 
 
-def train(context, x_train, y_train, x_query, mode, snapshots, save_dir=None):
-    torch.manual_seed(SEED)
-    generator = torch.Generator().manual_seed(SEED)
+def train(context, x_train, y_train, x_query, mode, snapshots, save_dir=None, objective='outcomes', init_seed=SEED):
+    torch.manual_seed(init_seed)
+    generator = torch.Generator().manual_seed(init_seed)
     model = ContinuousGraphRouter().to('cuda')
     model.eval()
     features, groups = context.tensors(x_train)
@@ -121,6 +121,7 @@ def train(context, x_train, y_train, x_query, mode, snapshots, save_dir=None):
     predictions = {}
     losses = []
     loss_scale = torch.tensor([1.0, 4.0], device='cuda')
+    coefficients = torch.as_tensor(exp.COEFFICIENTS.T, dtype=torch.float32, device='cuda')
     for epoch in range(1, max(snapshots) + 1):
         model.train()
         order = torch.randperm(len(groups), generator=generator).to('cuda')
@@ -132,8 +133,13 @@ def train(context, x_train, y_train, x_query, mode, snapshots, save_dir=None):
             support = keep.nonzero().flatten()
             edges, prior, y = make_batch(groups, support, targets, raw, mode)
             predicted = estimate(model, features, edges, groups, targets, prior)
-            residual = relative(predicted - y[targets])
-            loss = (residual.square() * loss_scale).mean()
+            if objective == 'expected_regret':
+                prob = torch.softmax((predicted @ coefficients) / 0.08, dim=1)
+                actual = y[targets] @ coefficients
+                loss = (prob * (actual.max(dim=1, keepdim=True).values - actual)).sum(dim=1).mean()
+            else:
+                residual = relative(predicted - y[targets])
+                loss = (residual.square() * loss_scale).mean()
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             optimizer.step()
@@ -150,7 +156,7 @@ def train(context, x_train, y_train, x_query, mode, snapshots, save_dir=None):
     return predictions, losses
 
 
-def cv_mode(split, context, mode, scratch):
+def cv_mode(split, context, mode, scratch, objective):
     candidates = [INITIAL] + [(mode, epoch, margin) for epoch in EPOCHS for margin in MARGINS]
     seed_rewards, seed_picks = [], []
     for seed in exp.CV_SEEDS:
@@ -166,7 +172,8 @@ def cv_mode(split, context, mode, scratch):
                 print(f'{mode} CV seed {seed} fold {fold} | restored', flush=True)
                 continue
             x_train, y_train = split.train.take(support), split.train_y.take(support)
-            predicted, losses = train(context, x_train, y_train, split.train.take(query), mode, EPOCHS)
+            predicted, losses = train(context, x_train, y_train, split.train.take(query), mode, EPOCHS,
+                                      objective=objective)
             actual = exp.reward_cube(split.train_y.take(query), y_train.normalizer())
             for j, (_, epoch, margin) in enumerate(candidates):
                 if epoch:
@@ -215,7 +222,11 @@ def main():
     parser.add_argument('--output', type=Path, default=exp.OUTPUT)
     parser.add_argument('--replay', action='store_true')
     parser.add_argument('--smoke', action='store_true')
+    parser.add_argument('--train-only', action='store_true')
+    parser.add_argument('--objective', choices=('outcomes', 'expected_regret'), default='outcomes')
     args = parser.parse_args()
+    if args.objective == 'expected_regret' and not args.train_only and not args.smoke:
+        parser.error('The expected-regret comparison is run with --train-only.')
     torch.set_num_threads(2)
     if not torch.cuda.is_available():
         raise RuntimeError('Continuous GNN runs on CUDA')
@@ -225,7 +236,7 @@ def main():
         fit, holdout = next(exp.stratified_folds(split.train.group, exp.CV_SEEDS[0]))
         for mode in MODES:
             estimates, _ = train(context, split.train.take(fit), split.train_y.take(fit),
-                                 split.train.take(holdout), mode, (1,))
+                                 split.train.take(holdout), mode, (1,), objective=args.objective)
             assert estimates[1].shape == (len(holdout), 9, 2)
             assert np.isfinite(estimates[1]).all()
             print(f'{mode}: one masked training epoch and held-out inference passed', flush=True)
@@ -240,27 +251,38 @@ def main():
     result = {'stage': RUN, 'settings': exp.SETTINGS, 'actions': exp.ACTION_NAMES, 'cv_seeds': exp.CV_SEEDS,
               'engine': 'cuda_pyg', 'width': WIDTH, 'seed': SEED, 'created_utc': datetime.now(timezone.utc).isoformat(),
               'manifest_sha256': hashlib.sha256(exp.MANIFEST.read_bytes()).hexdigest(), 'train_ids': split.train_ids,
-              'validation_ids': split.valid_ids, 'validation_trials': len(MODES), 'results': {}, 'cv_search': {}}
+              'validation_ids': split.valid_ids, 'validation_trials': 0 if args.train_only else len(MODES),
+              'objective': args.objective, 'results': {}, 'cv_search': {}}
     cache_inputs = (Path(__file__), Path(graph.__file__), exp.MANIFEST,
                     args.descriptions / 'description_embeddings.npz', exp.EMBEDDINGS)
     digest = hashlib.sha256()
+    digest.update(args.objective.encode())
     for path in cache_inputs:
         digest.update(path.read_bytes())
     result['engine_inputs_sha256'] = digest.hexdigest()
     scratch = exp.ROOT.parent / '.cache' / 'sol_3h_20261205' / 'gnn_cv' / digest.hexdigest()[:12]
     scratch.mkdir(parents=True, exist_ok=True)
-    validation = exp.reward_cube(split.valid_y, split.train_y.normalizer())
+    validation = None if args.train_only else exp.reward_cube(split.valid_y, split.train_y.normalizer())
     prefit = []
     for mode in MODES:
-        selected, oof, search = cv_mode(split, context, mode, scratch)
+        selected, oof, search = cv_mode(split, context, mode, scratch, args.objective)
         prefit.append((mode, selected, oof, search))
     for mode, selected, oof, search in prefit:
         params = {s: row['params'] for s, row in zip(exp.SETTINGS, selected)}
+        cv = {s: row['cv'][s] for s, row in zip(exp.SETTINGS, selected)}
+        cv['composite'] = sum(cv.values()) / len(exp.SETTINGS)
+        result['cv_search'][mode] = search
+        if args.train_only:
+            result['results'][mode] = {'params': params, 'cv': cv, 'oof_picks': oof.tolist(),
+                                       'checks': {'masked_training_targets': True}}
+            print(mode, args.objective, 'CV', cv, flush=True)
+            continue
         epochs = sorted({row['epoch'] for row in params.values()} - {0})
         checks = {'masked_training_targets': True, 'checkpoint_replayed': True,
                   'single_query_invariant': True if epochs else None}
         if epochs:
-            estimations, losses = train(context, split.train, split.train_y, split.valid, mode, epochs, args.output)
+            estimations, losses = train(context, split.train, split.train_y, split.valid, mode, epochs, args.output,
+                                         objective=args.objective)
         else:
             estimations, losses = {}, []
         picks = validation_policy(split, context, params, args.output)
@@ -269,13 +291,12 @@ def main():
             if choice['epoch']:
                 initial = exp.choose_actions(estimations[choice['epoch']], split.train_y, choice)[:, j]
                 np.testing.assert_array_equal(initial, picks[:, j])
-        cv = {s: row['cv'][s] for s, row in zip(exp.SETTINGS, selected)}
-        cv['composite'] = sum(cv.values()) / len(exp.SETTINGS)
         observed = exp.metrics(exp.picked_values(validation, picks))
-        result['cv_search'][mode] = search
         result['results'][mode] = {'params': params, 'cv': cv, 'metrics': observed, 'checks': checks,
                                    'picks': picks.tolist(), 'oof_picks': oof.tolist(), 'train_losses': losses}
         print(mode, 'CV', cv, 'validation', observed, flush=True)
+    if args.train_only:
+        artifact = args.output / f'analysis_gnn_{args.objective}_cv.json'
     exp.dumps(artifact, result)
 
 

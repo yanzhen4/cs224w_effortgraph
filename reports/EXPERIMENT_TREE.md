@@ -30,7 +30,11 @@
 ├── U. 同任务随机换边（题干图均衡增益小且可测）
 ├── V. 任务节点跨组传递（125 种整任务留出，回退）
 ├── W. 长题题头、题尾与双视图（检查截断，回退）
-└── X. 整数据集留出（图和结构策略均回退到固定动作）
+├── X. 整数据集留出（图和结构策略均回退到固定动作）
+├── Y. 同一 GNN 用期望 regret 训练（训练 CV 0.26902，回退）
+├── Z. 均衡设置按数据集收缩选择（一次验证 0.27253，保留对照）
+├── AA. 对三种决赛策略重新嵌套选参（进行中）
+└── AB. GNN 目标与消息边的随机初始化复核（L4 进行中）
 ```
 
 ## 0. 已有 GNN + MLP head
@@ -306,3 +310,46 @@ done
 ```
 
 [置换](../runs/router/sol_3h_20261205/analysis_graph_null.json) · [任务图](../runs/router/sol_3h_20261205/analysis_task_transfer.json) · [分段](../runs/router/sol_3h_20261205/analysis_segment_graph.json) · [整数据集留出](../runs/router/sol_3h_20261205/analysis_domain_transfer.json)
+
+## Y. GNN 直接优化期望 regret
+
+复用 M 的宽度、训练批次、配置图和图边消融。用预测 reward 的 softmax 分配动作概率，训练目标改为三个设置的期望 regret，损失使用同一训练支持集归一化的真实 reward。三次五折训练内 CV 中，消息图为 0.26902，去除消息边为 0.26708。M 的连续 outcome 回归消息图为 0.26948，因此回退到连续回归。固定验证集试验数为零。
+
+```sh
+/home/ubuntu/CS224W/.venvs/effortgraph/bin/python router/sol_continuous_gnn.py \
+  --objective expected_regret --train-only
+```
+
+[期望 regret 的训练内预测](../runs/router/sol_3h_20261205/analysis_gnn_expected_regret_cv.json)
+
+## Z. 按数据集学习选择器
+
+质量和省钱设置各用训练集选出的固定配置。均衡设置在同一个小候选库上做内层 CV，并把每个数据集的配对收益向全局收缩。常规外折中，按数据集选参达到 0.27217，同候选库的全局选择为 0.27061。整任务留出时两者为 0.26860 和 0.26843，固定配置为 0.26870。按常规外折成绩锁定优胜规则，再做一次固定验证，质量 0.77063、均衡 0.15613、省钱 -0.10915、综合 0.27253。保留为当前训练内 CV 最高的已验证对照。
+
+```sh
+../.venvs/effortgraph/bin/python router/sol_dataset_selector.py
+../.venvs/effortgraph/bin/python router/sol_dataset_selector.py --validate-winner
+```
+
+[训练内选择](../runs/router/sol_3h_20261205/analysis_dataset_selector.json) · [一次验证的预测](../runs/router/sol_3h_20261205/dataset_selector.json)
+
+## AA. 决赛策略的训练内复核
+
+对任务/结构核、按数据集选择、中位数集成用两个模式各做 48 次外层五折。质量和省钱设为训练选出的固定动作。结构核与数据集策略在每个外折重新选择参数。集成的专家、切换阈值分别经过内层支持集和中层留出，外折仅用于计算 reward。固定验证集试验数为零。
+
+```sh
+for mode in stratified task_blocked; do
+  ../.venvs/effortgraph/bin/python router/sol_finalists.py "$mode" \
+    --repeats 48 --workers 1 --scratch ../.cache/sol_3h_20261205/finalists
+done
+../.venvs/effortgraph/bin/python router/sol_stability_groups.py \
+  --scratch ../.cache/sol_3h_20261205/nested_extended --repeats 96
+```
+
+## AB. 固定训练设置的随机初始化复核
+
+在两个额外五折划分下，配对比较 12 个初始化。所有模型固定宽度 16、20 epochs，均衡切换阈值 0.015。比较连续 outcome 与期望 regret 两种训练目标、保留与去除消息边两种图条件。质量和省钱使用训练选出的固定动作，固定验证集试验数为零。
+
+```sh
+/home/ubuntu/CS224W/.venvs/effortgraph/bin/python router/sol_gnn_repeats.py --seeds 12 --fold-repeats 2
+```

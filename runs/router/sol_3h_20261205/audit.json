@@ -122,6 +122,17 @@
       "engine": "numpy"
     },
     {
+      "stage": "dataset_selector",
+      "policy": "dataset_selector",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.15612534570286613,
+        "cost": -0.10915179687103606,
+        "composite": 0.2725337755365359
+      },
+      "engine": "numpy"
+    },
+    {
       "stage": "diffusion",
       "policy": "diffusion",
       "metrics": {

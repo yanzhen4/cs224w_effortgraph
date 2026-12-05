@@ -178,6 +178,57 @@ def slate_oracles(split):
     return result
 
 
+def score_cost_components(split, picks, default):
+    norm = split.train_y.normalizer()
+    actual = split.valid_y.normalized(norm)
+    rows = np.arange(len(picks))[:, None]
+    observed = actual[rows, picks]
+    baseline = actual[rows, default]
+    gap = observed - baseline
+    result = {}
+    for j, name in enumerate(exp.SETTINGS):
+        component = gap[:, j] * exp.COEFFICIENTS[j]
+        delta = component.sum(axis=1)
+        result[name] = {'switches': int((picks[:, j] != default[:, j]).sum()),
+                        'reward_improved': int((delta > 1e-12).sum()),
+                        'reward_declined': int((delta < -1e-12).sum()),
+                        'mean_score': float(split.valid_y.score[rows[:, 0], picks[:, j]].mean()),
+                        'mean_baseline_score': float(split.valid_y.score[rows[:, 0], default[:, j]].mean()),
+                        'mean_cost_usd': float(split.valid_y.cost[rows[:, 0], picks[:, j]].mean()),
+                        'mean_baseline_cost_usd': float(split.valid_y.cost[rows[:, 0], default[:, j]].mean()),
+                        'mean_quality_contribution': float(component[:, 0].mean()),
+                        'mean_log_cost_contribution': float(component[:, 1].mean())}
+    return result
+
+
+def joint_bootstrap(split, trials, fixed, draws=20000):
+    actual = exp.reward_cube(split.valid_y, split.train_y.normalizer())
+    unique = {}
+    for stage, meta in trials.items():
+        for name, record in meta['results'].items():
+            picks = np.array(record['picks'])
+            key = picks.astype(np.uint8).tobytes()
+            unique.setdefault(key, (stage + '/' + name, exp.picked_values(actual, picks).mean(axis=1)))
+    names, columns = zip(*unique.values())
+    values = np.column_stack(columns) - fixed.mean(axis=1, keepdims=True)
+    estimate = values.mean(axis=0)
+    rng = np.random.default_rng(7351)
+    strata = [np.flatnonzero(split.valid.dataset == name) for name in np.unique(split.valid.dataset)]
+    maximal = []
+    for start in range(0, draws, 250):
+        count = min(draws - start, 250)
+        noise = np.zeros((count, len(names)))
+        for rows in strata:
+            idx = rng.choice(rows, size=(count, len(rows)), replace=True)
+            noise += values[idx].sum(axis=1) / len(values)
+        maximal.extend(np.abs(noise - estimate).max(axis=1))
+    radius = float(np.quantile(maximal, 0.95))
+    best = int(estimate.argmax())
+    return {'distinct_policies': len(names), 'draws': draws, 'best': names[best],
+            'best_composite_gain': float(estimate[best]), 'simultaneous_radius_95': radius,
+            'best_joint_interval_95': [float(estimate[best] - radius), float(estimate[best] + radius)]}
+
+
 def validation_diagnostics(split, trials):
     refs = exp.references(split)
     policies = {name: np.array(refs[name]['picks']) for name in ('fixed per setting (training selected)',
@@ -210,7 +261,10 @@ def validation_diagnostics(split, trials):
             'consensus_vs_simple_structure': simpler,
             'best_validation': '/'.join(best_val[:2]), 'best_train_cv': '/'.join(best_cv[:2]),
             'bootstrap_strata': 'dataset', 'bootstrap_replicates': 20000, 'question_text_overlap': text_overlap(split),
-            'oracle_within_train_ranked_slates': slate_oracles(split)}
+            'oracle_within_train_ranked_slates': slate_oracles(split),
+            'joint_bootstrap_vs_fixed_per_setting': joint_bootstrap(split, trials, fixed),
+            'best_vs_fixed_reward_components': score_cost_components(split, policies['/'.join(best_val[:2])],
+                                                                   policies['fixed per setting (training selected)'])}
 
 
 def main():

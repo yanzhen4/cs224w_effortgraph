@@ -59,6 +59,9 @@ def replay(split, params):
     if params.get('family') == 'consensus':
         from sol_consensus import replay as replay_consensus
         return replay_consensus(split, params)
+    if params.get('family') == 'dataset_selector':
+        from sol_dataset_selector import replay as replay_dataset_selector
+        return replay_dataset_selector(split, params)
     if 'family' in params:
         return experiment.validation_actions(split, params)
     return np.stack([experiment.validation_actions(split, params[s])[:, j]
@@ -108,9 +111,9 @@ def check_fold_features(split):
 
 def check_saved_predictions(out, metrics_only=False):
     trials = read_trials(out)
-    consensus = bool({'consensus', 'consensus_ablation'}.intersection(trials))
-    split = experiment.load_split(with_views=not metrics_only and bool(experiment.VIEW_STAGES.intersection(trials) or consensus),
-                                  with_signal=not metrics_only and bool(experiment.SIGNAL_STAGES.intersection(trials) or consensus),
+    composite_models = bool({'consensus', 'consensus_ablation', 'dataset_selector'}.intersection(trials))
+    split = experiment.load_split(with_views=not metrics_only and bool(experiment.VIEW_STAGES.intersection(trials) or composite_models),
+                                  with_signal=not metrics_only and bool(experiment.SIGNAL_STAGES.intersection(trials) or composite_models),
                                   with_retrieval=not metrics_only and bool(experiment.RETRIEVAL_STAGES.intersection(trials)))
     checks = {}
     if not metrics_only:

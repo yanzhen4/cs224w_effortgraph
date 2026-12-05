@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-05T10:25:59.980718+00:00",
-  "current_branch": "T · expanded nested CV running; validation results locked",
+  "updated_utc": "2026-12-05T10:55:46.631607+00:00",
+  "current_branch": "T / AA / AB · nested and initialization robustness",
   "target_composite": 0.3,
   "completed_experiments": [
     {
@@ -37,6 +37,12 @@
       "artifact": "cost_focus.json",
       "validation_trials": 2,
       "train_cv_candidates": 18
+    },
+    {
+      "stage": "dataset_selector",
+      "artifact": "dataset_selector.json",
+      "validation_trials": 1,
+      "train_cv_candidates": 2
     },
     {
       "stage": "diffusion",
@@ -105,8 +111,18 @@
       "train_cv_candidates": 16
     },
     {
+      "stage": "analysis_dataset_selector",
+      "artifact": "analysis_dataset_selector.json",
+      "validation_trials": 0
+    },
+    {
       "stage": "analysis_domain_transfer",
       "artifact": "analysis_domain_transfer.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_gnn_expected_regret_cv",
+      "artifact": "analysis_gnn_expected_regret_cv.json",
       "validation_trials": 0
     },
     {
@@ -160,9 +176,9 @@
       "validation_trials": 0
     }
   ],
-  "validation_trials": 46,
-  "unique_validation_prediction_matrices": 40,
-  "train_cv_candidates": 307,
+  "validation_trials": 47,
+  "unique_validation_prediction_matrices": 41,
+  "train_cv_candidates": 309,
   "best_validation": {
     "stage": "consensus",
     "policy": "median",
@@ -180,19 +196,19 @@
     }
   },
   "best_train_cv": {
-    "stage": "structure",
-    "policy": "structured_split_no_semantic",
+    "stage": "dataset_selector",
+    "policy": "dataset_selector",
     "metrics": {
       "quality": 0.7706277777777778,
-      "balanced": 0.15020247371658763,
-      "cost": -0.1077211212392017,
-      "composite": 0.2710363767517212
+      "balanced": 0.15612534570286615,
+      "cost": -0.10915179687103609,
+      "composite": 0.27253377553653596
     },
     "train_cv": {
-      "quality": 0.7869377001115226,
-      "balanced": 0.14711027603141535,
-      "cost": -0.11929158442393216,
-      "composite": 0.27158546390633526
+      "quality": 0.7869377001115228,
+      "balanced": 0.14900802594446583,
+      "cost": -0.11944517867045866,
+      "composite": 0.27216684912850997
     }
   }
 }

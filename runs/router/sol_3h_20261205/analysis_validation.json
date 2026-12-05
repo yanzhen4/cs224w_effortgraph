@@ -952,14 +952,14 @@
         }
       }
     },
-    "structure/structured_split_no_semantic": {
+    "dataset_selector/dataset_selector": {
       "all": {
         "n": 100,
         "reward": {
           "quality": 0.7706277777777778,
-          "balanced": 0.15020247371658763,
-          "cost": -0.1077211212392017,
-          "composite": 0.2710363767517212
+          "balanced": 0.15612534570286615,
+          "cost": -0.10915179687103609,
+          "composite": 0.27253377553653596
         },
         "actions": {
           "quality": {
@@ -972,54 +972,42 @@
           },
           "balanced": {
             "gpt-5-nano low": {
-              "n": 12,
-              "mean_score": 0.75,
-              "mean_cost_usd": 0.00021051666666666664,
-              "mean_reward": 0.2782941639878536
+              "n": 13,
+              "mean_score": 0.7692307692307693,
+              "mean_cost_usd": 0.0002004230769230769,
+              "mean_reward": 0.2904430490897583
             },
             "gpt-5-nano medium": {
-              "n": 7,
-              "mean_score": 0.5714285714285714,
-              "mean_cost_usd": 0.0018352285714285713,
-              "mean_reward": 0.07744834510859555
-            },
-            "gpt-5-mini low": {
-              "n": 73,
-              "mean_score": 0.6772298325722984,
-              "mean_cost_usd": 0.0013562191780821917,
-              "mean_reward": 0.13976826966000291
-            },
-            "gpt-5-mini medium": {
               "n": 5,
               "mean_score": 0.8,
-              "mean_cost_usd": 0.0056209,
-              "mean_reward": 0.13333870169154638
+              "mean_cost_usd": 0.0018774700000000002,
+              "mean_reward": 0.20000196364614004
+            },
+            "gpt-5-mini low": {
+              "n": 77,
+              "mean_score": 0.6680230880230881,
+              "mean_cost_usd": 0.001361253246753247,
+              "mean_reward": 0.13436031626263725
+            },
+            "gpt-5-mini medium": {
+              "n": 3,
+              "mean_score": 0.6666666666666666,
+              "mean_cost_usd": 0.007879833333333334,
+              "mean_reward": 0.04126568265434111
             },
             "gpt-5 low": {
-              "n": 3,
-              "mean_score": 0.7916666666666666,
-              "mean_cost_usd": 0.007439583333333333,
-              "mean_reward": 0.08960059813546782
+              "n": 2,
+              "mean_score": 1.0,
+              "mean_cost_usd": 0.00882,
+              "mean_reward": 0.1836118568514824
             }
           },
           "cost": {
             "gpt-5-nano low": {
-              "n": 93,
-              "mean_score": 0.4321445639187575,
-              "mean_cost_usd": 0.0003092155913978495,
-              "mean_reward": -0.10324664546895201
-            },
-            "gpt-5-nano medium": {
-              "n": 4,
-              "mean_score": 0.75,
-              "mean_cost_usd": 0.001552975,
-              "mean_reward": -0.1849296559787138
-            },
-            "gpt-5-mini low": {
-              "n": 3,
-              "mean_score": 1.0,
-              "mean_cost_usd": 0.0017611666666666667,
-              "mean_reward": -0.14348515713092536
+              "n": 100,
+              "mean_score": 0.42189444444444446,
+              "mean_cost_usd": 0.00034181650000000017,
+              "mean_reward": -0.10915179687103606
             }
           }
         }
@@ -1028,9 +1016,9 @@
         "n": 31,
         "reward": {
           "quality": 0.8084767025089606,
-          "balanced": 0.16175599859499407,
-          "cost": -0.1512171640459007,
-          "composite": 0.27300517901935134
+          "balanced": 0.17707939732517594,
+          "cost": -0.1558322467292374,
+          "composite": 0.27657461770163305
         },
         "actions": {
           "quality": {
@@ -1043,42 +1031,30 @@
           },
           "balanced": {
             "gpt-5-mini low": {
-              "n": 23,
-              "mean_score": 0.8016425120772948,
-              "mean_cost_usd": 0.0020119130434782606,
-              "mean_reward": 0.17734524580785574
+              "n": 26,
+              "mean_score": 0.8245299145299145,
+              "mean_cost_usd": 0.0018917980769230767,
+              "mean_reward": 0.19224771366978718
             },
             "gpt-5-mini medium": {
-              "n": 5,
-              "mean_score": 0.8,
-              "mean_cost_usd": 0.0056209,
-              "mean_reward": 0.13333870169154638
+              "n": 3,
+              "mean_score": 0.6666666666666666,
+              "mean_cost_usd": 0.007879833333333334,
+              "mean_reward": 0.04126568265434111
             },
             "gpt-5 low": {
-              "n": 3,
-              "mean_score": 0.7916666666666666,
-              "mean_cost_usd": 0.007439583333333333,
-              "mean_reward": 0.08960059813546782
+              "n": 2,
+              "mean_score": 1.0,
+              "mean_cost_usd": 0.00882,
+              "mean_reward": 0.1836118568514824
             }
           },
           "cost": {
             "gpt-5-nano low": {
-              "n": 24,
-              "mean_score": 0.3828935185185185,
-              "mean_cost_usd": 0.00041949375,
-              "mean_reward": -0.14656491625480375
-            },
-            "gpt-5-nano medium": {
-              "n": 4,
-              "mean_score": 0.75,
-              "mean_cost_usd": 0.001552975,
-              "mean_reward": -0.1849296559787138
-            },
-            "gpt-5-mini low": {
-              "n": 3,
-              "mean_score": 1.0,
-              "mean_cost_usd": 0.0017611666666666667,
-              "mean_reward": -0.14348515713092536
+              "n": 31,
+              "mean_score": 0.36094982078853044,
+              "mean_cost_usd": 0.0004997564516129032,
+              "mean_reward": -0.1558322467292374
             }
           }
         }
@@ -1087,9 +1063,9 @@
         "n": 31,
         "reward": {
           "quality": 0.8064516129032258,
-          "balanced": 0.20142634351071292,
+          "balanced": 0.2056925888842272,
           "cost": -0.03442628856941067,
-          "composite": 0.32448388928150934
+          "composite": 0.32590597107268077
         },
         "actions": {
           "quality": {
@@ -1102,16 +1078,16 @@
           },
           "balanced": {
             "gpt-5-nano low": {
-              "n": 12,
-              "mean_score": 0.75,
-              "mean_cost_usd": 0.00021051666666666664,
-              "mean_reward": 0.2782941639878536
+              "n": 13,
+              "mean_score": 0.7692307692307693,
+              "mean_cost_usd": 0.0002004230769230769,
+              "mean_reward": 0.2904430490897583
             },
             "gpt-5-mini low": {
-              "n": 19,
-              "mean_score": 0.6842105263157895,
-              "mean_cost_usd": 0.0008734342105263158,
-              "mean_reward": 0.1528782463672557
+              "n": 18,
+              "mean_score": 0.6666666666666666,
+              "mean_cost_usd": 0.0008720416666666666,
+              "mean_reward": 0.1444839231802325
             }
           },
           "cost": {
@@ -1128,9 +1104,9 @@
         "n": 38,
         "reward": {
           "quality": 0.7105263157894737,
-          "balanced": 0.09898933595741684,
+          "balanced": 0.09859481573145032,
           "cost": -0.13203066033803987,
-          "composite": 0.2258283304696169
+          "composite": 0.22569682372762803
         },
         "actions": {
           "quality": {
@@ -1143,16 +1119,16 @@
           },
           "balanced": {
             "gpt-5-nano medium": {
-              "n": 7,
-              "mean_score": 0.5714285714285714,
-              "mean_cost_usd": 0.0018352285714285713,
-              "mean_reward": 0.07744834510859555
+              "n": 5,
+              "mean_score": 0.8,
+              "mean_cost_usd": 0.0018774700000000002,
+              "mean_reward": 0.20000196364614004
             },
             "gpt-5-mini low": {
-              "n": 31,
-              "mean_score": 0.5806451612903226,
-              "mean_cost_usd": 0.0011656370967741939,
-              "mean_reward": 0.10385343066521516
+              "n": 33,
+              "mean_score": 0.5454545454545454,
+              "mean_cost_usd": 0.001210090909090909,
+              "mean_reward": 0.08323009635043674
             }
           },
           "cost": {
@@ -1379,6 +1355,220 @@
               "mean_score": 0.5,
               "mean_cost_usd": 0.002015125,
               "mean_reward": 0.013448354940454516
+            }
+          },
+          "cost": {
+            "gpt-5-nano low": {
+              "n": 38,
+              "mean_score": 0.3157894736842105,
+              "mean_cost_usd": 0.0003348513157894737,
+              "mean_reward": -0.13203066033803987
+            }
+          }
+        }
+      }
+    },
+    "structure/structured_split_no_semantic": {
+      "all": {
+        "n": 100,
+        "reward": {
+          "quality": 0.7706277777777778,
+          "balanced": 0.15020247371658763,
+          "cost": -0.1077211212392017,
+          "composite": 0.2710363767517212
+        },
+        "actions": {
+          "quality": {
+            "gpt-5 high": {
+              "n": 100,
+              "mean_score": 0.7706277777777777,
+              "mean_cost_usd": 0.0421582125,
+              "mean_reward": 0.7706277777777777
+            }
+          },
+          "balanced": {
+            "gpt-5-nano low": {
+              "n": 12,
+              "mean_score": 0.75,
+              "mean_cost_usd": 0.00021051666666666664,
+              "mean_reward": 0.2782941639878536
+            },
+            "gpt-5-nano medium": {
+              "n": 7,
+              "mean_score": 0.5714285714285714,
+              "mean_cost_usd": 0.0018352285714285713,
+              "mean_reward": 0.07744834510859555
+            },
+            "gpt-5-mini low": {
+              "n": 73,
+              "mean_score": 0.6772298325722984,
+              "mean_cost_usd": 0.0013562191780821917,
+              "mean_reward": 0.13976826966000291
+            },
+            "gpt-5-mini medium": {
+              "n": 5,
+              "mean_score": 0.8,
+              "mean_cost_usd": 0.0056209,
+              "mean_reward": 0.13333870169154638
+            },
+            "gpt-5 low": {
+              "n": 3,
+              "mean_score": 0.7916666666666666,
+              "mean_cost_usd": 0.007439583333333333,
+              "mean_reward": 0.08960059813546782
+            }
+          },
+          "cost": {
+            "gpt-5-nano low": {
+              "n": 93,
+              "mean_score": 0.4321445639187575,
+              "mean_cost_usd": 0.0003092155913978495,
+              "mean_reward": -0.10324664546895201
+            },
+            "gpt-5-nano medium": {
+              "n": 4,
+              "mean_score": 0.75,
+              "mean_cost_usd": 0.001552975,
+              "mean_reward": -0.1849296559787138
+            },
+            "gpt-5-mini low": {
+              "n": 3,
+              "mean_score": 1.0,
+              "mean_cost_usd": 0.0017611666666666667,
+              "mean_reward": -0.14348515713092536
+            }
+          }
+        }
+      },
+      "livebench": {
+        "n": 31,
+        "reward": {
+          "quality": 0.8084767025089606,
+          "balanced": 0.16175599859499407,
+          "cost": -0.1512171640459007,
+          "composite": 0.27300517901935134
+        },
+        "actions": {
+          "quality": {
+            "gpt-5 high": {
+              "n": 31,
+              "mean_score": 0.8084767025089606,
+              "mean_cost_usd": 0.05120616935483871,
+              "mean_reward": 0.8084767025089606
+            }
+          },
+          "balanced": {
+            "gpt-5-mini low": {
+              "n": 23,
+              "mean_score": 0.8016425120772948,
+              "mean_cost_usd": 0.0020119130434782606,
+              "mean_reward": 0.17734524580785574
+            },
+            "gpt-5-mini medium": {
+              "n": 5,
+              "mean_score": 0.8,
+              "mean_cost_usd": 0.0056209,
+              "mean_reward": 0.13333870169154638
+            },
+            "gpt-5 low": {
+              "n": 3,
+              "mean_score": 0.7916666666666666,
+              "mean_cost_usd": 0.007439583333333333,
+              "mean_reward": 0.08960059813546782
+            }
+          },
+          "cost": {
+            "gpt-5-nano low": {
+              "n": 24,
+              "mean_score": 0.3828935185185185,
+              "mean_cost_usd": 0.00041949375,
+              "mean_reward": -0.14656491625480375
+            },
+            "gpt-5-nano medium": {
+              "n": 4,
+              "mean_score": 0.75,
+              "mean_cost_usd": 0.001552975,
+              "mean_reward": -0.1849296559787138
+            },
+            "gpt-5-mini low": {
+              "n": 3,
+              "mean_score": 1.0,
+              "mean_cost_usd": 0.0017611666666666667,
+              "mean_reward": -0.14348515713092536
+            }
+          }
+        }
+      },
+      "mmlu_pro": {
+        "n": 31,
+        "reward": {
+          "quality": 0.8064516129032258,
+          "balanced": 0.20142634351071292,
+          "cost": -0.03442628856941067,
+          "composite": 0.32448388928150934
+        },
+        "actions": {
+          "quality": {
+            "gpt-5 high": {
+              "n": 31,
+              "mean_score": 0.8064516129032258,
+              "mean_cost_usd": 0.01842423387096774,
+              "mean_reward": 0.8064516129032258
+            }
+          },
+          "balanced": {
+            "gpt-5-nano low": {
+              "n": 12,
+              "mean_score": 0.75,
+              "mean_cost_usd": 0.00021051666666666664,
+              "mean_reward": 0.2782941639878536
+            },
+            "gpt-5-mini low": {
+              "n": 19,
+              "mean_score": 0.6842105263157895,
+              "mean_cost_usd": 0.0008734342105263158,
+              "mean_reward": 0.1528782463672557
+            }
+          },
+          "cost": {
+            "gpt-5-nano low": {
+              "n": 31,
+              "mean_score": 0.6129032258064516,
+              "mean_cost_usd": 0.00019241451612903227,
+              "mean_reward": -0.03442628856941067
+            }
+          }
+        }
+      },
+      "supergpqa": {
+        "n": 38,
+        "reward": {
+          "quality": 0.7105263157894737,
+          "balanced": 0.09898933595741684,
+          "cost": -0.13203066033803987,
+          "composite": 0.2258283304696169
+        },
+        "actions": {
+          "quality": {
+            "gpt-5 high": {
+              "n": 38,
+              "mean_score": 0.7105263157894737,
+              "mean_cost_usd": 0.05413891447368421,
+              "mean_reward": 0.7105263157894737
+            }
+          },
+          "balanced": {
+            "gpt-5-nano medium": {
+              "n": 7,
+              "mean_score": 0.5714285714285714,
+              "mean_cost_usd": 0.0018352285714285713,
+              "mean_reward": 0.07744834510859555
+            },
+            "gpt-5-mini low": {
+              "n": 31,
+              "mean_score": 0.5806451612903226,
+              "mean_cost_usd": 0.0011656370967741939,
+              "mean_reward": 0.10385343066521516
             }
           },
           "cost": {
@@ -2900,12 +3090,12 @@
         ]
       }
     },
-    "structure/structured_split_no_semantic": {
+    "dataset_selector/dataset_selector": {
       "difference": {
         "quality": 0.0,
-        "balanced": 0.004675602088745245,
-        "cost": 0.001430675631834371,
-        "composite": 0.002035425906859872
+        "balanced": 0.010598474075023775,
+        "cost": 0.0,
+        "composite": 0.0035328246916745917
       },
       "interval_95": {
         "quality": [
@@ -2913,16 +3103,16 @@
           0.0
         ],
         "balanced": [
-          -0.014390160362710817,
-          0.022443837917926836
+          -0.006498408908504091,
+          0.02691876289622874
         ],
         "cost": [
-          -0.005024876415500101,
-          0.007931145612335384
+          0.0,
+          0.0
         ],
         "composite": [
-          -0.0046368399285327605,
-          0.00832769569566217
+          -0.0021661363028346974,
+          0.00897292096540958
         ]
       }
     },
@@ -2949,6 +3139,32 @@
         "composite": [
           -0.005998249837203466,
           0.005632238286490703
+        ]
+      }
+    },
+    "structure/structured_split_no_semantic": {
+      "difference": {
+        "quality": 0.0,
+        "balanced": 0.004675602088745245,
+        "cost": 0.001430675631834371,
+        "composite": 0.002035425906859872
+      },
+      "interval_95": {
+        "quality": [
+          0.0,
+          0.0
+        ],
+        "balanced": [
+          -0.014390160362710817,
+          0.022443837917926836
+        ],
+        "cost": [
+          -0.005024876415500101,
+          0.007931145612335384
+        ],
+        "composite": [
+          -0.0046368399285327605,
+          0.00832769569566217
         ]
       }
     },
@@ -3294,7 +3510,7 @@
     }
   },
   "best_validation": "consensus/median",
-  "best_train_cv": "structure/structured_split_no_semantic",
+  "best_train_cv": "dataset_selector/dataset_selector",
   "bootstrap_strata": "dataset",
   "bootstrap_replicates": 20000,
   "question_text_overlap": {
@@ -3416,6 +3632,52 @@
           "gpt-5 high"
         ]
       }
+    }
+  },
+  "joint_bootstrap_vs_fixed_per_setting": {
+    "distinct_policies": 41,
+    "draws": 20000,
+    "best": "consensus/median",
+    "best_composite_gain": 0.0039681185678695115,
+    "simultaneous_radius_95": 0.018156857380248248,
+    "best_joint_interval_95": [
+      -0.014188738812378737,
+      0.02212497594811776
+    ]
+  },
+  "best_vs_fixed_reward_components": {
+    "quality": {
+      "switches": 0,
+      "reward_improved": 0,
+      "reward_declined": 0,
+      "mean_score": 0.7706277777777777,
+      "mean_baseline_score": 0.7706277777777777,
+      "mean_cost_usd": 0.0421582125,
+      "mean_baseline_cost_usd": 0.0421582125,
+      "mean_quality_contribution": 0.0,
+      "mean_log_cost_contribution": 0.0
+    },
+    "balanced": {
+      "switches": 24,
+      "reward_improved": 19,
+      "reward_declined": 5,
+      "mean_score": 0.6943777777777776,
+      "mean_baseline_score": 0.6906277777777777,
+      "mean_cost_usd": 0.0015638944999999999,
+      "mean_baseline_cost_usd": 0.0013546625000000001,
+      "mean_quality_contribution": 0.001875,
+      "mean_log_cost_contribution": 0.010029355703608536
+    },
+    "cost": {
+      "switches": 0,
+      "reward_improved": 0,
+      "reward_declined": 0,
+      "mean_score": 0.42189444444444446,
+      "mean_baseline_score": 0.42189444444444446,
+      "mean_cost_usd": 0.00034181650000000017,
+      "mean_baseline_cost_usd": 0.00034181650000000017,
+      "mean_quality_contribution": 0.0,
+      "mean_log_cost_contribution": 0.0
     }
   }
 }
