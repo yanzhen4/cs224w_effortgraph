@@ -50,7 +50,14 @@ def main():
  audit=[]
  for mode in ['graph','self']:
   for seed in range(5):
-   net=AblationRouter(mode=mode);net.load_state_dict(torch.load(BASE/f'{mode}/outer/s{seed}.pt',weights_only=True))
+   checkpoint=BASE/f'{mode}/outer/s{seed}.pt'
+   if checkpoint.exists():
+    net=AblationRouter(mode=mode);net.load_state_dict(torch.load(checkpoint,weights_only=True))
+   else:
+    # Public checkouts contain predictions/caches, not local checkpoint weights.
+    training.DirectSelf=lambda mode=mode:AblationRouter(mode=mode)
+    ep=read(BASE/'selection_lock.json')[mode]['epoch']
+    net,_,_=training.fit(seed,x,y,qx,[ep])
    p=predict(net,x,y,qx);original=np.array(read(BASE/f'{mode}/outer/s{seed}.json')['predictions']);np.testing.assert_array_equal(p,original)
    audit.append(dict(mode=mode,seed=seed,max_error=0))
  for name,cfg in ARMS.items():
