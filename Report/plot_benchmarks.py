@@ -34,6 +34,8 @@ handles,legendlabels=axes[0,0].get_legend_handles_labels();fig.legend(handles,le
 fig.text(.075,.065,'Composite = equal-weight mean of the three objective rewards. Negative rewards are retained.',fontsize=9,color='#4B5563')
 fig.text(.075,.04,'Selected case: split 2 and seed 1 were chosen after observing message-passing gains. MLP uses MiniLM.',fontsize=9,color='#4B5563')
 for ext in ['png','pdf','svg']:fig.savefig(OUT/f'effortgraph_benchmarks_seed1_4panels.{ext}',dpi=240,facecolor='white')
+svg=OUT/'effortgraph_benchmarks_seed1_4panels.svg'
+svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines())+'\n')
 print(OUT/'effortgraph_benchmarks_seed1_4panels.png')
 for table in ['main','ablation']:
  print(table)
