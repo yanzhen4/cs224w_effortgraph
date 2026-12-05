@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "frozen_encoder": true,
+  "text": "same question+options and task names as MiniLM; no extra instruction",
+  "max_tokens": 256,
+  "embedding_dim": 1024,
+  "projection": "concatenate query+task 2048 -> 32; both graph/self use same projection",
+  "architecture": "current same-model mean graph, linear head; matched direct32 self baseline",
+  "train": 613,
+  "test": "original split2 96; new200 unused",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "report": "seed1 and all-seed average; no post-hoc seed replacement",
+  "selection": "same inner3 folds x seeds0,1; epochs12,48,144; training-only normalization",
+  "runner_sha256": "551a4510bd3050205c2ad44811fdb78444590bc627d58ba1513c181b3309662e"
+}

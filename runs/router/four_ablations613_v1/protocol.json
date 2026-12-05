@@ -1,0 +1,67 @@
+{
+  "arms": {
+    "same_effort": {
+      "topology": "effort"
+    },
+    "both_relations": {
+      "topology": "both"
+    },
+    "random_2241205": {
+      "topology": "random",
+      "permutation_seed": 2241205
+    },
+    "random_2241206": {
+      "topology": "random",
+      "permutation_seed": 2241206
+    },
+    "random_2241207": {
+      "topology": "random",
+      "permutation_seed": 2241207
+    },
+    "no_question_graph": {
+      "text": "no_question"
+    },
+    "no_question_self": {
+      "text": "no_question",
+      "mode": "self"
+    },
+    "no_task_graph": {
+      "text": "no_task"
+    },
+    "no_task_self": {
+      "text": "no_task",
+      "mode": "self"
+    },
+    "duplicate_self64": {
+      "mode": "duplicate"
+    }
+  },
+  "train": 613,
+  "test": 96,
+  "encoder": "frozen cached Qwen3-Embedding-0.6B",
+  "epochs": [
+    12,
+    48,
+    144
+  ],
+  "inner_seeds": [
+    0,
+    1
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "selection": "3 inner task-stratified folds, pooled composite reward; earliest epoch on tie",
+  "normalization": "same support-only minibatch and training-pool normalization",
+  "text_ablation": "zero entire question or task embedding block; retain projection dimensions",
+  "capacity": "duplicate own32 twice then same Linear64->2; identical parameter count, redundant representation",
+  "random_graph": "three fixed node permutations of same-model graph; preserve topology and degree2",
+  "baseline": "reuse original Qwen predictions after PyG checkpoint replay for all five seeds",
+  "subset_analysis": "all three datasets plus all task groups; report sizes, seed1, seed mean; no subset selection",
+  "code_sha256": "61659f958d8b1629b0f67c3d3b72d0c6a92be6bece9d2c0232a127be42753c55",
+  "manifest_sha256": "3d93ce7f02d255730cad6aa45f32069f0b5f6548e9a22b7c9731e8790b7759bd"
+}

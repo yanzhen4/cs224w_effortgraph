@@ -1,6 +1,6 @@
 # EffortGraph 实验报告
 
-本目录汇总当前主实验表、图结构消融表，以及跨 benchmark 的四指标柱状图。
+本文汇总主实验、图结构消融、跨 benchmark 表现及编码器比较。模型公式、训练设置和复现步骤见 [方法说明](METHOD.md)。
 
 ## 实验设置
 
@@ -53,6 +53,43 @@
 ![EffortGraph 在三个 benchmark 上的四项表现](figures/effortgraph_benchmarks_seed1_4panels.png)
 
 [PDF 矢量版](figures/effortgraph_benchmarks_seed1_4panels.pdf) · [SVG 矢量版](figures/effortgraph_benchmarks_seed1_4panels.svg)
+
+## 编码器比较
+
+新增三个 BERT 家族模型：BERT-base、RoBERTa-base、DistilBERT-base，并与 MiniLM、Qwen3-Embedding-0.6B 比较。冻结编码器，统一613/96划分；每种编码器分别训练有／无消息传递版本。
+
+### 五个训练种子的平均结果
+
+这里平均的是同一划分上的seed 0–4，不是五折交叉验证。
+
+| 编码器 | 有消息传递 | 无消息传递 | 相对增益 | 正向种子数 |
+|---|---:|---:|---:|---:|
+| MiniLM-L6-v2 | 0.27935 | 0.27992 | -0.20% | 3/5 |
+| BERT-base | 0.28120 | 0.28159 | -0.14% | 1/5 |
+| RoBERTa-base | 0.28188 | 0.28095 | +0.33% | 2/5 |
+| DistilBERT-base | 0.28237 | 0.28080 | +0.56% | 3/5 |
+| Qwen3-Embedding-0.6B | 0.28265 | 0.27958 | +1.10% | 4/5 |
+
+### 固定 seed 1 的结果
+
+| 编码器 | 有消息传递 | 无消息传递 | 相对增益 |
+|---|---:|---:|---:|
+| MiniLM-L6-v2 | 0.28133 | 0.26946 | +4.40% |
+| BERT-base | 0.27473 | 0.27523 | -0.18% |
+| RoBERTa-base | 0.28132 | 0.27870 | +0.94% |
+| DistilBERT-base | 0.28307 | 0.27675 | +2.28% |
+| Qwen3-Embedding-0.6B | 0.28211 | 0.26905 | +4.86% |
+
+观察：Qwen 的五种子平均分与平均消息传递增益最高；DistilBERT 的 seed 1 消息传递版本绝对分数最高。当前报告选择 Qwen 作为最终编码器。不同编码器的预训练目标、池化方式和输入投影参数量均有差异，这组实验比较的是完整编码配置。
+
+## 写作口径与结果来源
+
+- 消息传递的相对增益 = (有消息传递 reward − 无消息传递 reward) / 无消息传递 reward。
+- seed 1 主表是选定案例；编码器平均表提供跨初始化的补充结果。
+- 图消融只有边与自身对照，不展示文本消融。
+- benchmark 图比较最终模型与baseline，不展示每个benchmark的图消融。
+- PyG复现综合reward为0.2821101344001052；逐项预测与原PyTorch版本完全一致。
+- [编码器精确数值](encoder_results.json)；[主表、消融与benchmark精确数值](results.json)。
 
 ## 文件与图表重建
 

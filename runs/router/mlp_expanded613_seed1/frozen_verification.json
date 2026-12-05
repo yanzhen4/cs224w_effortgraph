@@ -1,0 +1,10 @@
+{
+  "checkpoint_replay": "all three passed",
+  "independent_score_recompute": "passed",
+  "rewards": [
+    0.5837270021645021,
+    0.11256262306491926,
+    -0.14613633926887937
+  ],
+  "composite": 0.183384428653514
+}

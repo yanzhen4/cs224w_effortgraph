@@ -1,0 +1,47 @@
+{
+  "MiniLM": {
+    "graph_mean": 0.27935468101266625,
+    "self_mean": 0.2799228549761247,
+    "relative_gain_pct": -0.20297519597207714,
+    "seed1_graph": 0.281334250691099,
+    "seed1_self": 0.2694644182067845,
+    "seed1_gain_pct": 4.40497211591242,
+    "positive_seeds": 3
+  },
+  "Qwen3-Embedding-0.6B": {
+    "graph_mean": 0.28264799240181915,
+    "self_mean": 0.27957601450795794,
+    "relative_gain_pct": 1.0987988004864224,
+    "seed1_graph": 0.2821101344001052,
+    "seed1_self": 0.2690460324759645,
+    "seed1_gain_pct": 4.855712535105972,
+    "positive_seeds": 4
+  },
+  "bert_base": {
+    "graph_mean": 0.28120078169454205,
+    "self_mean": 0.28159044949800294,
+    "relative_gain_pct": -0.13838104387260408,
+    "seed1_graph": 0.2747264262700821,
+    "seed1_self": 0.27523471008487027,
+    "seed1_gain_pct": -0.18467286143940553,
+    "positive_seeds": 1
+  },
+  "roberta_base": {
+    "graph_mean": 0.28187859192924736,
+    "self_mean": 0.2809519449893474,
+    "relative_gain_pct": 0.32982399888177305,
+    "seed1_graph": 0.2813168235182669,
+    "seed1_self": 0.2786993349838199,
+    "seed1_gain_pct": 0.9391800431095332,
+    "positive_seeds": 2
+  },
+  "distilbert_base": {
+    "graph_mean": 0.2823720292848498,
+    "self_mean": 0.28080396356267656,
+    "relative_gain_pct": 0.5584200814968909,
+    "seed1_graph": 0.28307240780304505,
+    "seed1_self": 0.2767532883117283,
+    "seed1_gain_pct": 2.2833042128840297,
+    "positive_seeds": 3
+  }
+}

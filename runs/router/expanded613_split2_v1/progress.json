@@ -1,0 +1,5 @@
+{
+  "stage": "complete",
+  "checkpoint_replay": 10,
+  "target_mask_checks": "passed"
+}

@@ -1,0 +1,19 @@
+{
+  "seed": 1,
+  "epochs": 12,
+  "train": 613,
+  "test": 96,
+  "encoder": "frozen Qwen3-Embedding-0.6B cache",
+  "change": "adj @ h replaced by PyG MessagePassing(mean), 18 directed edges, no self loops",
+  "training": "same fit function, initialization order, batch32, AdamW .001 weight_decay .01, support-only normalization",
+  "torch": "2.15.0",
+  "pyg": "2.8.1",
+  "source_hashes": {
+    "data/expanded613_split2_v1/manifest.json": "3d93ce7f02d255730cad6aa45f32069f0b5f6548e9a22b7c9731e8790b7759bd",
+    "data/expanded613_split2_v1/scores.jsonl": "b3b5effb36b087f9735b25b6882eed075c5374bdfbdbfe7d819446676742b680",
+    "runs/router/strong_encoder613_qwen_v1/embeddings.npz": "e0a681c8e484c453f362fbd2f4bfdbe505050f748375db052321e23e24b0b4c3",
+    "runs/router/strong_encoder613_qwen_v1/selection_lock.json": "43093676e873455e387f494c6a3537e52a540dc269faebd3da3e97cabbe97386",
+    "router/pyg_effortgraph.py": "4b71b31a6cbf2aabacbaa939cb7df175a775e53d1b2884bf284251fc86ba701d",
+    "router/direct_self_ablation.py": "5d04f7e5c9118c2a2fe4befae7ab6aee3a06c088cf04d0297e6475fcdf2cf561"
+  }
+}

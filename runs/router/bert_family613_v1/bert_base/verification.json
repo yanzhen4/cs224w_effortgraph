@@ -1,0 +1,5 @@
+{
+  "independent_actions_and_rewards": "10 checkpoints passed",
+  "single_batch_action_mismatches": 0,
+  "checkpoint_replay": 10
+}

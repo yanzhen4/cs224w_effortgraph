@@ -1,0 +1,39 @@
+{
+  "models": {
+    "bert_base": {
+      "model": "google-bert/bert-base-uncased",
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594"
+    },
+    "roberta_base": {
+      "model": "FacebookAI/roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b"
+    },
+    "distilbert_base": {
+      "model": "distilbert/distilbert-base-uncased",
+      "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be"
+    }
+  },
+  "training": "same graph/self models and inner-selection settings as Qwen comparison",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "train": 613,
+  "test": 96,
+  "new200_test_used": false,
+  "report": "all models; seed1 and five-seed mean; no seed re-selection",
+  "pooling": "attention-masked last-layer mean, including special tokens, then L2 normalization",
+  "max_tokens": 256,
+  "frozen_encoder": true,
+  "embedding_dim": 768,
+  "projection": "concatenated question/task1536 ->32; graph/self same projection",
+  "input_text": "same as MiniLM/Qwen; no extra instruction",
+  "normalization": "training-only; identical existing experiment scheme",
+  "selection": "inner3 task-stratified folds x seeds0,1; epochs12,48,144; earliest epoch on ties",
+  "runner_sha256": "d028812a38ea24fe28d7e5ac9f4b94e4499895b1aac16a8a9c902eb50ecd97d8",
+  "model": "FacebookAI/roberta-base",
+  "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b"
+}

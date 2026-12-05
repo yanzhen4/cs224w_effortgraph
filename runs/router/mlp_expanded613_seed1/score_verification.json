@@ -1,0 +1,9 @@
+{
+  "two_stage_rewards": [
+    0.6045603354978355,
+    0.11090901889774218,
+    -0.13798376397626191
+  ],
+  "composite": 0.1924951968064386,
+  "independent_score_recompute": "passed"
+}

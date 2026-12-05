@@ -1,0 +1,8 @@
+{
+  "stage": "passed",
+  "independent_action_reward_recomputations": 60,
+  "new_checkpoint_replays": 50,
+  "reused_baseline_replays": 10,
+  "single_batch_action_mismatches": 0,
+  "subset_count_and_weighted_mean_checks": "passed"
+}

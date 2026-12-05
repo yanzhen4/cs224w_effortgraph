@@ -1,0 +1,12 @@
+{
+  "stage": "passed",
+  "independently_recomputed_predictions_and_rewards": 10,
+  "score_records": 6381,
+  "train_ids": 613,
+  "unchanged_original_test_ids": 96,
+  "new_test_ids_used": 0,
+  "train_test_overlap": 0,
+  "old_and_new_normalizers_equal": true,
+  "checkpoint_replay_count": 10,
+  "single_batch_routing_mismatches": 0
+}

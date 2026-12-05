@@ -1,0 +1,56 @@
+{
+  "baseline_checkpoint_replays": [
+    {
+      "mode": "graph",
+      "seed": 0,
+      "max_error": 0
+    },
+    {
+      "mode": "graph",
+      "seed": 1,
+      "max_error": 0
+    },
+    {
+      "mode": "graph",
+      "seed": 2,
+      "max_error": 0
+    },
+    {
+      "mode": "graph",
+      "seed": 3,
+      "max_error": 0
+    },
+    {
+      "mode": "graph",
+      "seed": 4,
+      "max_error": 0
+    },
+    {
+      "mode": "self",
+      "seed": 0,
+      "max_error": 0
+    },
+    {
+      "mode": "self",
+      "seed": 1,
+      "max_error": 0
+    },
+    {
+      "mode": "self",
+      "seed": 2,
+      "max_error": 0
+    },
+    {
+      "mode": "self",
+      "seed": 3,
+      "max_error": 0
+    },
+    {
+      "mode": "self",
+      "seed": 4,
+      "max_error": 0
+    }
+  ],
+  "masked_input_invariance": "passed",
+  "edge_degrees": "passed"
+}

@@ -1,0 +1,19 @@
+{
+  "device": "mps",
+  "seed": 1,
+  "epochs": 50,
+  "frozen_epochs": 1000,
+  "effective_batch": 32,
+  "microbatch": 8,
+  "max_length": 256,
+  "encoder_lr": 2e-05,
+  "head_lr": 0.0001,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "optimizer": "AdamW",
+  "precision": "float32",
+  "selection": "Final epoch, no test-based selection",
+  "split": "expanded613_split2_v1; 613 training / original96 test; seed1",
+  "manifest_sha256": "3d93ce7f02d255730cad6aa45f32069f0b5f6548e9a22b7c9731e8790b7759bd",
+  "source_sha256": "76ac71c3e464dba3d730dbd2aeda93e4b747fc54c65fc84cc2c3fb857600d82b"
+}
