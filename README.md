@@ -11,6 +11,8 @@ CS224W final project: joint model and reasoning effort selection with graph neur
 
 ## Current results
 
+Current experiments use a [fixed 380-train / 100-test split](data/sampled_v4_balance/fixed_380_100/README.md) from the filtered 480-question set. Frozen, Two-Stage, and Joint share this split across all three objectives, with seed 0 on an NVIDIA L4. [L4 training and resume instructions](router/L4_TRAINING.md). The table below records the earlier five-fold experiments.
+
 The current pilot contains 800 questions and 7,200 scored model responses. The table compares seed 0 across five folds, using identical held-out questions and the final checkpoint. Balance uses 320 training questions per fold; Original MLP uses 640. Full fine-tuning jointly updates MiniLM and the routing head for 50 epochs.
 
 | Router | Quality-first | Balanced | Cost-first |

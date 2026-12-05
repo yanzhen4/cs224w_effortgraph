@@ -1,5 +1,9 @@
 # 文件结构
 
+当前实验划分：[fixed_380_100](sampled_v4_balance/fixed_380_100/README.md)，从统一筛选后的 480 题中固定取 380 题训练、100 题测试，所有 setting 和 router 共用。
+
+历史固定划分：[sampled_v3_fixed](sampled_v3_fixed/README.md)，320 题训练、160 题测试。
+
 新增实验数据：`sampled_v2_balance/` 保存三个 setting 的 balance 训练划分、原测试划分和抽样代码，见 [Balance 数据说明](sampled_v2_balance/README.md)。
 
 ```text

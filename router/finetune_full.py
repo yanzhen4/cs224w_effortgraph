@@ -54,16 +54,23 @@ def main():
     ap.add_argument('--output', type=Path)
     ap.add_argument('--init', choices=('warm', 'scratch'), default='warm')
     ap.add_argument('--save-every', type=int, default=0, help='save weights every N epochs, plus final epoch')
+    ap.add_argument('--fixed-split', action='store_true', help='use shared v3 split and matching mlp_fixed baseline')
     args = ap.parse_args()
+    if args.fixed_split and args.fold != 0:
+        ap.error('--fixed-split uses fold 0')
     started = time.perf_counter()
     torch.set_num_threads(args.threads)
     torch.manual_seed(args.seed)
     t = data.load()
     alpha, beta = next(pair for pair, name in mlp.SETTING_NAMES.items() if name == args.setting)
-    train, test, labels = mlp.training_split(t, alpha, beta, args.fold, ROOT / 'data/sampled_v2_balance')
+    split_name = 'sampled_v3_fixed' if args.fixed_split else 'sampled_v2_balance'
+    baseline_dir = data.RUNS / 'router' / ('mlp_fixed' if args.fixed_split else 'mlp_balance')
+    train, test, labels = mlp.training_split(t, alpha, beta, args.fold, ROOT / 'data' / split_name)
     train_idx, test_idx = np.flatnonzero(train), np.flatnonzero(test)
     train_label = dict(zip(train_idx.tolist(), labels.tolist()))
-    out = args.output or data.RUNS / 'router' / f'full_balance_{args.setting}_fold{args.fold}_seed{args.seed}'
+    prefix = 'full_fixed' if args.fixed_split else 'full_balance'
+    default_name = f'{prefix}_{args.init}_{args.setting}_fold{args.fold}_seed{args.seed}' if args.fixed_split else f'{prefix}_{args.setting}_fold{args.fold}_seed{args.seed}'
+    out = args.output or data.RUNS / 'router' / default_name
     out.mkdir(parents=True, exist_ok=True)
     rows = [json.loads(line) for line in data.DEFAULT_SET.read_text().splitlines()]
     tokenizer = AutoTokenizer.from_pretrained(embed.MODEL, local_files_only=True)
@@ -91,7 +98,7 @@ def main():
         return q, tg, torch.tensor([tasks.index(group_ids[i]) for i in indices])
 
     model = FullRouter()
-    warm_path = data.RUNS / 'router/mlp_balance/checkpoints' / f'{args.setting}_fold{args.fold}_seed{args.seed}.pt'
+    warm_path = baseline_dir / 'checkpoints' / f'{args.setting}_fold{args.fold}_seed{args.seed}.pt'
     warm = torch.load(warm_path, weights_only=True)
     assert warm['train_ids'] == [t.ids[i] for i in train_idx]
     if args.init == 'warm':
@@ -167,7 +174,7 @@ def main():
     assert weight_delta > 0
     p, c = t.P[test_idx, picks], t.C[test_idx, picks]
     norm = data.Normalizer(t.P[t.fold != args.fold], t.C[t.fold != args.fold])
-    baseline_records = [json.loads(l) for l in (data.RUNS / 'router/mlp_balance/picks.jsonl').read_text().splitlines()]
+    baseline_records = [json.loads(l) for l in (baseline_dir / 'picks.jsonl').read_text().splitlines()]
     baseline = next(r for r in baseline_records if (r['alpha'], r['beta'], r['fold'], r['seed']) == (alpha, beta, args.fold, args.seed))
     assert baseline['sample_ids'] == [t.ids[i] for i in test_idx]
     bp, bc = t.P[test_idx, baseline['picks']], t.C[test_idx, baseline['picks']]

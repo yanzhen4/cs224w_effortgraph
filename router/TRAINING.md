@@ -1,4 +1,8 @@
+当前 L4 实验使用固定 380/100 划分，见 [L4_TRAINING.md](L4_TRAINING.md)。下文保留此前 CPU 实验的配置。
+
 # MLP 训练
+
+当前统一划分：`data/sampled_v3_fixed/`，所有 setting 共用 320 train / 160 test。MLP 使用 `--fixed-split --seeds 1 --workers 3`；全参使用 `--fixed-split`，读取对应的 `mlp_fixed` baseline。抽样决策与命令见 [固定划分说明](../data/sampled_v3_fixed/README.md)。下方保留历史五折实验的复现命令。
 
 本机独立环境：`/Users/yanzhenshen/Desktop/CS224W/.venvs/effortgraph`。依赖缓存和运行缓存均放在 `CS224W/.cache/`；不修改系统 Python。当前实验使用预计算 MiniLM embedding，无需下载或微调 MiniLM。
 

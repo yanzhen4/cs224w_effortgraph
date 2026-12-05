@@ -45,7 +45,7 @@ class MLPRouter(nn.Module):
         """(batch, d) query and task embeddings -> (batch, configs) scores."""
         b, k = xq.shape[0], len(data.CONFIGS)
         hq, ht = self.query(xq), self.task(xt)
-        hm, he = self.model(MODEL_INDEX), self.effort(EFFORT_INDEX)
+        hm, he = self.model(MODEL_INDEX.to(xq.device)), self.effort(EFFORT_INDEX.to(xq.device))
         z = torch.cat([hq[:, None].expand(b, k, -1), ht[:, None].expand(b, k, -1),
                        hm[None].expand(b, k, -1), he[None].expand(b, k, -1)], dim=-1)
         return self.head(z).squeeze(-1)
@@ -74,6 +74,15 @@ def init(balance=None, output=None, epochs=EPOCHS):
 
 def training_split(t, alpha, beta, fold, balance=None):
     train, test = t.fold != fold, t.fold == fold
+    if balance is not None and (Path(balance) / 'manifest.json').exists():
+        manifest = json.loads((Path(balance) / 'manifest.json').read_text())
+        assert manifest['version'] == 'sampled_v3_fixed' and fold == manifest['test_fold']
+        train = np.isin(t.ids, manifest['train_ids'])
+        test = np.isin(t.ids, manifest['test_ids'])
+        assert train.sum() == 320 and test.sum() == 160 and not (train & test).any()
+        gold = manifest['train_gold_labels'][SETTING_NAMES[(alpha, beta)]]
+        labels = np.array([gold[q] for q, use in zip(t.ids, train) if use], dtype=np.int64)
+        return train, test, labels
     if balance is None:
         R = data.Normalizer(t.P[train], t.C[train]).reward(t.P[train], t.C[train], alpha, beta)
         return train, test, data.best(R, t.C[train])
@@ -136,26 +145,33 @@ def main():
     ap.add_argument('--seeds', type=int, default=5)
     ap.add_argument('--workers', type=int, default=15)
     ap.add_argument('--balance', action='store_true', help='use sampled_v2_balance fixed splits and gold labels')
+    ap.add_argument('--fixed-split', action='store_true', help='use one shared v3 320/160 split for all settings')
     ap.add_argument('--output', help='output name under runs/router')
     ap.add_argument('--epochs', type=int, default=EPOCHS)
     ap.add_argument('--fold', type=int, choices=range(data.FOLDS))
     ap.add_argument('--setting', choices=SETTING_NAMES.values())
     args = ap.parse_args()
-    out = data.RUNS / 'router' / (args.output or ('mlp_balance' if args.balance else 'mlp'))
+    if args.fixed_split:
+        if args.balance or args.fold not in (None, 0):
+            ap.error('--fixed-split uses fold 0 and cannot be combined with --balance')
+        args.fold = 0
+    out = data.RUNS / 'router' / (args.output or ('mlp_fixed' if args.fixed_split else 'mlp_balance' if args.balance else 'mlp'))
     out.mkdir(parents=True, exist_ok=True)
     (out / 'checkpoints').mkdir(exist_ok=True)
     balance = str(data.ROOT / 'data/sampled_v2_balance') if args.balance else None
+    if args.fixed_split:
+        balance = str(data.ROOT / 'data/sampled_v3_fixed')
     (out / 'config.json').write_text(json.dumps({
         'router': 'mlp', 'embedding': 'all-MiniLM-L6-v2', 'hidden': HIDDEN, 'epochs': args.epochs, 'batch': BATCH,
-        'training_data': 'sampled_v2_balance' if args.balance else 'combined_v2_800',
+        'training_data': 'sampled_v3_fixed' if args.fixed_split else 'sampled_v2_balance' if args.balance else 'combined_v2_800',
         'normalization_source': 'original 640-question training fold; balance labels frozen before sampling',
-        'lr': LR, 'settings': data.SETTINGS, 'folds': data.FOLDS, 'seeds': args.seeds,
+        'lr': LR, 'settings': data.SETTINGS, 'folds': 1 if args.fixed_split else data.FOLDS, 'seeds': args.seeds,
         'workers': args.workers, 'device': 'cpu', 'threads_per_worker': 1,
         'versions': {'python': platform.python_version(), 'torch': str(torch.__version__), 'numpy': np.__version__},
         'input_sha256': {str(p.relative_to(data.ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in
                          [data.ROOT / 'data/combined_v2_800.jsonl', data.RUNS / 'full/scores.jsonl',
                           data.ROOT / 'data/embeddings/all-MiniLM-L6-v2.npz']
-                         + ([Path(balance) / 'sampling_manifest.json'] if balance else [])},
+                         + ([Path(balance) / ('manifest.json' if args.fixed_split else 'sampling_manifest.json')] if balance else [])},
         'cost_normalization': 'min-max of log cost on training responses'}, indent=2) + '\n')
     jobs = [(s, f, seed) for s in data.SETTINGS for f in range(data.FOLDS) for seed in range(args.seeds)]
     jobs = [job for job in jobs if (args.fold is None or job[1] == args.fold)
