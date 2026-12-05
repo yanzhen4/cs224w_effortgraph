@@ -38,4 +38,4 @@ python router/run_main_table.py --mode train --device auto --output runs/colab/t
 
 ## 验证范围
 
-本地完整检查点评测已验证全部 12 行与报告一致。Google Colab 托管运行环境中的端到端执行仍待验证。
+Notebook 已在全新本地目录中执行全部单元格，完成公开下载、安装依赖、推理评测及结果导出；全部 12 行、48 个指标与报告一致。训练入口已通过三个目标的完整 Frozen 训练与单轮 Two-Stage 训练、保存和重载检查。Google Colab 托管运行环境中的端到端执行仍待验证。
