@@ -1,0 +1,505 @@
+{
+  "version": "expansion_1000",
+  "seed": 224,
+  "source": "data/combined_1800.jsonl",
+  "source_sha256": "6b8ebe9b59d224ff56af7cf86e98cefa22a656fd79c87ac467173d1f0d97a9d3",
+  "evaluated": "data/combined_v2_800.jsonl",
+  "evaluated_sha256": "d95f4522809781fafdc4d49c500569ea7ee840bcf63fcb7b8c9cff710199edb8",
+  "policy": {
+    "id_dedup": "drop source questions whose sample_id is in the evaluated v2 set",
+    "content_dedup": "drop a candidate whose question text (MC: stem; LiveBench: prompt) has char 8-gram Jaccard >= 0.9 with an evaluated question or with an earlier candidate (by sample_id); MMLU-Pro and SuperGPQA are compared with each other",
+    "dataset_quota": "equal across the three datasets",
+    "group_quota": "within a dataset, proportional to the deduplicated pool of each task group",
+    "order": "one seeded order per group cycling through strata (MMLU-Pro src, SuperGPQA difficulty, LiveBench task then native difficulty); the selection is the first n of each order",
+    "test_pool": "200 questions fixed before any model call: per group, proportional to its selection, evenly spaced ranks through the stratified order"
+  },
+  "counts": {
+    "source": 1800,
+    "after_id_dedup": 1605,
+    "after_content_dedup": 1586,
+    "selected": 1000,
+    "test": 200,
+    "train": 800,
+    "dataset_selected": {
+      "livebench": 334,
+      "mmlu_pro": 333,
+      "supergpqa": 333
+    },
+    "dataset_test": {
+      "livebench": 66,
+      "mmlu_pro": 67,
+      "supergpqa": 67
+    }
+  },
+  "dropped": [
+    {
+      "sample_id": "livebench:1c6eda54001bf87aa1b9d833e89448168f0c3020a026b618ba346b18afa6ef26",
+      "reason": "same content as an evaluated v2 question",
+      "matches": "livebench:b7d1f1dff19c7a17f5bed438461607ab663b76b783a55ccdd2b5efb2236c4831",
+      "similarity": 0.9533
+    },
+    {
+      "sample_id": "livebench:3e9da3c638591b4e7a1dd467793fb4896afde263abb36fda6d725fcb6a1c51a8",
+      "reason": "same content as an evaluated v2 question",
+      "matches": "livebench:c03217423ccb2181ef9e3106b4c116aaf1bcdbd45b3a97e04110665690177eca",
+      "similarity": 0.9116
+    },
+    {
+      "sample_id": "livebench:558c3c463860fcaa2b08edd9d5f0f11071944bf7d9229574862a92e6d91f1a21",
+      "reason": "same content as an evaluated v2 question",
+      "matches": "livebench:aba8388e52d25b4006e78d4010c26cf8848c3e3145b0c050b9d55c8aff211fe8",
+      "similarity": 0.95
+    },
+    {
+      "sample_id": "livebench:579954efa118b0ee176cc7f051b7cf31e567dc89fe10db5267324c579cb701bb",
+      "reason": "same content as an evaluated v2 question",
+      "matches": "livebench:d0d798ac266d9b2dfaab543d6c1cc3c9b1e62c3a98eb9d84da911ddb2b502d0c",
+      "similarity": 0.9066
+    },
+    {
+      "sample_id": "livebench:5f44262baba2ce7e374b4e087ee595c998934fdc7478a35fc8cb9c89a94e23d7",
+      "reason": "same content as an evaluated v2 question",
+      "matches": "livebench:01fa9af2dad55a3be29d1fe93f385ad2acade52ed71c6af3dd6f65c9da7ba142",
+      "similarity": 0.9378
+    },
+    {
+      "sample_id": "livebench:95a14c969f56a38ba5a236184c55aa80b03f95e5c8ac089e20be91d78ba9e075",
+      "reason": "same content as an evaluated v2 question",
+      "matches": "livebench:7d8149053aebcd8e8ee2e06aa1e0c51f7c3a8ae895e149a026dc7595c7a1ef35",
+      "similarity": 0.9307
+    },
+    {
+      "sample_id": "livebench:cd3f2cdc86540e2ff42ae7c983ab33f2136769ad76f364777f1861520247907b",
+      "reason": "same content as an evaluated v2 question",
+      "matches": "livebench:c03217423ccb2181ef9e3106b4c116aaf1bcdbd45b3a97e04110665690177eca",
+      "similarity": 0.9678
+    },
+    {
+      "sample_id": "livebench:f4fdca7e355eaf9362449ebf7df78a366e239091bdb4c4a34b9dfcf9882f23de",
+      "reason": "same content as an evaluated v2 question",
+      "matches": "livebench:bc3551b5f643d8920f428909104fe2640a50f6b8a17fff6196aa78f25df28bb6",
+      "similarity": 0.9319
+    },
+    {
+      "sample_id": "mmlu_pro:6748",
+      "reason": "same content as an evaluated v2 question",
+      "matches": "supergpqa:081cbfbcff624485ae450fb1d4cadb31",
+      "similarity": 1.0
+    },
+    {
+      "sample_id": "supergpqa:07841c92b4cc4c2e98dff046ea7cf3f3",
+      "reason": "same content as an evaluated v2 question",
+      "matches": "mmlu_pro:10201",
+      "similarity": 1.0
+    },
+    {
+      "sample_id": "supergpqa:a7eeea4b86fe4278b8cb34ab7b47df02",
+      "reason": "same content as an evaluated v2 question",
+      "matches": "mmlu_pro:8837",
+      "similarity": 1.0
+    },
+    {
+      "sample_id": "livebench:daec5ea23568cb5d9550d9dfcef80efe375961a47c197ac4be5cee9612d364f9",
+      "reason": "same content as another candidate",
+      "matches": "livebench:4688930ca91b57da933032a94207e57ded7e17c4bbc1b12289798248f5d02ad3",
+      "similarity": 0.924
+    },
+    {
+      "sample_id": "livebench:efb9d081389f7fe028eb9a801d6751ab5cc6a2f4d09e21e1ca6c893e9b8f2fc5",
+      "reason": "same content as another candidate",
+      "matches": "livebench:95ef46b58759a1595006301bebb7be5edff15ad5fcaec453d3483c6d8d554b10",
+      "similarity": 0.95
+    },
+    {
+      "sample_id": "mmlu_pro:6381",
+      "reason": "same content as another candidate",
+      "matches": "mmlu_pro:6380",
+      "similarity": 1.0
+    },
+    {
+      "sample_id": "mmlu_pro:6566",
+      "reason": "same content as another candidate",
+      "matches": "mmlu_pro:6565",
+      "similarity": 1.0
+    },
+    {
+      "sample_id": "supergpqa:35e65c06ad3f477fbe72f93d4dc3f11b",
+      "reason": "same content as another candidate",
+      "matches": "mmlu_pro:9595",
+      "similarity": 1.0
+    },
+    {
+      "sample_id": "supergpqa:77038affb77149a484a33c5061167287",
+      "reason": "same content as another candidate",
+      "matches": "mmlu_pro:3909",
+      "similarity": 1.0
+    },
+    {
+      "sample_id": "supergpqa:880aebd099464404b8d229ef4cb3d9ea",
+      "reason": "same content as another candidate",
+      "matches": "mmlu_pro:7897",
+      "similarity": 1.0
+    },
+    {
+      "sample_id": "supergpqa:8a66aa7ad705477da6a62fd1dec9c1ca",
+      "reason": "same content as another candidate",
+      "matches": "mmlu_pro:9487",
+      "similarity": 1.0
+    }
+  ],
+  "groups": {
+    "livebench/coding": {
+      "pool_after_dedup": 55,
+      "selected": 41,
+      "test": 8,
+      "train": 33,
+      "strata_pool": {
+        "LCB_generation/easy": 10,
+        "LCB_generation/hard": 8,
+        "LCB_generation/medium": 12,
+        "coding_completion/easy": 3,
+        "coding_completion/hard": 1,
+        "coding_completion/medium": 21
+      },
+      "strata_selected": {
+        "LCB_generation/easy": 7,
+        "LCB_generation/hard": 7,
+        "LCB_generation/medium": 7,
+        "coding_completion/easy": 3,
+        "coding_completion/hard": 1,
+        "coding_completion/medium": 16
+      }
+    },
+    "livebench/data_analysis": {
+      "pool_after_dedup": 67,
+      "selected": 50,
+      "test": 10,
+      "train": 40,
+      "strata_pool": {
+        "cta/unknown": 22,
+        "tablejoin/unknown": 23,
+        "tablereformat/unknown": 22
+      },
+      "strata_selected": {
+        "cta/unknown": 17,
+        "tablejoin/unknown": 17,
+        "tablereformat/unknown": 16
+      }
+    },
+    "livebench/instruction_following": {
+      "pool_after_dedup": 87,
+      "selected": 66,
+      "test": 13,
+      "train": 53,
+      "strata_pool": {
+        "paraphrase/unknown": 25,
+        "simplify/unknown": 19,
+        "story_generation/unknown": 21,
+        "summarize/unknown": 22
+      },
+      "strata_selected": {
+        "paraphrase/unknown": 17,
+        "simplify/unknown": 17,
+        "story_generation/unknown": 16,
+        "summarize/unknown": 16
+      }
+    },
+    "livebench/language": {
+      "pool_after_dedup": 100,
+      "selected": 75,
+      "test": 15,
+      "train": 60,
+      "strata_pool": {
+        "connections/unknown": 34,
+        "plot_unscrambling/unknown": 33,
+        "typos/unknown": 33
+      },
+      "strata_selected": {
+        "connections/unknown": 25,
+        "plot_unscrambling/unknown": 25,
+        "typos/unknown": 25
+      }
+    },
+    "livebench/math": {
+      "pool_after_dedup": 69,
+      "selected": 52,
+      "test": 10,
+      "train": 42,
+      "strata_pool": {
+        "AMPS_Hard/unknown": 27,
+        "math_comp/unknown": 23,
+        "olympiad/0.1": 4,
+        "olympiad/0.5": 6,
+        "olympiad/0.8": 4,
+        "olympiad/1.0": 5
+      },
+      "strata_selected": {
+        "AMPS_Hard/unknown": 18,
+        "math_comp/unknown": 17,
+        "olympiad/0.1": 4,
+        "olympiad/0.5": 5,
+        "olympiad/0.8": 4,
+        "olympiad/1.0": 4
+      }
+    },
+    "livebench/reasoning": {
+      "pool_after_dedup": 66,
+      "selected": 50,
+      "test": 10,
+      "train": 40,
+      "strata_pool": {
+        "spatial/unknown": 21,
+        "web_of_lies_v2/unknown": 23,
+        "zebra_puzzle/12": 1,
+        "zebra_puzzle/13": 2,
+        "zebra_puzzle/14": 2,
+        "zebra_puzzle/15": 1,
+        "zebra_puzzle/16": 3,
+        "zebra_puzzle/17": 2,
+        "zebra_puzzle/18": 2,
+        "zebra_puzzle/19": 2,
+        "zebra_puzzle/20": 3,
+        "zebra_puzzle/8": 1,
+        "zebra_puzzle/9": 1,
+        "zebra_puzzle/unknown": 2
+      },
+      "strata_selected": {
+        "spatial/unknown": 17,
+        "web_of_lies_v2/unknown": 17,
+        "zebra_puzzle/12": 1,
+        "zebra_puzzle/13": 2,
+        "zebra_puzzle/14": 2,
+        "zebra_puzzle/15": 1,
+        "zebra_puzzle/16": 2,
+        "zebra_puzzle/17": 2,
+        "zebra_puzzle/18": 1,
+        "zebra_puzzle/19": 1,
+        "zebra_puzzle/20": 1,
+        "zebra_puzzle/8": 1,
+        "zebra_puzzle/9": 1,
+        "zebra_puzzle/unknown": 1
+      }
+    },
+    "mmlu_pro/biology": {
+      "pool_after_dedup": 100,
+      "selected": 58,
+      "test": 12,
+      "train": 46,
+      "strata_pool": {
+        "ori_mmlu-college_biology": 25,
+        "ori_mmlu-high_school_biology": 25,
+        "stemez-Biology": 25,
+        "stemez-Genetics": 25
+      },
+      "strata_selected": {
+        "ori_mmlu-college_biology": 15,
+        "ori_mmlu-high_school_biology": 15,
+        "stemez-Biology": 14,
+        "stemez-Genetics": 14
+      }
+    },
+    "mmlu_pro/chemistry": {
+      "pool_after_dedup": 100,
+      "selected": 58,
+      "test": 12,
+      "train": 46,
+      "strata_pool": {
+        "ori_mmlu-college_chemistry": 12,
+        "ori_mmlu-high_school_chemistry": 11,
+        "scibench-atkins": 11,
+        "scibench-chemmc": 11,
+        "scibench-matter": 11,
+        "scibench-quan": 11,
+        "stemez-Chemistry": 11,
+        "stemez-OrganicChemistry": 11,
+        "stemez-PhysicalChemistry": 11
+      },
+      "strata_selected": {
+        "ori_mmlu-college_chemistry": 7,
+        "ori_mmlu-high_school_chemistry": 7,
+        "scibench-atkins": 7,
+        "scibench-chemmc": 7,
+        "scibench-matter": 6,
+        "scibench-quan": 6,
+        "stemez-Chemistry": 6,
+        "stemez-OrganicChemistry": 6,
+        "stemez-PhysicalChemistry": 6
+      }
+    },
+    "mmlu_pro/health": {
+      "pool_after_dedup": 91,
+      "selected": 52,
+      "test": 10,
+      "train": 42,
+      "strata_pool": {
+        "ori_mmlu-anatomy": 12,
+        "ori_mmlu-clinical_knowledge": 13,
+        "ori_mmlu-college_medicine": 12,
+        "ori_mmlu-human_aging": 12,
+        "ori_mmlu-medical_genetics": 10,
+        "ori_mmlu-nutrition": 10,
+        "ori_mmlu-professional_medicine": 11,
+        "ori_mmlu-virology": 11
+      },
+      "strata_selected": {
+        "ori_mmlu-anatomy": 7,
+        "ori_mmlu-clinical_knowledge": 7,
+        "ori_mmlu-college_medicine": 7,
+        "ori_mmlu-human_aging": 7,
+        "ori_mmlu-medical_genetics": 6,
+        "ori_mmlu-nutrition": 6,
+        "ori_mmlu-professional_medicine": 6,
+        "ori_mmlu-virology": 6
+      }
+    },
+    "mmlu_pro/math": {
+      "pool_after_dedup": 96,
+      "selected": 55,
+      "test": 11,
+      "train": 44,
+      "strata_pool": {
+        "ori_mmlu-abstract_algebra": 11,
+        "ori_mmlu-college_mathematics": 11,
+        "ori_mmlu-elementary_mathematics": 11,
+        "ori_mmlu-high_school_mathematics": 11,
+        "ori_mmlu-high_school_statistics": 11,
+        "scibench-calculus": 10,
+        "scibench-diff": 9,
+        "scibench-stat": 11,
+        "theoremQA-Math": 11
+      },
+      "strata_selected": {
+        "ori_mmlu-abstract_algebra": 7,
+        "ori_mmlu-college_mathematics": 6,
+        "ori_mmlu-elementary_mathematics": 6,
+        "ori_mmlu-high_school_mathematics": 6,
+        "ori_mmlu-high_school_statistics": 6,
+        "scibench-calculus": 6,
+        "scibench-diff": 6,
+        "scibench-stat": 6,
+        "theoremQA-Math": 6
+      }
+    },
+    "mmlu_pro/physics": {
+      "pool_after_dedup": 190,
+      "selected": 110,
+      "test": 22,
+      "train": 88,
+      "strata_pool": {
+        "ori_mmlu-astronomy": 18,
+        "ori_mmlu-college_physics": 18,
+        "ori_mmlu-conceptual_physics": 17,
+        "ori_mmlu-high_school_physics": 17,
+        "scibench-class": 15,
+        "scibench-fund": 17,
+        "scibench-thermo": 17,
+        "stemez-Mechanics": 17,
+        "stemez-Optics": 18,
+        "stemez-Physics": 18,
+        "theoremQA-Physics": 18
+      },
+      "strata_selected": {
+        "ori_mmlu-astronomy": 10,
+        "ori_mmlu-college_physics": 10,
+        "ori_mmlu-conceptual_physics": 10,
+        "ori_mmlu-high_school_physics": 10,
+        "scibench-class": 10,
+        "scibench-fund": 10,
+        "scibench-thermo": 10,
+        "stemez-Mechanics": 10,
+        "stemez-Optics": 10,
+        "stemez-Physics": 10,
+        "theoremQA-Physics": 10
+      }
+    },
+    "supergpqa/Biology": {
+      "pool_after_dedup": 90,
+      "selected": 53,
+      "test": 11,
+      "train": 42,
+      "strata_pool": {
+        "hard": 40,
+        "middle": 50
+      },
+      "strata_selected": {
+        "hard": 27,
+        "middle": 26
+      }
+    },
+    "supergpqa/Chemistry": {
+      "pool_after_dedup": 92,
+      "selected": 54,
+      "test": 11,
+      "train": 43,
+      "strata_pool": {
+        "hard": 48,
+        "middle": 44
+      },
+      "strata_selected": {
+        "hard": 27,
+        "middle": 27
+      }
+    },
+    "supergpqa/Clinical Medicine": {
+      "pool_after_dedup": 88,
+      "selected": 52,
+      "test": 10,
+      "train": 42,
+      "strata_pool": {
+        "hard": 44,
+        "middle": 44
+      },
+      "strata_selected": {
+        "hard": 26,
+        "middle": 26
+      }
+    },
+    "supergpqa/Mathematics": {
+      "pool_after_dedup": 98,
+      "selected": 58,
+      "test": 12,
+      "train": 46,
+      "strata_pool": {
+        "hard": 49,
+        "middle": 49
+      },
+      "strata_selected": {
+        "hard": 29,
+        "middle": 29
+      }
+    },
+    "supergpqa/Mechanics": {
+      "pool_after_dedup": 99,
+      "selected": 58,
+      "test": 12,
+      "train": 46,
+      "strata_pool": {
+        "hard": 50,
+        "middle": 49
+      },
+      "strata_selected": {
+        "hard": 29,
+        "middle": 29
+      }
+    },
+    "supergpqa/Physics": {
+      "pool_after_dedup": 98,
+      "selected": 58,
+      "test": 11,
+      "train": 47,
+      "strata_pool": {
+        "hard": 50,
+        "middle": 48
+      },
+      "strata_selected": {
+        "hard": 29,
+        "middle": 29
+      }
+    }
+  },
+  "files_sha256": {
+    "all.jsonl": "47061bbc3907f1316c0cb052a7541f126054f97c18ab231292b857e49c39a592",
+    "test_ids.txt": "4f88b62a6137cdefd1dd16bedd3811d70651f98ac7ddd1bc9f4435c5eab50152",
+    "screen_jobs.jsonl": "1b3a9869a5af47bcbd6e8c817997b488ceaaae012817924fd3e090e51ba9e340"
+  }
+}

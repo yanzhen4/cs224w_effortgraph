@@ -7,7 +7,8 @@ TRAPI blocks a workload (403 retry-flood) after a handful of throttled retries, 
   - each response's x-ratelimit-remaining/reset-tokens headers make later requests wait for the reset;
   - a 429 is retried at most RATE_LIMIT_RETRIES times, honouring Retry-After;
   - RAW_429_LIMIT 429s within RAW_429_WINDOW_S, or any 403 block, stop every request in the process and write a
-    hold file that keeps new runs from starting for HOLD_HOURS.
+    hold file that keeps new runs from starting for HOLD_HOURS; with BREAKER = False only a 401/403/404 stops;
+  - a gateway 504 (the gateway cuts requests at ~240 s) is retried in background mode (submit, then poll).
 """
 import json
 import os
@@ -20,6 +21,7 @@ from pathlib import Path
 RATE_LIMIT_RETRIES = 2
 OTHER_RETRIES = 3
 RAW_429_LIMIT, RAW_429_WINDOW_S = 3, 900
+BREAKER = True
 HOLD_HOURS = float(os.environ.get("EG_HOLD_HOURS", "2.0"))
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "runs"
@@ -135,7 +137,7 @@ def note_429(tag):
     with _429_lock:
         _429s[:] = [t for t in _429s if now - t < RAW_429_WINDOW_S] + [now]
         n = len(_429s)
-    if n >= RAW_429_LIMIT:
+    if BREAKER and n >= RAW_429_LIMIT:
         hold(f"429 breaker: {n} rate-limit responses within {RAW_429_WINDOW_S // 60} min (last: {tag})")
 
 
@@ -197,7 +199,7 @@ def respond(client, bucket, deployment, prompt, effort, max_output_tokens, tag="
             bucket.note(raw.headers)
             r = wait_background(client, raw.parse()) if background else raw.parse()
             usage = r.usage.model_dump() if r.usage else {}
-            return {"text": r.output_text, "status": r.status,
+            return {"text": r.output_text, "status": r.status, "background": background,
                     "incomplete_reason": getattr(r.incomplete_details, "reason", None) if r.incomplete_details else None,
                     "usage": usage, "response_id": r.id, "latency_s": round(time.time() - started, 2),
                     "attempts": attempts + [{"ok": True, "ts": started}]}
@@ -208,8 +210,8 @@ def respond(client, bucket, deployment, prompt, effort, max_output_tokens, tag="
                 headers = getattr(getattr(exc, "response", None), "headers", None) or {}
                 msg += f" {dict((k, v) for k, v in headers.items() if 'ratelimit' in k or 'retry' in k or k.startswith('x-ms'))}"
             attempts.append({"ok": False, "ts": started, "error": msg})
-            if status == 403 or "PrincipalBlocked" in str(exc) or "retry-flood" in str(exc):
-                hold(f"403 block on {deployment}: {msg}")
+            if status in (401, 403, 404) or "PrincipalBlocked" in str(exc) or "retry-flood" in str(exc):
+                hold(f"{status} block on {deployment}: {msg}")
                 raise Stopped(msg) from exc
             if status == 429:
                 note_429(tag)
@@ -223,6 +225,8 @@ def respond(client, bucket, deployment, prompt, effort, max_output_tokens, tag="
             if status is not None and status not in (408, 409, 500, 502, 503, 504):
                 raise CallFailed(msg) from exc
             errors += 1
+            if status == 504 and not background:
+                background = True  # the gateway's ~240 s cut; poll instead of holding one request open
             if errors > OTHER_RETRIES:
                 raise CallFailed(f"{errors} transport errors: {msg}") from exc
             time.sleep(min(120, 10 * 2 ** errors) + random.uniform(0, 5))
