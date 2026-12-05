@@ -2,6 +2,31 @@
 
 本文供队友撰写 CS224W final project 报告使用。结果表、图与编码器比较见 [实验结果 README](README.md)。当前最终方法为 **冻结 Qwen 编码器＋单层同模型消息传递＋线性质量／成本预测头**，使用 PyG 实现。
 
+## 整体结构
+
+```mermaid
+flowchart TD
+    Q["题目文本"] --> E["共享冻结 Qwen 编码器<br/>两段文本分别编码，各 1024 维"]
+    T["任务类别文本"] --> E
+    E --> X["拼接 2048 维 → Linear → 32 维<br/>同一道题的九个节点共享"]
+    C["九个模型 × effort 配置<br/>配置、模型、effort 的 one-hot：15 维"] --> V["Linear → 32 维"]
+    X --> H["相加 + SiLU<br/>每个配置节点的自身表示 h：32 维"]
+    V --> H
+    H --> M["PyG 同模型消息传递<br/>其余两个 effort 邻居取均值：32 维"]
+    H --> Z["自身 32 维 + 邻居 32 维<br/>拼接为 64 维"]
+    M --> Z
+    Z --> P["共享 Linear 64 → 2<br/>每个配置的预测质量与 log-cost"]
+    P --> R["按目标计算 α × 质量 − β × log-cost<br/>选择预测 reward 最高的配置"]
+    classDef frozen fill:#edf2f7,stroke:#718096,color:#1a202c
+    classDef trainable fill:#e3f3ef,stroke:#16836b,color:#163b32
+    classDef operation fill:#fff4df,stroke:#c58a26,color:#533d17
+    class E frozen
+    class X,V,P trainable
+    class H,M,Z,R operation
+```
+
+灰色为冻结编码器；绿色为可训练线性层；黄色为无可训练参数的运算。每道题对应九个节点，只连接同一模型的不同 effort。训练时，用九配置的真实质量与 log-cost 对预测值计算 MSE，更新三个线性层。
+
 ## 1. 问题定义与九个配置
 
 给定一个新问题及其任务类别，router 从三个语言模型、三个 reasoning effort 的笛卡尔积中选择一个配置。
@@ -18,7 +43,7 @@
 
 ## 2. 数据、划分与筛选过程
 
-- 早期原始评测池：800题，每题九配置。经过outcome筛选保留480题，并生成五个划分。
+- 早期原始评测池：800题，每题九配置。经过outcome筛选保留480题。
 - 当前使用原split 2：384题训练、96题测试。
 - 新增评测中，从训练候选选择229道有完整九配置且存在“升级模型或effort后由错变对”的题；与原384题无重复，组成613题训练集。
 - 新增差异题的判定阈值为任务得分0.5：源配置 < 0.5，目标配置 ≥ 0.5。同模型提高effort、同effort提高模型等级，满足任意一类即可。
@@ -42,11 +67,7 @@
 
 ### 3.2 最终编码器
 
-使用 `Qwen/Qwen3-Embedding-0.6B`，固定revision：
-
-```text
-97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
-```
+使用 `Qwen/Qwen3-Embedding-0.6B`。
 
 编码器冻结，采用左侧padding，取最后一个有效token的最后一层表示，并做L2归一化。问题与任务描述各生成1024维向量；拼接得到2048维输入。两类文本使用同一个编码器。编码在训练前完成并缓存，router训练不更新Qwen权重。
 
@@ -214,12 +235,6 @@ MLP是MiniLM分类router，EffortGraph是Qwen连续回归router。受控的图�
 
 BERT家族的问题与任务拼接为1536维，投影至32维；MiniLM为768→32，Qwen为2048→32。相应图router参数量为49,826、25,250、66,210；各编码器内部的有／无图比较共享相同文本投影尺寸。
 
-固定revision：
-
-- BERT：`86b5e0934494bd15c9632b12f734a8a67f723594`
-- RoBERTa：`e2da8e2f811d1448a5b465c236feacd80ffbac7b`
-- DistilBERT：`12040accade4e8a0f71eabdb258fecc2e7e948be`
-
 结果见 [编码器结果](README.md#编码器比较)。原比较使用稠密邻接聚合；最终Qwen已经完成PyG精确等价复现。BERT家族权重、预训练目标、pooling和输入投影维度共同构成被比较的编码配置。
 
 ## 11. 复现入口与目录
@@ -271,7 +286,7 @@ cp runs/router/bert_family613_v1/protocol.json runs/router/reproduction/bert_fam
 EFFORTGRAPH_BERT_RUN_DIR=runs/router/reproduction/bert_family python router/run_bert_family613.py
 ```
 
-先复制原protocol锁定模型revision，再运行。会下载所需模型、生成文本缓存、内部选参、训练两种结构的五个种子并汇总结果。日志和状态文件位于各模型输出目录。
+先复制实验配置，再运行。会下载所需模型、生成文本缓存、内部选参、训练两种结构的五个种子并汇总结果。日志和状态文件位于各模型输出目录。
 
 ### 11.5 只重建报告图表
 
