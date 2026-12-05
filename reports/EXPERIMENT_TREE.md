@@ -14,18 +14,30 @@
 ├── E. 题干、选项、词面多视图（保留题干图 0.27250）
 ├── F. 冻结模型置信度图（均衡有增益，综合回退）
 ├── G. 训练内邻接信号诊断（成本图信号强于动作间质量差）
-└── H. 将相似图专门用于预测成本（进行中）
+├── H. 将相似图专门用于预测成本（综合 0.26940，回退）
+├── I. 直接优化 reward 的浅决策树（交叉验证回退到固定动作）
+├── J. 24 次嵌套 CV 与整任务留出（固定动作总体更稳）
+├── K. 任务动作差的经验贝叶斯收缩（词面残差 0.27180，保留对照）
+├── L. 精确留一预测学习多核组合（最优 0.27113，回退语义核）
+├── M. 固定宽度 GNN 的连续 outcome 监督（0.26876，保留消息边对照）
+├── N. 训练样本量学习曲线（题干图在最大档有小幅增益）
+├── O. 保守预测集成（中位数 0.27297，保留）
+├── P. 第二语义编码器的主题和推理视图（0.27233，回退）
+├── Q. 基于配对差值不确定度的图切换（0.27119，回退）
+├── R. 动作胜负的折外图概率模型（0.27105，保留对照）
+├── S. 谱图坐标回归（仅训练 CV，回退）
+└── T. 96 次扩展嵌套 CV，检验仅动态均衡设置（进行中）
 ```
 
 ## 0. 已有 GNN + MLP head
 
-宽度 16、32、64、128，各有三设置、1000 epochs。L4 重跑 checkpoint 评估，共 120 个快照，末轮预测逐一与原训练输出一致。各设置共享 epoch 时，验证最高 composite 为 0.19548（宽度 128，epoch 400），低于固定 mini-low 的 0.21821。保留为历史对照，后续使用连续 outcome 监督。
+宽度 16、32、64、128，各有三设置、1000 epochs。L4 重跑 checkpoint 评估，共 120 个快照，末轮预测逐一与原训练输出一致。质量设置的四个宽度末轮在线训练标签准确率均为 99.74%。各设置共享 epoch 时，验证最高 composite 为 0.19548（宽度 128，epoch 400），低于固定 mini-low 的 0.21821。保留为历史对照，后续使用连续 outcome 监督。
 
 ```sh
 /home/ubuntu/CS224W/.venvs/effortgraph/bin/python router/evaluate_graph_checkpoints.py
 ```
 
-完整 [GNN 末轮结果](../runs/router/sol_3h_20261205/prior_gnn_summary.json) 和 [120 个快照预测与曲线数据](../runs/router/sol_3h_20261205/prior_gnn_checkpoints.json) 已从 L4 同步。
+完整 [GNN 末轮结果](../runs/router/sol_3h_20261205/prior_gnn_summary.json) 和 [120 个快照预测与曲线数据](../runs/router/sol_3h_20261205/prior_gnn_checkpoints.json) 已从 L4 同步。 [更新的验证曲线](../runs/router/sol_3h_20261205/prior_gnn_curves.svg)
 
 ## A. MiniLM 局部图
 
@@ -130,3 +142,140 @@
 ```
 
 [训练集诊断](../runs/router/sol_3h_20261205/analysis_training.json) · [验证集分解](../runs/router/sol_3h_20261205/analysis_validation.json)
+
+## H–I. 成本专用图、直接 reward 树
+
+H 用全局或任务先验估计质量，用结构核拟合平均 log cost，再用带配置边收缩的成本差核拟合各动作相对成本；消融去除题干和词面边。I 保持相同固定动作回退，并比较仅用结构、使用语义邻域 outcome、使用风格邻域 outcome 的浅树。树直接最大化训练 reward，邻域特征从四折折外生成。H 的 18 个训练内候选产生两个验证试验；I 的 15 个训练内候选产生三个验证试验。
+
+| 策略 | 训练 CV 综合 | 验证质量 | 验证均衡 | 验证省钱 | 验证综合 | 决策 |
+|---|---:|---:|---:|---:|---:|---|
+| 成本题干/词面图 | 0.27059 | 0.77063 | 0.14673 | -0.10915 | 0.26940 | 回退 |
+| 成本结构核 | 0.27023 | 0.77063 | 0.14234 | -0.10915 | 0.26794 | 保留为消融 |
+| 三种直接 reward 树 | 0.26689 | 0.77063 | 0.14553 | -0.10915 | 0.26900 | 三者均选固定动作 |
+
+## J. 独立检查选参过程
+
+仅在 380 道训练题内做两组 24 次五折嵌套 CV。第一组按任务分层，第二组每外折整组留出三个任务，各数据集一个。内层用两次四折选择候选，比较训练内 reward 最大、对固定动作的配对下界、保留语义边或去除语义边等选择规则。固定验证集试验数为零。运行目录保留每个种子的结果。
+
+| 内层选择方法 | 任务分层外折综合 | 整任务留出外折综合 |
+|---|---:|---:|
+| 每设置固定配置 | 0.26654 | 0.26878 |
+| 训练 CV 最大 | 0.26496 | 0.26399 |
+| 配对下界 | 0.26688 | 0.26562 |
+| 语义边候选 | 0.26586 | 0.26494 |
+| 去除语义边候选 | 0.26530 | 0.26470 |
+
+按任务分层时，训练 CV 最大策略的均衡分增加 0.00956，质量分下降 0.01384。整任务留出时，两者分别下降 0.00492 和 0.00933。保留固定动作作为新任务与稀疏支持的对照。
+
+[分层嵌套 CV](../runs/router/sol_3h_20261205/analysis_stability_stratified.json) · [整任务留出](../runs/router/sol_3h_20261205/analysis_stability_task_blocked.json)
+
+## K–L. 动作差的后验收缩与核组合
+
+K 在 380 道训练题内估计动作差的组内协方差和任务间协方差，对任务效应做经验贝叶斯收缩，再比较加入词面残差边。L 在每次拟合的固定图几何上，用精确留一预测拟合非负的多核权重，比较动作差目标、绝对 outcome 目标及去除文本相似边的消融。留一公式与 30 次显式重拟合逐项一致。K 的 10 个训练内候选产生两个验证试验；L 的 15 个训练内候选产生三个验证试验。
+
+| 策略 | 训练 CV 综合 | 验证质量 | 验证均衡 | 验证省钱 | 验证综合 | 决策 |
+|---|---:|---:|---:|---:|---:|---|
+| 经验贝叶斯任务先验 | 0.27048 | 0.77063 | 0.14673 | -0.10915 | 0.26940 | 保留为消融 |
+| 经验贝叶斯 + 词面残差 | 0.26972 | 0.77063 | 0.15392 | -0.10915 | 0.27180 | 保留为图对照 |
+| 动作差核组合 | 0.27069 | 0.77063 | 0.15038 | -0.10915 | 0.27062 | 回退 |
+| 绝对 outcome 核组合 | 0.27110 | 0.77063 | 0.14992 | -0.10915 | 0.27047 | 回退 |
+| 动作差核组合，去除语义边 | 0.27079 | 0.77063 | 0.15192 | -0.10915 | 0.27113 | 保留为消融 |
+
+```sh
+for stage in cost_focus policy_tree hierarchical kernel_mix; do
+  ../.venvs/effortgraph/bin/python router/sol_experiment.py "$stage"
+done
+for mode in stratified task_blocked; do
+  ../.venvs/effortgraph/bin/python router/sol_stability.py "$mode" \
+    --repeats 24 --inner-repeats 2 --workers 2 --scratch ../.cache/sol_3h_20261205/nested \
+    --stages neighbors diffusion structure calibration views signal cost_focus policy_tree
+done
+```
+
+[成本图](../runs/router/sol_3h_20261205/cost_focus.json) · [reward 树](../runs/router/sol_3h_20261205/policy_tree.json) · [经验贝叶斯](../runs/router/sol_3h_20261205/hierarchical.json) · [留一核组合](../runs/router/sol_3h_20261205/kernel_mix.json)
+
+## M. 原 GNN 的连续监督
+
+固定宽度 16。复用已有任务和配置图，预测中心化的 score 与 log cost 残差。每批仅用其它训练题构造 outcome 边、归一化以及任务先验。匹配消融去除消息边，保留相同解码头和任务先验。三次五折训练内 CV 从 epoch 20、60、120、180 和三个阈值中选参，加固定回退，共 26 个候选和两个验证试验。L4 完成后逐题重放与保存预测一致。
+
+| 策略 | 训练 CV 综合 | 验证质量 | 验证均衡 | 验证省钱 | 验证综合 | 决策 |
+|---|---:|---:|---:|---:|---:|---|
+| 连续监督，保留消息边 | 0.26948 | 0.77063 | 0.14482 | -0.10915 | 0.26876 | 保留连续监督与消息边对照 |
+| 连续监督，去除消息边 | 0.26827 | 0.77063 | 0.13205 | -0.10915 | 0.26451 | 保留为消融 |
+
+```sh
+/home/ubuntu/CS224W/.venvs/effortgraph/bin/python router/sol_continuous_gnn.py
+/home/ubuntu/CS224W/.venvs/effortgraph/bin/python router/sol_continuous_gnn.py --replay
+```
+
+[连续 GNN 试验](../runs/router/sol_3h_20261205/continuous_gnn.json)
+
+## N. 训练样本量和收益
+
+仅在 380 道训练题内用 24 次外层 CV，对比同一外折支持集的四个规模档。内层选择策略，所有规模档均用完整外折支持集的归一化数值评估。固定验证集试验数为零。
+
+| 平均支持题数 | 固定配置 | 题干图 | 去除题干边 |
+|---|---:|---:|---:|
+| 79 | 0.26051 | 0.25965 | 0.25974 |
+| 157 | 0.26422 | 0.26256 | 0.26264 |
+| 225 | 0.26527 | 0.26519 | 0.26506 |
+| 304 | 0.26677 | 0.26769 | 0.26726 |
+
+## O. 配对收益的保守集成
+
+四个专家分别使用任务/结构特征、MiniLM 题干图、词面残差和冻结模型置信度。每个外折内重新选专家参数。按 setting 对相对固定动作的预测收益差取中位数，或要求多数专家同意后取均值。匹配消融替换后三个专家的相关视图，保留训练与选参流程。16 个外层候选条目产生四个验证试验。
+
+| 策略 | 训练 CV 综合 | 验证质量 | 验证均衡 | 验证省钱 | 验证综合 | 决策 |
+|---|---:|---:|---:|---:|---:|---|
+| 中位数 | 0.27149 | 0.77063 | 0.15743 | -0.10915 | 0.27297 | 保留验证最优 |
+| 多数同意均值 | 0.27110 | 0.77063 | 0.14578 | -0.10915 | 0.26908 | 回退 |
+| 训练 CV 单专家 | 0.26981 | 0.77063 | 0.15053 | -0.10915 | 0.27067 | 回退 |
+| 中位数，去除语义/词面/置信度视图 | 0.27094 | 0.77063 | 0.14643 | -0.10915 | 0.26930 | 保留为匹配消融 |
+
+```sh
+../.venvs/effortgraph/bin/python router/sol_sample_size.py --repeats 24 --workers 1
+../.venvs/effortgraph/bin/python router/sol_consensus.py
+../.venvs/effortgraph/bin/python router/sol_consensus.py --ablation
+```
+
+[训练学习曲线](../runs/router/sol_3h_20261205/analysis_sample_size.json) · [集成](../runs/router/sol_3h_20261205/consensus.json) · [集成消融](../runs/router/sol_3h_20261205/consensus_ablation.json)
+
+## P–R. 额外图视图与动作切换
+
+P 用冻结的 Qwen3-Embedding-0.6B 在 L4 将同一段题目文本编码成主题视图和推理视图，成本模型维持相同的结构核。Q 用图权重估计相对固定动作的配对收益及其加权标准误，每设置从训练内 CV 选惩罚。R 以折外近邻 outcome 为特征，预测相对固定动作的质量胜负概率，并与同特征的线性收益差回归比较。15、12、15 个候选条目各产生三个验证试验。 [Qwen3 模型卡](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B)
+
+| 策略 | 训练 CV 综合 | 验证质量 | 验证均衡 | 验证省钱 | 验证综合 | 决策 |
+|---|---:|---:|---:|---:|---:|---|
+| Qwen 主题图 | 0.27020 | 0.77063 | 0.15552 | -0.10915 | 0.27233 | 回退 |
+| Qwen 推理图 | 0.27019 | 0.77063 | 0.15552 | -0.10915 | 0.27233 | 回退 |
+| 去除 Qwen 图 | 0.27022 | 0.77063 | 0.15659 | -0.10915 | 0.27269 | 保留为消融 |
+| MiniLM 配对切换 | 0.26955 | 0.76063 | 0.15387 | -0.11047 | 0.26801 | 回退 |
+| Qwen 配对切换 | 0.26829 | 0.77063 | 0.15210 | -0.10915 | 0.27119 | 回退 |
+| 仅任务先验配对切换 | 0.26993 | 0.77063 | 0.14673 | -0.10915 | 0.26940 | 保留为消融 |
+| 折外图 + 胜负 logistic | 0.26819 | 0.77063 | 0.15167 | -0.10915 | 0.27105 | 保留为概率目标对照 |
+| 折外图 + 线性收益差 | 0.26689 | 0.77063 | 0.14553 | -0.10915 | 0.26900 | 选回固定动作 |
+| 去除折外图的胜负 logistic | 0.26807 | 0.77063 | 0.14541 | -0.10915 | 0.26896 | 保留为消融 |
+
+## S. 训练图谱坐标
+
+抽取近邻图归一化邻接矩阵的前 8 或 16 个非常量谱坐标，经 Nyström 扩展为查询特征。MiniLM 和 Qwen 图的训练 CV 综合分分别为 0.27049 和 0.27050，去除图坐标后为 0.27174。停止该支，固定验证集试验数为零。
+
+## T. 仅动态均衡的扩展嵌套 CV
+
+以 J 为起点加入后续简单策略。每个外折再次从训练支持集选择策略，比较三设置一起选择与质量、省钱固定后只选择均衡策略。分别运行 96 次分层和 96 次整任务留出，每次仍是外五折、内两次四折。固定验证集试验数为零，单个种子完成后原子保存。
+
+```sh
+../.venvs/effortgraph/bin/python router/sol_embedding.py --prepare --device cpu
+../.venvs/effortgraph/bin/python router/sol_embedding.py --device cpu
+for stage in retrieval paired_gate dueling; do
+  ../.venvs/effortgraph/bin/python router/sol_experiment.py "$stage"
+done
+../.venvs/effortgraph/bin/python router/sol_experiment.py spectral --train-only
+for mode in stratified task_blocked; do
+  ../.venvs/effortgraph/bin/python router/sol_stability.py "$mode" \
+    --repeats 96 --inner-repeats 2 --workers 2 --balanced-only --label extended \
+    --scratch ../.cache/sol_3h_20261205/nested_extended
+done
+```
+
+[检索编码器](../runs/router/sol_3h_20261205/retrieval.json) · [配对切换](../runs/router/sol_3h_20261205/paired_gate.json) · [成对胜负](../runs/router/sol_3h_20261205/dueling.json) · [训练谱诊断](../runs/router/sol_3h_20261205/analysis_spectral_cv.json)

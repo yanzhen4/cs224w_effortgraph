@@ -159,7 +159,8 @@ def validation_diagnostics(split, trials):
         policies[stage + '/' + name] = np.array(row['picks'])
     for stage, name in [('structure', 'structured_split'), ('structure', 'structured_split_no_semantic'),
                         ('views', 'body_graph'), ('views', 'views_ablation'),
-                        ('signal', 'confidence_graph'), ('signal', 'confidence_ablation')]:
+                        ('signal', 'confidence_graph'), ('signal', 'confidence_ablation'),
+                        ('consensus', 'median'), ('consensus_ablation', 'median')]:
         if stage in trials:
             policies[stage + '/' + name] = np.array(trials[stage]['results'][name]['picks'])
     rows, values = {}, {}
@@ -168,7 +169,7 @@ def validation_diagnostics(split, trials):
     fixed = values['fixed per setting (training selected)']
     deltas = {name: paired_interval(rewards - fixed, split.valid.dataset) for name, rewards in values.items()}
     pairs = [('views/body_graph', 'views/views_ablation'), ('structure/structured_split', 'structure/structured_split_no_semantic'),
-             ('signal/confidence_graph', 'signal/confidence_ablation')]
+             ('signal/confidence_graph', 'signal/confidence_ablation'), ('consensus/median', 'consensus_ablation/median')]
     graph = {a: paired_interval(values[a] - values[b], split.valid.dataset)
              for a, b in pairs if a in values and b in values}
     return {'per_dataset_and_action': rows, 'paired_vs_fixed_per_setting': deltas, 'graph_ablation': graph,

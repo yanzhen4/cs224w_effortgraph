@@ -1,0 +1,5637 @@
+{
+  "mode": "stratified",
+  "inner_repeats": 2,
+  "catalog_sha256": "8773f433a33720bc7b727a909b979dd06fa5dc1655dce66dca013cc00c93a4ee",
+  "manifest_sha256": "e3bbefa4363d1acbab00f0042a3b59a8a9e33ad3a9f912773b9431da8e297048",
+  "stages": [
+    "neighbors",
+    "diffusion",
+    "structure",
+    "calibration",
+    "views",
+    "signal",
+    "cost_focus",
+    "policy_tree"
+  ],
+  "repeats": 24,
+  "catalog": [
+    {
+      "family": "global"
+    },
+    {
+      "family": "prior",
+      "group_strength": 2
+    },
+    {
+      "family": "prior",
+      "group_strength": 12
+    },
+    {
+      "family": "prior",
+      "group_strength": 40
+    },
+    {
+      "family": "knn",
+      "k": 8,
+      "temperature": 0,
+      "task_bonus": 0,
+      "neighbor_fraction": 0.4
+    },
+    {
+      "family": "knn",
+      "k": 8,
+      "temperature": 0,
+      "task_bonus": 0,
+      "neighbor_fraction": 1
+    },
+    {
+      "family": "knn",
+      "k": 8,
+      "temperature": 0,
+      "task_bonus": 0.14,
+      "neighbor_fraction": 0.4
+    },
+    {
+      "family": "knn",
+      "k": 8,
+      "temperature": 0,
+      "task_bonus": 0.14,
+      "neighbor_fraction": 1
+    },
+    {
+      "family": "knn",
+      "k": 8,
+      "temperature": 0.08,
+      "task_bonus": 0,
+      "neighbor_fraction": 0.4
+    },
+    {
+      "family": "knn",
+      "k": 8,
+      "temperature": 0.08,
+      "task_bonus": 0,
+      "neighbor_fraction": 1
+    },
+    {
+      "family": "knn",
+      "k": 8,
+      "temperature": 0.08,
+      "task_bonus": 0.14,
+      "neighbor_fraction": 0.4
+    },
+    {
+      "family": "knn",
+      "k": 8,
+      "temperature": 0.08,
+      "task_bonus": 0.14,
+      "neighbor_fraction": 1
+    },
+    {
+      "family": "knn",
+      "k": 24,
+      "temperature": 0,
+      "task_bonus": 0,
+      "neighbor_fraction": 0.4
+    },
+    {
+      "family": "knn",
+      "k": 24,
+      "temperature": 0,
+      "task_bonus": 0,
+      "neighbor_fraction": 1
+    },
+    {
+      "family": "knn",
+      "k": 24,
+      "temperature": 0,
+      "task_bonus": 0.14,
+      "neighbor_fraction": 0.4
+    },
+    {
+      "family": "knn",
+      "k": 24,
+      "temperature": 0,
+      "task_bonus": 0.14,
+      "neighbor_fraction": 1
+    },
+    {
+      "family": "knn",
+      "k": 24,
+      "temperature": 0.08,
+      "task_bonus": 0,
+      "neighbor_fraction": 0.4
+    },
+    {
+      "family": "knn",
+      "k": 24,
+      "temperature": 0.08,
+      "task_bonus": 0,
+      "neighbor_fraction": 1
+    },
+    {
+      "family": "knn",
+      "k": 24,
+      "temperature": 0.08,
+      "task_bonus": 0.14,
+      "neighbor_fraction": 0.4
+    },
+    {
+      "family": "knn",
+      "k": 24,
+      "temperature": 0.08,
+      "task_bonus": 0.14,
+      "neighbor_fraction": 1
+    },
+    {
+      "family": "knn",
+      "k": 60,
+      "temperature": 0,
+      "task_bonus": 0,
+      "neighbor_fraction": 0.4
+    },
+    {
+      "family": "knn",
+      "k": 60,
+      "temperature": 0,
+      "task_bonus": 0,
+      "neighbor_fraction": 1
+    },
+    {
+      "family": "knn",
+      "k": 60,
+      "temperature": 0,
+      "task_bonus": 0.14,
+      "neighbor_fraction": 0.4
+    },
+    {
+      "family": "knn",
+      "k": 60,
+      "temperature": 0,
+      "task_bonus": 0.14,
+      "neighbor_fraction": 1
+    },
+    {
+      "family": "knn",
+      "k": 60,
+      "temperature": 0.08,
+      "task_bonus": 0,
+      "neighbor_fraction": 0.4
+    },
+    {
+      "family": "knn",
+      "k": 60,
+      "temperature": 0.08,
+      "task_bonus": 0,
+      "neighbor_fraction": 1
+    },
+    {
+      "family": "knn",
+      "k": 60,
+      "temperature": 0.08,
+      "task_bonus": 0.14,
+      "neighbor_fraction": 0.4
+    },
+    {
+      "family": "knn",
+      "k": 60,
+      "temperature": 0.08,
+      "task_bonus": 0.14,
+      "neighbor_fraction": 1
+    },
+    {
+      "family": "diffusion",
+      "k": 12,
+      "restart": 0.2,
+      "steps": 4
+    },
+    {
+      "family": "diffusion",
+      "k": 12,
+      "restart": 0.5,
+      "steps": 4
+    },
+    {
+      "family": "diffusion",
+      "k": 12,
+      "restart": 0.8,
+      "steps": 4
+    },
+    {
+      "family": "diffusion",
+      "k": 32,
+      "restart": 0.2,
+      "steps": 4
+    },
+    {
+      "family": "diffusion",
+      "k": 32,
+      "restart": 0.5,
+      "steps": 4
+    },
+    {
+      "family": "diffusion",
+      "k": 32,
+      "restart": 0.8,
+      "steps": 4
+    },
+    {
+      "family": "kernel",
+      "gamma": 0.75,
+      "ridge": 0.3
+    },
+    {
+      "family": "kernel",
+      "gamma": 0.75,
+      "ridge": 1.5
+    },
+    {
+      "family": "kernel",
+      "gamma": 0.75,
+      "ridge": 6
+    },
+    {
+      "family": "kernel",
+      "gamma": 3,
+      "ridge": 0.3
+    },
+    {
+      "family": "kernel",
+      "gamma": 3,
+      "ridge": 1.5
+    },
+    {
+      "family": "kernel",
+      "gamma": 3,
+      "ridge": 6
+    },
+    {
+      "family": "kernel",
+      "gamma": 9,
+      "ridge": 0.3
+    },
+    {
+      "family": "kernel",
+      "gamma": 9,
+      "ridge": 1.5
+    },
+    {
+      "family": "kernel",
+      "gamma": 9,
+      "ridge": 6
+    },
+    {
+      "family": "kernel",
+      "gamma": 0,
+      "ridge": 0.3
+    },
+    {
+      "family": "kernel",
+      "gamma": 0,
+      "ridge": 1.5
+    },
+    {
+      "family": "kernel",
+      "gamma": 0,
+      "ridge": 6
+    },
+    {
+      "family": "anchor",
+      "task": true,
+      "group_strength": 4,
+      "margin": 0
+    },
+    {
+      "family": "anchor",
+      "task": true,
+      "group_strength": 4,
+      "margin": 0.012
+    },
+    {
+      "family": "anchor",
+      "task": true,
+      "group_strength": 4,
+      "margin": 0.03
+    },
+    {
+      "family": "anchor",
+      "task": true,
+      "group_strength": 20,
+      "margin": 0
+    },
+    {
+      "family": "anchor",
+      "task": true,
+      "group_strength": 20,
+      "margin": 0.012
+    },
+    {
+      "family": "anchor",
+      "task": true,
+      "group_strength": 20,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "shared",
+      "gamma": 3,
+      "score_ridge": 1.5,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "shared",
+      "gamma": 3,
+      "score_ridge": 1.5,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "shared",
+      "gamma": 3,
+      "score_ridge": 1.5,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "shared",
+      "gamma": 3,
+      "score_ridge": 6,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "shared",
+      "gamma": 3,
+      "score_ridge": 6,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "shared",
+      "gamma": 3,
+      "score_ridge": 6,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "shared",
+      "gamma": 3,
+      "score_ridge": 18,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "shared",
+      "gamma": 3,
+      "score_ridge": 18,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "shared",
+      "gamma": 3,
+      "score_ridge": 18,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 6,
+      "cost_ridge": 0.5,
+      "action_strength": 0,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 6,
+      "cost_ridge": 0.5,
+      "action_strength": 0,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 6,
+      "cost_ridge": 0.5,
+      "action_strength": 0,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 6,
+      "cost_ridge": 0.5,
+      "action_strength": 1,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 6,
+      "cost_ridge": 0.5,
+      "action_strength": 1,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 6,
+      "cost_ridge": 0.5,
+      "action_strength": 1,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 6,
+      "cost_ridge": 3,
+      "action_strength": 0,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 6,
+      "cost_ridge": 3,
+      "action_strength": 0,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 6,
+      "cost_ridge": 3,
+      "action_strength": 0,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 6,
+      "cost_ridge": 3,
+      "action_strength": 1,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 6,
+      "cost_ridge": 3,
+      "action_strength": 1,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 6,
+      "cost_ridge": 3,
+      "action_strength": 1,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 18,
+      "cost_ridge": 0.5,
+      "action_strength": 0,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 18,
+      "cost_ridge": 0.5,
+      "action_strength": 0,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 18,
+      "cost_ridge": 0.5,
+      "action_strength": 0,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 18,
+      "cost_ridge": 0.5,
+      "action_strength": 1,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 18,
+      "cost_ridge": 0.5,
+      "action_strength": 1,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 18,
+      "cost_ridge": 0.5,
+      "action_strength": 1,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 18,
+      "cost_ridge": 3,
+      "action_strength": 0,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 18,
+      "cost_ridge": 3,
+      "action_strength": 0,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 18,
+      "cost_ridge": 3,
+      "action_strength": 0,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 18,
+      "cost_ridge": 3,
+      "action_strength": 1,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 18,
+      "cost_ridge": 3,
+      "action_strength": 1,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 3,
+      "score_ridge": 18,
+      "cost_ridge": 3,
+      "action_strength": 1,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 6,
+      "cost_ridge": 0.5,
+      "action_strength": 0,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 6,
+      "cost_ridge": 0.5,
+      "action_strength": 0,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 6,
+      "cost_ridge": 0.5,
+      "action_strength": 0,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 6,
+      "cost_ridge": 0.5,
+      "action_strength": 1,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 6,
+      "cost_ridge": 0.5,
+      "action_strength": 1,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 6,
+      "cost_ridge": 0.5,
+      "action_strength": 1,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 6,
+      "cost_ridge": 3,
+      "action_strength": 0,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 6,
+      "cost_ridge": 3,
+      "action_strength": 0,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 6,
+      "cost_ridge": 3,
+      "action_strength": 0,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 6,
+      "cost_ridge": 3,
+      "action_strength": 1,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 6,
+      "cost_ridge": 3,
+      "action_strength": 1,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 6,
+      "cost_ridge": 3,
+      "action_strength": 1,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 18,
+      "cost_ridge": 0.5,
+      "action_strength": 0,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 18,
+      "cost_ridge": 0.5,
+      "action_strength": 0,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 18,
+      "cost_ridge": 0.5,
+      "action_strength": 0,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 18,
+      "cost_ridge": 0.5,
+      "action_strength": 1,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 18,
+      "cost_ridge": 0.5,
+      "action_strength": 1,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 18,
+      "cost_ridge": 0.5,
+      "action_strength": 1,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 18,
+      "cost_ridge": 3,
+      "action_strength": 0,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 18,
+      "cost_ridge": 3,
+      "action_strength": 0,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 18,
+      "cost_ridge": 3,
+      "action_strength": 0,
+      "margin": 0.03
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 18,
+      "cost_ridge": 3,
+      "action_strength": 1,
+      "margin": 0
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 18,
+      "cost_ridge": 3,
+      "action_strength": 1,
+      "margin": 0.012
+    },
+    {
+      "family": "structured",
+      "mode": "split",
+      "gamma": 0,
+      "score_ridge": 18,
+      "cost_ridge": 3,
+      "action_strength": 1,
+      "margin": 0.03
+    },
+    {
+      "family": "stacked",
+      "graph": "semantic",
+      "score_ridge": 8,
+      "cost_ridge": 0.8,
+      "margin": 0.015
+    },
+    {
+      "family": "stacked",
+      "graph": "semantic",
+      "score_ridge": 8,
+      "cost_ridge": 0.8,
+      "margin": 0.03
+    },
+    {
+      "family": "stacked",
+      "graph": "semantic",
+      "score_ridge": 8,
+      "cost_ridge": 4,
+      "margin": 0.015
+    },
+    {
+      "family": "stacked",
+      "graph": "semantic",
+      "score_ridge": 8,
+      "cost_ridge": 4,
+      "margin": 0.03
+    },
+    {
+      "family": "stacked",
+      "graph": "semantic",
+      "score_ridge": 32,
+      "cost_ridge": 0.8,
+      "margin": 0.015
+    },
+    {
+      "family": "stacked",
+      "graph": "semantic",
+      "score_ridge": 32,
+      "cost_ridge": 0.8,
+      "margin": 0.03
+    },
+    {
+      "family": "stacked",
+      "graph": "semantic",
+      "score_ridge": 32,
+      "cost_ridge": 4,
+      "margin": 0.015
+    },
+    {
+      "family": "stacked",
+      "graph": "semantic",
+      "score_ridge": 32,
+      "cost_ridge": 4,
+      "margin": 0.03
+    },
+    {
+      "family": "stacked",
+      "graph": "style",
+      "score_ridge": 8,
+      "cost_ridge": 0.8,
+      "margin": 0.015
+    },
+    {
+      "family": "stacked",
+      "graph": "style",
+      "score_ridge": 8,
+      "cost_ridge": 0.8,
+      "margin": 0.03
+    },
+    {
+      "family": "stacked",
+      "graph": "style",
+      "score_ridge": 8,
+      "cost_ridge": 4,
+      "margin": 0.015
+    },
+    {
+      "family": "stacked",
+      "graph": "style",
+      "score_ridge": 8,
+      "cost_ridge": 4,
+      "margin": 0.03
+    },
+    {
+      "family": "stacked",
+      "graph": "style",
+      "score_ridge": 32,
+      "cost_ridge": 0.8,
+      "margin": 0.015
+    },
+    {
+      "family": "stacked",
+      "graph": "style",
+      "score_ridge": 32,
+      "cost_ridge": 0.8,
+      "margin": 0.03
+    },
+    {
+      "family": "stacked",
+      "graph": "style",
+      "score_ridge": 32,
+      "cost_ridge": 4,
+      "margin": 0.015
+    },
+    {
+      "family": "stacked",
+      "graph": "style",
+      "score_ridge": 32,
+      "cost_ridge": 4,
+      "margin": 0.03
+    },
+    {
+      "family": "stacked",
+      "graph": null,
+      "score_ridge": 8,
+      "cost_ridge": 0.8,
+      "margin": 0.015
+    },
+    {
+      "family": "stacked",
+      "graph": null,
+      "score_ridge": 8,
+      "cost_ridge": 0.8,
+      "margin": 0.03
+    },
+    {
+      "family": "stacked",
+      "graph": null,
+      "score_ridge": 8,
+      "cost_ridge": 4,
+      "margin": 0.015
+    },
+    {
+      "family": "stacked",
+      "graph": null,
+      "score_ridge": 8,
+      "cost_ridge": 4,
+      "margin": 0.03
+    },
+    {
+      "family": "stacked",
+      "graph": null,
+      "score_ridge": 32,
+      "cost_ridge": 0.8,
+      "margin": 0.015
+    },
+    {
+      "family": "stacked",
+      "graph": null,
+      "score_ridge": 32,
+      "cost_ridge": 0.8,
+      "margin": 0.03
+    },
+    {
+      "family": "stacked",
+      "graph": null,
+      "score_ridge": 32,
+      "cost_ridge": 4,
+      "margin": 0.015
+    },
+    {
+      "family": "stacked",
+      "graph": null,
+      "score_ridge": 32,
+      "cost_ridge": 4,
+      "margin": 0.03
+    },
+    {
+      "family": "views",
+      "graph": "body",
+      "score_ridge": 6,
+      "margin": 0.015
+    },
+    {
+      "family": "views",
+      "graph": "body",
+      "score_ridge": 6,
+      "margin": 0.03
+    },
+    {
+      "family": "views",
+      "graph": "body",
+      "score_ridge": 24,
+      "margin": 0.015
+    },
+    {
+      "family": "views",
+      "graph": "body",
+      "score_ridge": 24,
+      "margin": 0.03
+    },
+    {
+      "family": "views",
+      "graph": "multiview",
+      "score_ridge": 6,
+      "margin": 0.015
+    },
+    {
+      "family": "views",
+      "graph": "multiview",
+      "score_ridge": 6,
+      "margin": 0.03
+    },
+    {
+      "family": "views",
+      "graph": "multiview",
+      "score_ridge": 24,
+      "margin": 0.015
+    },
+    {
+      "family": "views",
+      "graph": "multiview",
+      "score_ridge": 24,
+      "margin": 0.03
+    },
+    {
+      "family": "views",
+      "graph": "lexical",
+      "score_ridge": 6,
+      "margin": 0.015
+    },
+    {
+      "family": "views",
+      "graph": "lexical",
+      "score_ridge": 6,
+      "margin": 0.03
+    },
+    {
+      "family": "views",
+      "graph": "lexical",
+      "score_ridge": 24,
+      "margin": 0.015
+    },
+    {
+      "family": "views",
+      "graph": "lexical",
+      "score_ridge": 24,
+      "margin": 0.03
+    },
+    {
+      "family": "views",
+      "graph": null,
+      "score_ridge": 6,
+      "margin": 0.015
+    },
+    {
+      "family": "views",
+      "graph": null,
+      "score_ridge": 6,
+      "margin": 0.03
+    },
+    {
+      "family": "views",
+      "graph": null,
+      "score_ridge": 24,
+      "margin": 0.015
+    },
+    {
+      "family": "views",
+      "graph": null,
+      "score_ridge": 24,
+      "margin": 0.03
+    },
+    {
+      "family": "signal",
+      "signal": "rbf",
+      "score_ridge": 6,
+      "margin": 0.015
+    },
+    {
+      "family": "signal",
+      "signal": "rbf",
+      "score_ridge": 6,
+      "margin": 0.03
+    },
+    {
+      "family": "signal",
+      "signal": "rbf",
+      "score_ridge": 24,
+      "margin": 0.015
+    },
+    {
+      "family": "signal",
+      "signal": "rbf",
+      "score_ridge": 24,
+      "margin": 0.03
+    },
+    {
+      "family": "signal",
+      "signal": "linear",
+      "score_ridge": 6,
+      "margin": 0.015
+    },
+    {
+      "family": "signal",
+      "signal": "linear",
+      "score_ridge": 6,
+      "margin": 0.03
+    },
+    {
+      "family": "signal",
+      "signal": "linear",
+      "score_ridge": 24,
+      "margin": 0.015
+    },
+    {
+      "family": "signal",
+      "signal": "linear",
+      "score_ridge": 24,
+      "margin": 0.03
+    },
+    {
+      "family": "signal",
+      "signal": "body",
+      "score_ridge": 6,
+      "margin": 0.015
+    },
+    {
+      "family": "signal",
+      "signal": "body",
+      "score_ridge": 6,
+      "margin": 0.03
+    },
+    {
+      "family": "signal",
+      "signal": "body",
+      "score_ridge": 24,
+      "margin": 0.015
+    },
+    {
+      "family": "signal",
+      "signal": "body",
+      "score_ridge": 24,
+      "margin": 0.03
+    },
+    {
+      "family": "signal",
+      "signal": null,
+      "score_ridge": 6,
+      "margin": 0.015
+    },
+    {
+      "family": "signal",
+      "signal": null,
+      "score_ridge": 6,
+      "margin": 0.03
+    },
+    {
+      "family": "signal",
+      "signal": null,
+      "score_ridge": 24,
+      "margin": 0.015
+    },
+    {
+      "family": "signal",
+      "signal": null,
+      "score_ridge": 24,
+      "margin": 0.03
+    },
+    {
+      "family": "cost_focus",
+      "text_graph": true,
+      "task_quality": false,
+      "cost_ridge": 0.5,
+      "margin": 0
+    },
+    {
+      "family": "cost_focus",
+      "text_graph": true,
+      "task_quality": false,
+      "cost_ridge": 0.5,
+      "margin": 0.015
+    },
+    {
+      "family": "cost_focus",
+      "text_graph": true,
+      "task_quality": false,
+      "cost_ridge": 3,
+      "margin": 0
+    },
+    {
+      "family": "cost_focus",
+      "text_graph": true,
+      "task_quality": false,
+      "cost_ridge": 3,
+      "margin": 0.015
+    },
+    {
+      "family": "cost_focus",
+      "text_graph": true,
+      "task_quality": true,
+      "cost_ridge": 0.5,
+      "margin": 0
+    },
+    {
+      "family": "cost_focus",
+      "text_graph": true,
+      "task_quality": true,
+      "cost_ridge": 0.5,
+      "margin": 0.015
+    },
+    {
+      "family": "cost_focus",
+      "text_graph": true,
+      "task_quality": true,
+      "cost_ridge": 3,
+      "margin": 0
+    },
+    {
+      "family": "cost_focus",
+      "text_graph": true,
+      "task_quality": true,
+      "cost_ridge": 3,
+      "margin": 0.015
+    },
+    {
+      "family": "cost_focus",
+      "text_graph": false,
+      "task_quality": false,
+      "cost_ridge": 0.5,
+      "margin": 0
+    },
+    {
+      "family": "cost_focus",
+      "text_graph": false,
+      "task_quality": false,
+      "cost_ridge": 0.5,
+      "margin": 0.015
+    },
+    {
+      "family": "cost_focus",
+      "text_graph": false,
+      "task_quality": false,
+      "cost_ridge": 3,
+      "margin": 0
+    },
+    {
+      "family": "cost_focus",
+      "text_graph": false,
+      "task_quality": false,
+      "cost_ridge": 3,
+      "margin": 0.015
+    },
+    {
+      "family": "cost_focus",
+      "text_graph": false,
+      "task_quality": true,
+      "cost_ridge": 0.5,
+      "margin": 0
+    },
+    {
+      "family": "cost_focus",
+      "text_graph": false,
+      "task_quality": true,
+      "cost_ridge": 0.5,
+      "margin": 0.015
+    },
+    {
+      "family": "cost_focus",
+      "text_graph": false,
+      "task_quality": true,
+      "cost_ridge": 3,
+      "margin": 0
+    },
+    {
+      "family": "cost_focus",
+      "text_graph": false,
+      "task_quality": true,
+      "cost_ridge": 3,
+      "margin": 0.015
+    },
+    {
+      "family": "policy_tree",
+      "graph": "semantic",
+      "depth": 1,
+      "min_leaf": 36
+    },
+    {
+      "family": "policy_tree",
+      "graph": "semantic",
+      "depth": 1,
+      "min_leaf": 64
+    },
+    {
+      "family": "policy_tree",
+      "graph": "semantic",
+      "depth": 2,
+      "min_leaf": 36
+    },
+    {
+      "family": "policy_tree",
+      "graph": "semantic",
+      "depth": 2,
+      "min_leaf": 64
+    },
+    {
+      "family": "policy_tree",
+      "graph": "style",
+      "depth": 1,
+      "min_leaf": 36
+    },
+    {
+      "family": "policy_tree",
+      "graph": "style",
+      "depth": 1,
+      "min_leaf": 64
+    },
+    {
+      "family": "policy_tree",
+      "graph": "style",
+      "depth": 2,
+      "min_leaf": 36
+    },
+    {
+      "family": "policy_tree",
+      "graph": "style",
+      "depth": 2,
+      "min_leaf": 64
+    },
+    {
+      "family": "policy_tree",
+      "graph": null,
+      "depth": 1,
+      "min_leaf": 36
+    },
+    {
+      "family": "policy_tree",
+      "graph": null,
+      "depth": 1,
+      "min_leaf": 64
+    },
+    {
+      "family": "policy_tree",
+      "graph": null,
+      "depth": 2,
+      "min_leaf": 36
+    },
+    {
+      "family": "policy_tree",
+      "graph": null,
+      "depth": 2,
+      "min_leaf": 64
+    }
+  ],
+  "summary": [
+    {
+      "policy": "fixed",
+      "mean_outer_reward": {
+        "quality": 0.7852956783905536,
+        "balanced": 0.13340882558344336,
+        "cost": -0.11909153855870937,
+        "composite": 0.2665376551384292
+      },
+      "mean_gain_vs_fixed": {
+        "quality": 0.0,
+        "balanced": 0.0,
+        "cost": 0.0,
+        "composite": 0.0
+      },
+      "seed_sd_composite": 0.0019625576787428317,
+      "fixed_selection_fraction": {
+        "quality": 1.0,
+        "balanced": 1.0,
+        "cost": 1.0
+      },
+      "dominant_family": {
+        "quality": "global",
+        "balanced": "global",
+        "cost": "global"
+      }
+    },
+    {
+      "policy": "cv_max",
+      "mean_outer_reward": {
+        "quality": 0.7714570879451418,
+        "balanced": 0.1429729895582902,
+        "cost": -0.11953980941361118,
+        "composite": 0.26496342269660694
+      },
+      "mean_gain_vs_fixed": {
+        "quality": -0.013838590445504385,
+        "balanced": 0.009564163970175442,
+        "cost": -0.0004482708558114035,
+        "composite": -0.0015742324437134486
+      },
+      "seed_sd_composite": 0.002865466880579183,
+      "fixed_selection_fraction": {
+        "quality": 0.3333333333333333,
+        "balanced": 0.0,
+        "cost": 0.11666666666666667
+      },
+      "dominant_family": {
+        "quality": "global",
+        "balanced": "structured",
+        "cost": "structured"
+      }
+    },
+    {
+      "policy": "cv_paired_bound",
+      "mean_outer_reward": {
+        "quality": 0.7779321228459906,
+        "balanced": 0.14216880337388635,
+        "cost": -0.11945800560917501,
+        "composite": 0.26688097353690066
+      },
+      "mean_gain_vs_fixed": {
+        "quality": -0.007363555544627194,
+        "balanced": 0.0087599777879386,
+        "cost": -0.00036646705087719296,
+        "composite": 0.0003433183974780711
+      },
+      "seed_sd_composite": 0.0029054478350310367,
+      "fixed_selection_fraction": {
+        "quality": 0.6833333333333333,
+        "balanced": 0.0,
+        "cost": 0.4666666666666667
+      },
+      "dominant_family": {
+        "quality": "global",
+        "balanced": "structured",
+        "cost": "global"
+      }
+    },
+    {
+      "policy": "cv_semantic",
+      "mean_outer_reward": {
+        "quality": 0.7757576976107533,
+        "balanced": 0.14141548725997802,
+        "cost": -0.11958368177023425,
+        "composite": 0.26586316770016566
+      },
+      "mean_gain_vs_fixed": {
+        "quality": -0.009537980779824562,
+        "balanced": 0.008006661672587725,
+        "cost": -0.0004921432122807018,
+        "composite": -0.0006744874398391796
+      },
+      "seed_sd_composite": 0.0028710976200809267,
+      "fixed_selection_fraction": {
+        "quality": 0.4666666666666667,
+        "balanced": 0.0,
+        "cost": 0.175
+      },
+      "dominant_family": {
+        "quality": "global",
+        "balanced": "structured",
+        "cost": "structured"
+      }
+    },
+    {
+      "policy": "cv_without_semantic",
+      "mean_outer_reward": {
+        "quality": 0.7717444346012559,
+        "balanced": 0.14340567235177895,
+        "cost": -0.11925808430021656,
+        "composite": 0.26529734088427276
+      },
+      "mean_gain_vs_fixed": {
+        "quality": -0.013551243789473684,
+        "balanced": 0.009996846765241221,
+        "cost": -0.0001665457416666666,
+        "composite": -0.0012403142552997097
+      },
+      "seed_sd_composite": 0.002239410041179539,
+      "fixed_selection_fraction": {
+        "quality": 0.425,
+        "balanced": 0.0,
+        "cost": 0.3333333333333333
+      },
+      "dominant_family": {
+        "quality": "global",
+        "balanced": "signal",
+        "cost": "global"
+      }
+    }
+  ],
+  "per_seed": [
+    {
+      "seed": 1570,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13333482920732084,
+          "cost": -0.11922974886203774,
+          "composite": 0.26701426015226865
+        },
+        "cv_max": {
+          "quality": 0.7756438404624,
+          "balanced": 0.15202518018856356,
+          "cost": -0.11960593487112012,
+          "composite": 0.2693543619266145
+        },
+        "cv_paired_bound": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.14338624862828797,
+          "cost": -0.11922974886203774,
+          "composite": 0.27036473329259103
+        },
+        "cv_semantic": {
+          "quality": 0.7848850685325753,
+          "balanced": 0.14272173698238855,
+          "cost": -0.11960593487112012,
+          "composite": 0.26933362354794793
+        },
+        "cv_without_semantic": {
+          "quality": 0.7776964720413473,
+          "balanced": 0.14961860708115268,
+          "cost": -0.11968174771888855,
+          "composite": 0.2692111104678705
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            121,
+            62,
+            53
+          ],
+          [
+            114,
+            126,
+            53
+          ],
+          [
+            121,
+            57,
+            8
+          ],
+          [
+            66,
+            60,
+            55
+          ],
+          [
+            121,
+            161,
+            16
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            62,
+            0
+          ],
+          [
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            57,
+            8
+          ],
+          [
+            0,
+            60,
+            0
+          ],
+          [
+            0,
+            161,
+            0
+          ]
+        ],
+        "cv_semantic": [
+          [
+            0,
+            62,
+            53
+          ],
+          [
+            114,
+            60,
+            53
+          ],
+          [
+            0,
+            57,
+            8
+          ],
+          [
+            66,
+            60,
+            55
+          ],
+          [
+            0,
+            172,
+            16
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            121,
+            86,
+            85
+          ],
+          [
+            130,
+            126,
+            154
+          ],
+          [
+            121,
+            93,
+            86
+          ],
+          [
+            0,
+            51,
+            86
+          ],
+          [
+            121,
+            161,
+            145
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1583,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13330772699291596,
+          "cost": -0.11929190011504998,
+          "composite": 0.2669845089964629
+        },
+        "cv_max": {
+          "quality": 0.7718061211641544,
+          "balanced": 0.13869550682159892,
+          "cost": -0.119225159992673,
+          "composite": 0.26375882266436007
+        },
+        "cv_paired_bound": {
+          "quality": 0.7744377001115228,
+          "balanced": 0.13952649474602682,
+          "cost": -0.11990777911445165,
+          "composite": 0.26468547191436603
+        },
+        "cv_semantic": {
+          "quality": 0.7736613843220491,
+          "balanced": 0.13731115395269688,
+          "cost": -0.11953335769909736,
+          "composite": 0.2638130601918829
+        },
+        "cv_without_semantic": {
+          "quality": 0.7691745422167859,
+          "balanced": 0.14438905124311596,
+          "cost": -0.11990777911445165,
+          "composite": 0.2645519381151501
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            0,
+            33,
+            86
+          ],
+          [
+            59,
+            48,
+            52
+          ],
+          [
+            0,
+            50,
+            10
+          ],
+          [
+            185,
+            158,
+            41
+          ],
+          [
+            51,
+            51,
+            41
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            33,
+            86
+          ],
+          [
+            130,
+            128,
+            28
+          ],
+          [
+            0,
+            50,
+            0
+          ],
+          [
+            185,
+            156,
+            114
+          ],
+          [
+            51,
+            51,
+            0
+          ]
+        ],
+        "cv_semantic": [
+          [
+            0,
+            33,
+            54
+          ],
+          [
+            59,
+            57,
+            52
+          ],
+          [
+            0,
+            58,
+            10
+          ],
+          [
+            169,
+            59,
+            41
+          ],
+          [
+            42,
+            170,
+            41
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            0,
+            51,
+            86
+          ],
+          [
+            161,
+            48,
+            118
+          ],
+          [
+            0,
+            50,
+            0
+          ],
+          [
+            185,
+            158,
+            0
+          ],
+          [
+            51,
+            51,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1596,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13316295000169406,
+          "cost": -0.11942431605175649,
+          "composite": 0.2668921113538201
+        },
+        "cv_max": {
+          "quality": 0.7711482264273123,
+          "balanced": 0.14233654994855338,
+          "cost": -0.11944045107336856,
+          "composite": 0.264681441767499
+        },
+        "cv_paired_bound": {
+          "quality": 0.7799113843220491,
+          "balanced": 0.14226443553888943,
+          "cost": -0.11942431605175649,
+          "composite": 0.2675838346030607
+        },
+        "cv_semantic": {
+          "quality": 0.7805166474799439,
+          "balanced": 0.14725518334374182,
+          "cost": -0.11942431605175649,
+          "composite": 0.2694491715906431
+        },
+        "cv_without_semantic": {
+          "quality": 0.7711482264273123,
+          "balanced": 0.1395236751115027,
+          "cost": -0.11976602527315304,
+          "composite": 0.26363529208855396
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            57,
+            53,
+            117
+          ],
+          [
+            0,
+            51,
+            0
+          ],
+          [
+            0,
+            159,
+            41
+          ],
+          [
+            0,
+            56,
+            153
+          ],
+          [
+            190,
+            51,
+            41
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            57,
+            93,
+            0
+          ],
+          [
+            0,
+            51,
+            0
+          ],
+          [
+            0,
+            159,
+            41
+          ],
+          [
+            0,
+            75,
+            0
+          ],
+          [
+            99,
+            51,
+            0
+          ]
+        ],
+        "cv_semantic": [
+          [
+            57,
+            53,
+            54
+          ],
+          [
+            0,
+            56,
+            0
+          ],
+          [
+            0,
+            57,
+            41
+          ],
+          [
+            0,
+            56,
+            0
+          ],
+          [
+            60,
+            57,
+            41
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            87,
+            93,
+            117
+          ],
+          [
+            0,
+            51,
+            0
+          ],
+          [
+            0,
+            159,
+            153
+          ],
+          [
+            0,
+            158,
+            153
+          ],
+          [
+            190,
+            51,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1609,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13328280066648754,
+          "cost": -0.11936935461561876,
+          "composite": 0.2669503820541306
+        },
+        "cv_max": {
+          "quality": 0.7729238496960102,
+          "balanced": 0.14210669378690852,
+          "cost": -0.12126079144110737,
+          "composite": 0.2645899173472705
+        },
+        "cv_paired_bound": {
+          "quality": 0.7740817444328525,
+          "balanced": 0.14210669378690852,
+          "cost": -0.11936935461561876,
+          "composite": 0.26560636120138076
+        },
+        "cv_semantic": {
+          "quality": 0.7729238496960102,
+          "balanced": 0.13774382331795587,
+          "cost": -0.12126079144110737,
+          "composite": 0.2631356271909529
+        },
+        "cv_without_semantic": {
+          "quality": 0.7699951793358996,
+          "balanced": 0.14528849379899578,
+          "cost": -0.11936935461561876,
+          "composite": 0.26530477283975884
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            56,
+            56,
+            0
+          ],
+          [
+            56,
+            59,
+            33
+          ],
+          [
+            0,
+            128,
+            112
+          ],
+          [
+            141,
+            120,
+            114
+          ],
+          [
+            76,
+            157,
+            25
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            56,
+            0
+          ],
+          [
+            56,
+            59,
+            0
+          ],
+          [
+            0,
+            128,
+            0
+          ],
+          [
+            0,
+            120,
+            41
+          ],
+          [
+            76,
+            157,
+            0
+          ]
+        ],
+        "cv_semantic": [
+          [
+            56,
+            56,
+            0
+          ],
+          [
+            56,
+            59,
+            33
+          ],
+          [
+            0,
+            133,
+            112
+          ],
+          [
+            141,
+            171,
+            114
+          ],
+          [
+            76,
+            54,
+            25
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            0,
+            126,
+            0
+          ],
+          [
+            88,
+            163,
+            0
+          ],
+          [
+            0,
+            128,
+            0
+          ],
+          [
+            126,
+            120,
+            0
+          ],
+          [
+            100,
+            157,
+            86
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1622,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13334691087356043,
+          "cost": -0.11930689590474887,
+          "composite": 0.2669925716934448
+        },
+        "cv_max": {
+          "quality": 0.781674542216786,
+          "balanced": 0.14005561006481518,
+          "cost": -0.11965825136067731,
+          "composite": 0.26735730030697463
+        },
+        "cv_paired_bound": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13949045587208103,
+          "cost": -0.11979358375279935,
+          "composite": 0.2688781907436015
+        },
+        "cv_semantic": {
+          "quality": 0.7843061211641544,
+          "balanced": 0.14059847014140284,
+          "cost": -0.11920152866279421,
+          "composite": 0.2685676875475877
+        },
+        "cv_without_semantic": {
+          "quality": 0.7711482264273123,
+          "balanced": 0.14148655564646592,
+          "cost": -0.11919050023848718,
+          "composite": 0.2644814272784303
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            0,
+            54,
+            110
+          ],
+          [
+            89,
+            128,
+            120
+          ],
+          [
+            181,
+            133,
+            53
+          ],
+          [
+            0,
+            155,
+            30
+          ],
+          [
+            90,
+            68,
+            61
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            54,
+            110
+          ],
+          [
+            90,
+            128,
+            0
+          ],
+          [
+            181,
+            133,
+            0
+          ],
+          [
+            0,
+            155,
+            32
+          ],
+          [
+            0,
+            128,
+            0
+          ]
+        ],
+        "cv_semantic": [
+          [
+            0,
+            54,
+            110
+          ],
+          [
+            65,
+            80,
+            0
+          ],
+          [
+            181,
+            133,
+            53
+          ],
+          [
+            0,
+            69,
+            30
+          ],
+          [
+            0,
+            68,
+            61
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            0,
+            93,
+            0
+          ],
+          [
+            89,
+            128,
+            120
+          ],
+          [
+            50,
+            98,
+            85
+          ],
+          [
+            0,
+            155,
+            0
+          ],
+          [
+            90,
+            128,
+            153
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1635,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.1332711254825144,
+          "cost": -0.11931863963303198,
+          "composite": 0.2669633953203351
+        },
+        "cv_max": {
+          "quality": 0.7740836241321005,
+          "balanced": 0.136654487316815,
+          "cost": -0.11923312403624436,
+          "composite": 0.2638349958042237
+        },
+        "cv_paired_bound": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.1351380743636924,
+          "cost": -0.11954132174266872,
+          "composite": 0.2675114842441822
+        },
+        "cv_semantic": {
+          "quality": 0.776715203079469,
+          "balanced": 0.13011941422823942,
+          "cost": -0.11923312403624436,
+          "composite": 0.26253383109048806
+        },
+        "cv_without_semantic": {
+          "quality": 0.7746475339065367,
+          "balanced": 0.13891819509852238,
+          "cost": -0.11989542926227532,
+          "composite": 0.2645567665809279
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            0,
+            157,
+            54
+          ],
+          [
+            158,
+            113,
+            54
+          ],
+          [
+            0,
+            162,
+            0
+          ],
+          [
+            133,
+            50,
+            61
+          ],
+          [
+            184,
+            157,
+            113
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            51,
+            110
+          ],
+          [
+            0,
+            113,
+            0
+          ],
+          [
+            0,
+            128,
+            0
+          ],
+          [
+            0,
+            50,
+            61
+          ],
+          [
+            0,
+            157,
+            0
+          ]
+        ],
+        "cv_semantic": [
+          [
+            0,
+            170,
+            54
+          ],
+          [
+            57,
+            113,
+            54
+          ],
+          [
+            0,
+            69,
+            0
+          ],
+          [
+            133,
+            8,
+            61
+          ],
+          [
+            184,
+            61,
+            113
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            0,
+            157,
+            0
+          ],
+          [
+            158,
+            119,
+            0
+          ],
+          [
+            0,
+            162,
+            0
+          ],
+          [
+            87,
+            50,
+            85
+          ],
+          [
+            130,
+            157,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1648,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.1331098640861691,
+          "cost": -0.11959927056360217,
+          "composite": 0.2668160978780299
+        },
+        "cv_max": {
+          "quality": 0.7742133233802209,
+          "balanced": 0.1440021142488396,
+          "cost": -0.12127126168703854,
+          "composite": 0.26564805864734065
+        },
+        "cv_paired_bound": {
+          "quality": 0.785174542216786,
+          "balanced": 0.14020166340992446,
+          "cost": -0.12300424120816628,
+          "composite": 0.267457321472848
+        },
+        "cv_semantic": {
+          "quality": 0.7794764812749577,
+          "balanced": 0.1452633694486047,
+          "cost": -0.12127126168703854,
+          "composite": 0.2678228630121747
+        },
+        "cv_without_semantic": {
+          "quality": 0.7742133233802209,
+          "balanced": 0.14612881760563803,
+          "cost": -0.1214474156813783,
+          "composite": 0.2662982417681602
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            0,
+            126,
+            0
+          ],
+          [
+            0,
+            58,
+            61
+          ],
+          [
+            170,
+            118,
+            37
+          ],
+          [
+            113,
+            53,
+            109
+          ],
+          [
+            161,
+            48,
+            62
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            105,
+            0
+          ],
+          [
+            0,
+            159,
+            61
+          ],
+          [
+            170,
+            118,
+            112
+          ],
+          [
+            0,
+            54,
+            109
+          ],
+          [
+            0,
+            48,
+            38
+          ]
+        ],
+        "cv_semantic": [
+          [
+            0,
+            57,
+            0
+          ],
+          [
+            0,
+            58,
+            61
+          ],
+          [
+            170,
+            57,
+            37
+          ],
+          [
+            113,
+            53,
+            109
+          ],
+          [
+            57,
+            39,
+            62
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            0,
+            126,
+            0
+          ],
+          [
+            0,
+            92,
+            85
+          ],
+          [
+            178,
+            118,
+            87
+          ],
+          [
+            0,
+            157,
+            86
+          ],
+          [
+            161,
+            48,
+            86
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1661,
+      "metrics": {
+        "fixed": {
+          "quality": 0.766502863018791,
+          "balanced": 0.13339710990992829,
+          "cost": -0.11930853382035443,
+          "composite": 0.26019714636945496
+        },
+        "cv_max": {
+          "quality": 0.7637521704980154,
+          "balanced": 0.14411612956098643,
+          "cost": -0.1202816779154009,
+          "composite": 0.26252887404786696
+        },
+        "cv_paired_bound": {
+          "quality": 0.766502863018791,
+          "balanced": 0.14411612956098643,
+          "cost": -0.11999122220828537,
+          "composite": 0.2635425901238307
+        },
+        "cv_semantic": {
+          "quality": 0.766502863018791,
+          "balanced": 0.14098391907372754,
+          "cost": -0.12031572784663137,
+          "composite": 0.2623903514152957
+        },
+        "cv_without_semantic": {
+          "quality": 0.7640027970644314,
+          "balanced": 0.14482822454362712,
+          "cost": -0.11928517965145805,
+          "composite": 0.26318194731886685
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            0,
+            81,
+            30
+          ],
+          [
+            142,
+            69,
+            24
+          ],
+          [
+            150,
+            51,
+            40
+          ],
+          [
+            147,
+            158,
+            153
+          ],
+          [
+            0,
+            54,
+            40
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            81,
+            38
+          ],
+          [
+            0,
+            69,
+            0
+          ],
+          [
+            0,
+            51,
+            40
+          ],
+          [
+            147,
+            158,
+            121
+          ],
+          [
+            0,
+            54,
+            0
+          ]
+        ],
+        "cv_semantic": [
+          [
+            0,
+            81,
+            30
+          ],
+          [
+            142,
+            69,
+            24
+          ],
+          [
+            0,
+            172,
+            40
+          ],
+          [
+            135,
+            74,
+            54
+          ],
+          [
+            0,
+            54,
+            40
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            0,
+            99,
+            86
+          ],
+          [
+            155,
+            158,
+            0
+          ],
+          [
+            150,
+            51,
+            91
+          ],
+          [
+            147,
+            158,
+            153
+          ],
+          [
+            0,
+            158,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1674,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7679640159009966,
+          "balanced": 0.1333143750826324,
+          "cost": -0.11936495109686651,
+          "composite": 0.2606378132955875
+        },
+        "cv_max": {
+          "quality": 0.7732271737957334,
+          "balanced": 0.14855957755863217,
+          "cost": -0.11994452021845035,
+          "composite": 0.2672807437119717
+        },
+        "cv_paired_bound": {
+          "quality": 0.7732271737957334,
+          "balanced": 0.14228128549228697,
+          "cost": -0.1204575046266881,
+          "composite": 0.26501698488711073
+        },
+        "cv_semantic": {
+          "quality": 0.7680341913395929,
+          "balanced": 0.14251656273236146,
+          "cost": -0.11994452021845035,
+          "composite": 0.26353541128450136
+        },
+        "cv_without_semantic": {
+          "quality": 0.7732271737957334,
+          "balanced": 0.14739948482934517,
+          "cost": -0.12021501855630329,
+          "composite": 0.2668038800229251
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            190,
+            57,
+            54
+          ],
+          [
+            122,
+            85,
+            33
+          ],
+          [
+            0,
+            48,
+            115
+          ],
+          [
+            0,
+            51,
+            109
+          ],
+          [
+            0,
+            158,
+            0
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            190,
+            57,
+            54
+          ],
+          [
+            122,
+            92,
+            0
+          ],
+          [
+            0,
+            51,
+            0
+          ],
+          [
+            0,
+            51,
+            112
+          ],
+          [
+            0,
+            155,
+            0
+          ]
+        ],
+        "cv_semantic": [
+          [
+            55,
+            57,
+            54
+          ],
+          [
+            60,
+            67,
+            33
+          ],
+          [
+            0,
+            172,
+            115
+          ],
+          [
+            0,
+            54,
+            109
+          ],
+          [
+            0,
+            57,
+            0
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            190,
+            128,
+            153
+          ],
+          [
+            122,
+            85,
+            85
+          ],
+          [
+            0,
+            48,
+            0
+          ],
+          [
+            0,
+            51,
+            0
+          ],
+          [
+            0,
+            158,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1687,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13320927081773695,
+          "cost": -0.11948801482622294,
+          "composite": 0.26688631870101226
+        },
+        "cv_max": {
+          "quality": 0.7614557056516891,
+          "balanced": 0.14018326391572083,
+          "cost": -0.12115962734019867,
+          "composite": 0.2601597807424037
+        },
+        "cv_paired_bound": {
+          "quality": 0.7639640159009965,
+          "balanced": 0.13413928450815327,
+          "cost": -0.11948801482622294,
+          "composite": 0.25953842852764225
+        },
+        "cv_semantic": {
+          "quality": 0.7614557056516891,
+          "balanced": 0.14034820881117704,
+          "cost": -0.12115962734019867,
+          "composite": 0.2602147623742225
+        },
+        "cv_without_semantic": {
+          "quality": 0.7614903316904702,
+          "balanced": 0.14400626814565973,
+          "cost": -0.11948801482622294,
+          "composite": 0.262002861669969
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            50,
+            158,
+            117
+          ],
+          [
+            182,
+            158,
+            38
+          ],
+          [
+            99,
+            27,
+            13
+          ],
+          [
+            110,
+            53,
+            17
+          ],
+          [
+            0,
+            62,
+            0
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            50,
+            158,
+            121
+          ],
+          [
+            0,
+            140,
+            38
+          ],
+          [
+            0,
+            122,
+            0
+          ],
+          [
+            110,
+            53,
+            6
+          ],
+          [
+            0,
+            102,
+            0
+          ]
+        ],
+        "cv_semantic": [
+          [
+            42,
+            57,
+            63
+          ],
+          [
+            182,
+            80,
+            38
+          ],
+          [
+            134,
+            27,
+            13
+          ],
+          [
+            110,
+            53,
+            17
+          ],
+          [
+            0,
+            62,
+            0
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            50,
+            158,
+            117
+          ],
+          [
+            0,
+            158,
+            119
+          ],
+          [
+            99,
+            122,
+            0
+          ],
+          [
+            86,
+            150,
+            0
+          ],
+          [
+            0,
+            158,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1700,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13323366385457067,
+          "cost": -0.11953932077788042,
+          "composite": 0.26687734772940436
+        },
+        "cv_max": {
+          "quality": 0.7808587527431018,
+          "balanced": 0.14076212637767166,
+          "cost": -0.1194977897755369,
+          "composite": 0.26737436311507884
+        },
+        "cv_paired_bound": {
+          "quality": 0.7849991036202947,
+          "balanced": 0.14292051348466364,
+          "cost": -0.11922074945183432,
+          "composite": 0.269566289217708
+        },
+        "cv_semantic": {
+          "quality": 0.7808587527431018,
+          "balanced": 0.13840712078497985,
+          "cost": -0.12016077504512943,
+          "composite": 0.2663683661609841
+        },
+        "cv_without_semantic": {
+          "quality": 0.7799113843220491,
+          "balanced": 0.1427223107177729,
+          "cost": -0.11922074945183432,
+          "composite": 0.26780431519599585
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            21,
+            158,
+            92
+          ],
+          [
+            54,
+            61,
+            153
+          ],
+          [
+            0,
+            57,
+            111
+          ],
+          [
+            0,
+            51,
+            41
+          ],
+          [
+            76,
+            161,
+            64
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            158,
+            92
+          ],
+          [
+            181,
+            158,
+            153
+          ],
+          [
+            0,
+            57,
+            0
+          ],
+          [
+            0,
+            51,
+            41
+          ],
+          [
+            76,
+            161,
+            64
+          ]
+        ],
+        "cv_semantic": [
+          [
+            21,
+            182,
+            41
+          ],
+          [
+            54,
+            61,
+            62
+          ],
+          [
+            0,
+            57,
+            111
+          ],
+          [
+            0,
+            170,
+            41
+          ],
+          [
+            76,
+            56,
+            64
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            0,
+            158,
+            92
+          ],
+          [
+            190,
+            157,
+            153
+          ],
+          [
+            0,
+            50,
+            0
+          ],
+          [
+            0,
+            51,
+            153
+          ],
+          [
+            100,
+            161,
+            88
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1713,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13318082300466744,
+          "cost": -0.11946128593528844,
+          "composite": 0.26688574572696727
+        },
+        "cv_max": {
+          "quality": 0.7768236650238036,
+          "balanced": 0.14361278627709512,
+          "cost": -0.11927707616395167,
+          "composite": 0.267053125045649
+        },
+        "cv_paired_bound": {
+          "quality": 0.7849640159009965,
+          "balanced": 0.14193135209545868,
+          "cost": -0.11988082122880882,
+          "composite": 0.2690048489225488
+        },
+        "cv_semantic": {
+          "quality": 0.7772798053746807,
+          "balanced": 0.13888399906382928,
+          "cost": -0.11927707616395167,
+          "composite": 0.2656289094248528
+        },
+        "cv_without_semantic": {
+          "quality": 0.7827447176553826,
+          "balanced": 0.13008266960602505,
+          "cost": -0.11988082122880882,
+          "composite": 0.2643155220108663
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            118,
+            110,
+            61
+          ],
+          [
+            130,
+            92,
+            112
+          ],
+          [
+            181,
+            123,
+            61
+          ],
+          [
+            0,
+            57,
+            33
+          ],
+          [
+            22,
+            61,
+            0
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            105,
+            61
+          ],
+          [
+            0,
+            60,
+            0
+          ],
+          [
+            185,
+            123,
+            0
+          ],
+          [
+            0,
+            57,
+            38
+          ],
+          [
+            136,
+            61,
+            0
+          ]
+        ],
+        "cv_semantic": [
+          [
+            20,
+            110,
+            61
+          ],
+          [
+            0,
+            70,
+            112
+          ],
+          [
+            181,
+            137,
+            61
+          ],
+          [
+            0,
+            57,
+            33
+          ],
+          [
+            22,
+            61,
+            0
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            118,
+            150,
+            85
+          ],
+          [
+            130,
+            92,
+            0
+          ],
+          [
+            185,
+            123,
+            154
+          ],
+          [
+            0,
+            119,
+            0
+          ],
+          [
+            189,
+            85,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1726,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13321942597858008,
+          "cost": -0.11944779860848526,
+          "composite": 0.2669031091605392
+        },
+        "cv_max": {
+          "quality": 0.7564721612644051,
+          "balanced": 0.1478639569186469,
+          "cost": -0.12008931312302085,
+          "composite": 0.26141560168667705
+        },
+        "cv_paired_bound": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.15153092640272597,
+          "cost": -0.11944779860848526,
+          "composite": 0.27300694263525455
+        },
+        "cv_semantic": {
+          "quality": 0.7650561211641544,
+          "balanced": 0.14558207637519782,
+          "cost": -0.11992834742156964,
+          "composite": 0.26356995003926087
+        },
+        "cv_without_semantic": {
+          "quality": 0.7627221612644051,
+          "balanced": 0.14628486136975477,
+          "cost": -0.11945069121525706,
+          "composite": 0.2631854438063009
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            8,
+            151,
+            113
+          ],
+          [
+            0,
+            121,
+            52
+          ],
+          [
+            135,
+            158,
+            120
+          ],
+          [
+            186,
+            93,
+            54
+          ],
+          [
+            190,
+            57,
+            0
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            114,
+            113
+          ],
+          [
+            0,
+            121,
+            0
+          ],
+          [
+            0,
+            158,
+            120
+          ],
+          [
+            0,
+            93,
+            54
+          ],
+          [
+            0,
+            57,
+            0
+          ]
+        ],
+        "cv_semantic": [
+          [
+            8,
+            57,
+            113
+          ],
+          [
+            0,
+            172,
+            52
+          ],
+          [
+            135,
+            133,
+            111
+          ],
+          [
+            53,
+            57,
+            54
+          ],
+          [
+            0,
+            57,
+            0
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            0,
+            151,
+            0
+          ],
+          [
+            0,
+            121,
+            85
+          ],
+          [
+            147,
+            158,
+            120
+          ],
+          [
+            186,
+            93,
+            149
+          ],
+          [
+            190,
+            127,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1739,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.1332213132106226,
+          "cost": -0.1194478772673296,
+          "composite": 0.26690371201827195
+        },
+        "cv_max": {
+          "quality": 0.7692096299360842,
+          "balanced": 0.1363166314784817,
+          "cost": -0.11969862237089546,
+          "composite": 0.26194254634789016
+        },
+        "cv_paired_bound": {
+          "quality": 0.7764113843220491,
+          "balanced": 0.14302113997736332,
+          "cost": -0.11944501207010991,
+          "composite": 0.26666250407643416
+        },
+        "cv_semantic": {
+          "quality": 0.7779377001115227,
+          "balanced": 0.14022184475486515,
+          "cost": -0.12016685446549863,
+          "composite": 0.2659975634669631
+        },
+        "cv_without_semantic": {
+          "quality": 0.7692096299360842,
+          "balanced": 0.13904149087369244,
+          "cost": -0.11917215548592375,
+          "composite": 0.26302632177461766
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            0,
+            127,
+            0
+          ],
+          [
+            186,
+            54,
+            28
+          ],
+          [
+            186,
+            59,
+            61
+          ],
+          [
+            0,
+            63,
+            8
+          ],
+          [
+            186,
+            117,
+            153
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            127,
+            0
+          ],
+          [
+            122,
+            51,
+            0
+          ],
+          [
+            0,
+            59,
+            61
+          ],
+          [
+            0,
+            63,
+            8
+          ],
+          [
+            0,
+            87,
+            0
+          ]
+        ],
+        "cv_semantic": [
+          [
+            0,
+            68,
+            0
+          ],
+          [
+            170,
+            54,
+            28
+          ],
+          [
+            0,
+            59,
+            61
+          ],
+          [
+            0,
+            63,
+            8
+          ],
+          [
+            141,
+            54,
+            112
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            0,
+            127,
+            0
+          ],
+          [
+            186,
+            158,
+            0
+          ],
+          [
+            186,
+            157,
+            85
+          ],
+          [
+            0,
+            157,
+            149
+          ],
+          [
+            186,
+            117,
+            153
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1752,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13315389789723475,
+          "cost": -0.11954055656162,
+          "composite": 0.2668503471490459
+        },
+        "cv_max": {
+          "quality": 0.7662522364523751,
+          "balanced": 0.13454191964592122,
+          "cost": -0.11915092619434277,
+          "composite": 0.26054774330131786
+        },
+        "cv_paired_bound": {
+          "quality": 0.7715153943471119,
+          "balanced": 0.13907965760683003,
+          "cost": -0.11954055656162,
+          "composite": 0.2636848317974407
+        },
+        "cv_semantic": {
+          "quality": 0.7690417101365854,
+          "balanced": 0.13590652102797357,
+          "cost": -0.11915092619434277,
+          "composite": 0.26193243499007207
+        },
+        "cv_without_semantic": {
+          "quality": 0.7786031136453575,
+          "balanced": 0.13454191964592122,
+          "cost": -0.1194963105204371,
+          "composite": 0.2645495742569472
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            76,
+            159,
+            154
+          ],
+          [
+            183,
+            157,
+            112
+          ],
+          [
+            114,
+            51,
+            54
+          ],
+          [
+            190,
+            48,
+            54
+          ],
+          [
+            0,
+            120,
+            92
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            142,
+            0
+          ],
+          [
+            183,
+            120,
+            112
+          ],
+          [
+            114,
+            51,
+            0
+          ],
+          [
+            0,
+            48,
+            0
+          ],
+          [
+            0,
+            120,
+            0
+          ]
+        ],
+        "cv_semantic": [
+          [
+            76,
+            142,
+            0
+          ],
+          [
+            183,
+            54,
+            112
+          ],
+          [
+            114,
+            172,
+            54
+          ],
+          [
+            114,
+            39,
+            54
+          ],
+          [
+            0,
+            137,
+            0
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            100,
+            159,
+            154
+          ],
+          [
+            0,
+            157,
+            150
+          ],
+          [
+            87,
+            51,
+            154
+          ],
+          [
+            190,
+            48,
+            153
+          ],
+          [
+            0,
+            120,
+            92
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1765,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.133214382618381,
+          "cost": -0.11955414331162015,
+          "composite": 0.26686597980609456
+        },
+        "cv_max": {
+          "quality": 0.7759958718566753,
+          "balanced": 0.14123896294100055,
+          "cost": -0.11963655864825518,
+          "composite": 0.2658660920498069
+        },
+        "cv_paired_bound": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.14123896294100055,
+          "cost": -0.1198176485188572,
+          "composite": 0.2694530048445554
+        },
+        "cv_semantic": {
+          "quality": 0.7759958718566753,
+          "balanced": 0.13856544837122467,
+          "cost": -0.11963655864825518,
+          "composite": 0.26497492052654825
+        },
+        "cv_without_semantic": {
+          "quality": 0.7770692790588912,
+          "balanced": 0.13869482706402142,
+          "cost": -0.11920166453953711,
+          "composite": 0.2655208138611252
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            50,
+            51,
+            29
+          ],
+          [
+            181,
+            152,
+            53
+          ],
+          [
+            51,
+            48,
+            110
+          ],
+          [
+            114,
+            54,
+            52
+          ],
+          [
+            0,
+            172,
+            0
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            51,
+            29
+          ],
+          [
+            0,
+            152,
+            54
+          ],
+          [
+            0,
+            48,
+            64
+          ],
+          [
+            0,
+            54,
+            0
+          ],
+          [
+            0,
+            172,
+            0
+          ]
+        ],
+        "cv_semantic": [
+          [
+            169,
+            172,
+            29
+          ],
+          [
+            181,
+            11,
+            53
+          ],
+          [
+            170,
+            172,
+            110
+          ],
+          [
+            114,
+            54,
+            52
+          ],
+          [
+            0,
+            172,
+            0
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            50,
+            51,
+            153
+          ],
+          [
+            0,
+            152,
+            121
+          ],
+          [
+            51,
+            48,
+            88
+          ],
+          [
+            160,
+            157,
+            121
+          ],
+          [
+            0,
+            50,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1778,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13324008263161172,
+          "cost": -0.1194535303207328,
+          "composite": 0.2669080841408006
+        },
+        "cv_max": {
+          "quality": 0.774095594848365,
+          "balanced": 0.1494715341742839,
+          "cost": -0.12020393013644078,
+          "composite": 0.26778773296206937
+        },
+        "cv_paired_bound": {
+          "quality": 0.774095594848365,
+          "balanced": 0.14432551320995907,
+          "cost": -0.11984439993198896,
+          "composite": 0.2661922360421117
+        },
+        "cv_semantic": {
+          "quality": 0.7805419244882541,
+          "balanced": 0.14681455484562525,
+          "cost": -0.12020393013644078,
+          "composite": 0.2690508497324795
+        },
+        "cv_without_semantic": {
+          "quality": 0.774095594848365,
+          "balanced": 0.1494715341742839,
+          "cost": -0.11938581480307307,
+          "composite": 0.26806043807319196
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            0,
+            157,
+            154
+          ],
+          [
+            122,
+            93,
+            109
+          ],
+          [
+            136,
+            51,
+            110
+          ],
+          [
+            164,
+            157,
+            30
+          ],
+          [
+            189,
+            51,
+            25
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            114,
+            0
+          ],
+          [
+            0,
+            93,
+            109
+          ],
+          [
+            0,
+            51,
+            110
+          ],
+          [
+            164,
+            141,
+            30
+          ],
+          [
+            189,
+            51,
+            54
+          ]
+        ],
+        "cv_semantic": [
+          [
+            0,
+            170,
+            12
+          ],
+          [
+            0,
+            69,
+            109
+          ],
+          [
+            136,
+            59,
+            110
+          ],
+          [
+            76,
+            141,
+            30
+          ],
+          [
+            182,
+            115,
+            25
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            0,
+            157,
+            154
+          ],
+          [
+            122,
+            93,
+            153
+          ],
+          [
+            0,
+            51,
+            0
+          ],
+          [
+            164,
+            157,
+            85
+          ],
+          [
+            189,
+            51,
+            86
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1791,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13322044030004787,
+          "cost": -0.11938851483562306,
+          "composite": 0.26692320852531587
+        },
+        "cv_max": {
+          "quality": 0.779753489585207,
+          "balanced": 0.1485548669214984,
+          "cost": -0.11921996281201887,
+          "composite": 0.26969613123156216
+        },
+        "cv_paired_bound": {
+          "quality": 0.779753489585207,
+          "balanced": 0.14305864937989968,
+          "cost": -0.11951444712578246,
+          "composite": 0.26776589727977473
+        },
+        "cv_semantic": {
+          "quality": 0.779753489585207,
+          "balanced": 0.1477501065636887,
+          "cost": -0.11909403052185942,
+          "composite": 0.26946985520901207
+        },
+        "cv_without_semantic": {
+          "quality": 0.775516647479944,
+          "balanced": 0.14699677768682498,
+          "cost": -0.11951444712578246,
+          "composite": 0.2676663260136622
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            0,
+            59,
+            113
+          ],
+          [
+            0,
+            157,
+            53
+          ],
+          [
+            135,
+            158,
+            8
+          ],
+          [
+            114,
+            161,
+            61
+          ],
+          [
+            0,
+            91,
+            153
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            59,
+            113
+          ],
+          [
+            0,
+            105,
+            0
+          ],
+          [
+            135,
+            51,
+            8
+          ],
+          [
+            114,
+            161,
+            121
+          ],
+          [
+            0,
+            51,
+            153
+          ]
+        ],
+        "cv_semantic": [
+          [
+            0,
+            59,
+            113
+          ],
+          [
+            0,
+            69,
+            53
+          ],
+          [
+            135,
+            60,
+            8
+          ],
+          [
+            114,
+            67,
+            61
+          ],
+          [
+            0,
+            67,
+            112
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            0,
+            159,
+            87
+          ],
+          [
+            0,
+            157,
+            153
+          ],
+          [
+            147,
+            158,
+            120
+          ],
+          [
+            100,
+            161,
+            121
+          ],
+          [
+            0,
+            91,
+            153
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1804,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13326964377114434,
+          "cost": -0.1193999546955263,
+          "composite": 0.26693579639571363
+        },
+        "cv_max": {
+          "quality": 0.7734903316904702,
+          "balanced": 0.13977883603173613,
+          "cost": -0.1207435571942755,
+          "composite": 0.2641752035093103
+        },
+        "cv_paired_bound": {
+          "quality": 0.7764113843220491,
+          "balanced": 0.13856550478538215,
+          "cost": -0.1193999546955263,
+          "composite": 0.265192311470635
+        },
+        "cv_semantic": {
+          "quality": 0.7773061211641543,
+          "balanced": 0.14541765219755784,
+          "cost": -0.1207435571942755,
+          "composite": 0.26732673872247886
+        },
+        "cv_without_semantic": {
+          "quality": 0.7734903316904702,
+          "balanced": 0.14037504951781596,
+          "cost": -0.12045633113644881,
+          "composite": 0.2644696833572791
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            121,
+            110,
+            25
+          ],
+          [
+            0,
+            157,
+            8
+          ],
+          [
+            0,
+            126,
+            18
+          ],
+          [
+            143,
+            48,
+            0
+          ],
+          [
+            189,
+            67,
+            54
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            51,
+            0
+          ],
+          [
+            0,
+            157,
+            41
+          ],
+          [
+            0,
+            126,
+            0
+          ],
+          [
+            0,
+            48,
+            0
+          ],
+          [
+            189,
+            67,
+            154
+          ]
+        ],
+        "cv_semantic": [
+          [
+            0,
+            110,
+            25
+          ],
+          [
+            0,
+            54,
+            8
+          ],
+          [
+            0,
+            112,
+            18
+          ],
+          [
+            143,
+            141,
+            0
+          ],
+          [
+            31,
+            67,
+            54
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            121,
+            51,
+            122
+          ],
+          [
+            0,
+            157,
+            119
+          ],
+          [
+            0,
+            126,
+            91
+          ],
+          [
+            0,
+            48,
+            0
+          ],
+          [
+            189,
+            157,
+            154
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1817,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13336518635266387,
+          "cost": -0.11920322035864557,
+          "composite": 0.2670332220351804
+        },
+        "cv_max": {
+          "quality": 0.7782714951253732,
+          "balanced": 0.1442363667809669,
+          "cost": -0.11927455395177664,
+          "composite": 0.2677444359848545
+        },
+        "cv_paired_bound": {
+          "quality": 0.7844820214411627,
+          "balanced": 0.14291066254004164,
+          "cost": -0.11971905756798208,
+          "composite": 0.2692245421377408
+        },
+        "cv_semantic": {
+          "quality": 0.7800872845990574,
+          "balanced": 0.13886749256653666,
+          "cost": -0.11971905756798208,
+          "composite": 0.2664119065325373
+        },
+        "cv_without_semantic": {
+          "quality": 0.776332436953628,
+          "balanced": 0.14590368220824584,
+          "cost": -0.11971859755899923,
+          "composite": 0.2675058405342915
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            51,
+            54,
+            0
+          ],
+          [
+            0,
+            177,
+            153
+          ],
+          [
+            181,
+            50,
+            33
+          ],
+          [
+            0,
+            93,
+            118
+          ],
+          [
+            60,
+            158,
+            16
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            54,
+            0
+          ],
+          [
+            0,
+            171,
+            111
+          ],
+          [
+            181,
+            50,
+            33
+          ],
+          [
+            0,
+            128,
+            118
+          ],
+          [
+            0,
+            158,
+            16
+          ]
+        ],
+        "cv_semantic": [
+          [
+            0,
+            54,
+            0
+          ],
+          [
+            0,
+            171,
+            111
+          ],
+          [
+            181,
+            172,
+            33
+          ],
+          [
+            0,
+            69,
+            0
+          ],
+          [
+            60,
+            67,
+            16
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            51,
+            92,
+            0
+          ],
+          [
+            0,
+            177,
+            153
+          ],
+          [
+            100,
+            50,
+            86
+          ],
+          [
+            0,
+            93,
+            118
+          ],
+          [
+            98,
+            158,
+            85
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1830,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13328860390880434,
+          "cost": -0.11940494001167198,
+          "composite": 0.26694045466955174
+        },
+        "cv_max": {
+          "quality": 0.7633059562782554,
+          "balanced": 0.14095559666963892,
+          "cost": -0.11994870154001355,
+          "composite": 0.26143761713596025
+        },
+        "cv_paired_bound": {
+          "quality": 0.7633059562782554,
+          "balanced": 0.14788888910242998,
+          "cost": -0.1195041979238081,
+          "composite": 0.26389688248562576
+        },
+        "cv_semantic": {
+          "quality": 0.7758719106378387,
+          "balanced": 0.14111193299965719,
+          "cost": -0.11994870154001355,
+          "composite": 0.2656783806991608
+        },
+        "cv_without_semantic": {
+          "quality": 0.7633059562782554,
+          "balanced": 0.1433551131118628,
+          "cost": -0.11918029653067772,
+          "composite": 0.2624935909531468
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            185,
+            54,
+            53
+          ],
+          [
+            0,
+            119,
+            121
+          ],
+          [
+            121,
+            170,
+            54
+          ],
+          [
+            0,
+            54,
+            0
+          ],
+          [
+            170,
+            6,
+            62
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            185,
+            54,
+            153
+          ],
+          [
+            0,
+            119,
+            121
+          ],
+          [
+            121,
+            51,
+            54
+          ],
+          [
+            0,
+            118,
+            0
+          ],
+          [
+            170,
+            158,
+            62
+          ]
+        ],
+        "cv_semantic": [
+          [
+            181,
+            54,
+            53
+          ],
+          [
+            0,
+            80,
+            0
+          ],
+          [
+            0,
+            170,
+            54
+          ],
+          [
+            0,
+            54,
+            0
+          ],
+          [
+            170,
+            6,
+            62
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            185,
+            153,
+            153
+          ],
+          [
+            0,
+            119,
+            121
+          ],
+          [
+            121,
+            180,
+            87
+          ],
+          [
+            0,
+            118,
+            0
+          ],
+          [
+            178,
+            158,
+            85
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1843,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.1351343344306146,
+          "cost": -0.11556375419682417,
+          "composite": 0.2688360934484378
+        },
+        "cv_max": {
+          "quality": 0.7700561211641543,
+          "balanced": 0.14030877729931576,
+          "cost": -0.11619469776460954,
+          "composite": 0.26472340023295354
+        },
+        "cv_paired_bound": {
+          "quality": 0.7711482264273123,
+          "balanced": 0.13853334348988458,
+          "cost": -0.11639053825992154,
+          "composite": 0.2644303438857584
+        },
+        "cv_semantic": {
+          "quality": 0.7805824369536281,
+          "balanced": 0.1410308206005585,
+          "cost": -0.11619469776460954,
+          "composite": 0.2684728532631923
+        },
+        "cv_without_semantic": {
+          "quality": 0.7711482264273123,
+          "balanced": 0.1462261404324959,
+          "cost": -0.115302976693691,
+          "composite": 0.26735713005537237
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            77,
+            54,
+            40
+          ],
+          [
+            189,
+            111,
+            62
+          ],
+          [
+            0,
+            115,
+            85
+          ],
+          [
+            54,
+            128,
+            120
+          ],
+          [
+            0,
+            48,
+            53
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            77,
+            54,
+            40
+          ],
+          [
+            189,
+            78,
+            62
+          ],
+          [
+            0,
+            115,
+            65
+          ],
+          [
+            192,
+            128,
+            0
+          ],
+          [
+            0,
+            48,
+            0
+          ]
+        ],
+        "cv_semantic": [
+          [
+            77,
+            54,
+            40
+          ],
+          [
+            0,
+            111,
+            62
+          ],
+          [
+            0,
+            115,
+            62
+          ],
+          [
+            54,
+            59,
+            54
+          ],
+          [
+            0,
+            55,
+            53
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            0,
+            158,
+            153
+          ],
+          [
+            189,
+            92,
+            149
+          ],
+          [
+            0,
+            158,
+            85
+          ],
+          [
+            192,
+            128,
+            120
+          ],
+          [
+            0,
+            48,
+            86
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1856,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13319102441567124,
+          "cost": -0.1195412290749085,
+          "composite": 0.2668624984840952
+        },
+        "cv_max": {
+          "quality": 0.7575385773045052,
+          "balanced": 0.14704225219194597,
+          "cost": -0.11942029972338027,
+          "composite": 0.26172017659102365
+        },
+        "cv_paired_bound": {
+          "quality": 0.7722534895852071,
+          "balanced": 0.1472628266663173,
+          "cost": -0.1195412290749085,
+          "composite": 0.2666583623922053
+        },
+        "cv_semantic": {
+          "quality": 0.7692929632694177,
+          "balanced": 0.143117940009203,
+          "cost": -0.11972849742980467,
+          "composite": 0.264227468616272
+        },
+        "cv_without_semantic": {
+          "quality": 0.7580554945977382,
+          "balanced": 0.14661209092270744,
+          "cost": -0.11923303136848411,
+          "composite": 0.2618115180506539
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            0,
+            51,
+            114
+          ],
+          [
+            113,
+            153,
+            40
+          ],
+          [
+            12,
+            54,
+            153
+          ],
+          [
+            117,
+            59,
+            109
+          ],
+          [
+            101,
+            51,
+            157
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            51,
+            114
+          ],
+          [
+            113,
+            153,
+            40
+          ],
+          [
+            140,
+            162,
+            41
+          ],
+          [
+            0,
+            59,
+            0
+          ],
+          [
+            0,
+            51,
+            0
+          ]
+        ],
+        "cv_semantic": [
+          [
+            0,
+            63,
+            114
+          ],
+          [
+            113,
+            59,
+            40
+          ],
+          [
+            12,
+            54,
+            41
+          ],
+          [
+            0,
+            59,
+            109
+          ],
+          [
+            0,
+            172,
+            0
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            0,
+            51,
+            158
+          ],
+          [
+            97,
+            153,
+            0
+          ],
+          [
+            148,
+            162,
+            153
+          ],
+          [
+            117,
+            118,
+            0
+          ],
+          [
+            101,
+            51,
+            157
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1869,
+      "metrics": {
+        "fixed": {
+          "quality": 0.7869377001115229,
+          "balanced": 0.13514202850706575,
+          "cost": -0.11554917396357961,
+          "composite": 0.26884351821833635
+        },
+        "cv_max": {
+          "quality": 0.7729176499862095,
+          "balanced": 0.14793202227932795,
+          "cost": -0.11551863659187131,
+          "composite": 0.2684436785578887
+        },
+        "cv_paired_bound": {
+          "quality": 0.7790429632694176,
+          "balanced": 0.14713257338407787,
+          "cost": -0.11551863659187131,
+          "composite": 0.270218966687208
+        },
+        "cv_semantic": {
+          "quality": 0.78010113501457,
+          "balanced": 0.1474323420462785,
+          "cost": -0.11510516253745008,
+          "composite": 0.2708094381744662
+        },
+        "cv_without_semantic": {
+          "quality": 0.7729176499862095,
+          "balanced": 0.14984029600724535,
+          "cost": -0.11473367060800561,
+          "composite": 0.2693414251284831
+        }
+      },
+      "selected_catalog_indices": {
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "cv_max": [
+          [
+            185,
+            118,
+            86
+          ],
+          [
+            66,
+            51,
+            0
+          ],
+          [
+            117,
+            54,
+            149
+          ],
+          [
+            189,
+            158,
+            41
+          ],
+          [
+            0,
+            158,
+            111
+          ]
+        ],
+        "cv_paired_bound": [
+          [
+            0,
+            160,
+            0
+          ],
+          [
+            66,
+            51,
+            0
+          ],
+          [
+            0,
+            54,
+            149
+          ],
+          [
+            189,
+            158,
+            41
+          ],
+          [
+            0,
+            158,
+            111
+          ]
+        ],
+        "cv_semantic": [
+          [
+            0,
+            59,
+            73
+          ],
+          [
+            66,
+            115,
+            0
+          ],
+          [
+            141,
+            54,
+            54
+          ],
+          [
+            181,
+            62,
+            41
+          ],
+          [
+            0,
+            69,
+            111
+          ]
+        ],
+        "cv_without_semantic": [
+          [
+            185,
+            118,
+            86
+          ],
+          [
+            90,
+            51,
+            0
+          ],
+          [
+            117,
+            158,
+            149
+          ],
+          [
+            189,
+            158,
+            117
+          ],
+          [
+            0,
+            158,
+            153
+          ]
+        ]
+      }
+    }
+  ],
+  "updated_utc": "2026-12-05T10:01:07.576272+00:00",
+  "validation_trials": 0
+}

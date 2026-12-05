@@ -10,8 +10,13 @@ from pathlib import Path
 import numpy as np
 
 import data
+from sol_embedding import FILE as RETRIEVAL_FILE, load_embeddings
 from sol_features import Features, load_question_features
+from sol_hierarchical import contextual_quality
+from sol_kernel_mix import fit_mix
 from sol_local_signal import OUTPUT as SIGNAL_FILE, load_signal
+from sol_pairwise import contrast_logits, linear_contrast
+from sol_policy_tree import fit as fit_policy_tree
 from sol_views import VIEW_FILE, load_views
 
 
@@ -23,6 +28,11 @@ SETTINGS = ('quality', 'balanced', 'cost')
 COEFFICIENTS = np.array([(a, -b) for a, b in data.SETTINGS])
 ACTION_NAMES = tuple(' '.join(config) for config in data.CONFIGS)
 CV_SEEDS = (224, 225, 226)
+STAGES = ('neighbors', 'diffusion', 'structure', 'calibration', 'views', 'signal', 'cost_focus', 'policy_tree',
+          'hierarchical', 'kernel_mix', 'retrieval', 'paired_gate', 'dueling', 'spectral')
+VIEW_STAGES = {'views', 'cost_focus', 'hierarchical', 'kernel_mix', 'spectral'}
+SIGNAL_STAGES = {'signal'}
+RETRIEVAL_STAGES = {'retrieval', 'paired_gate', 'spectral'}
 
 
 @dataclass(frozen=True)
@@ -52,7 +62,7 @@ class Split:
     valid_y: Outcomes
 
 
-def load_split(with_views=False, with_signal=False):
+def load_split(with_views=False, with_signal=False, with_retrieval=False):
     manifest = json.loads(MANIFEST.read_text())
     assert [tuple(c) for c in manifest['configs']] == data.CONFIGS
     assert tuple(manifest['settings']) == SETTINGS
@@ -72,7 +82,9 @@ def load_split(with_views=False, with_signal=False):
     subtype, style = load_question_features(train_ids + valid_ids)
     views = load_views(train_ids + valid_ids) if with_views else None
     signal = load_signal(train_ids + valid_ids) if with_signal else None
-    features = Features(table.dataset[selected], table.group[selected], query[selected], subtype, style, views, signal)
+    retrieval = load_embeddings(train_ids + valid_ids) if with_retrieval else None
+    features = Features(table.dataset[selected], table.group[selected], query[selected], subtype, style,
+                        views, signal, retrieval)
     outcomes = Outcomes(table.P, table.C)
     train, valid = slice(0, len(train_ids)), slice(len(train_ids), None)
     return Split(train_ids, valid_ids, features.take(train), features.take(valid),
@@ -163,6 +175,16 @@ def predict(query, support, outcomes, params):
         return predict_views(query, support, values, params)
     if family == 'signal':
         return predict_signal(query, support, values, params)
+    if family == 'cost_focus':
+        return predict_cost_focus(query, support, values, params)
+    if family == 'hierarchical':
+        return predict_hierarchical(query, support, values, params)
+    if family == 'kernel_mix':
+        return predict_kernel_mix(query, support, outcomes, params)
+    if family == 'retrieval':
+        return predict_retrieval(query, support, values, params)
+    if family == 'spectral':
+        return predict_spectral(query, support, values, params)
     raise ValueError(f'Unknown policy family: {family}')
 
 
@@ -379,6 +401,114 @@ def predict_signal(query, support, values, params):
     return np.stack((score, cost), axis=-1)
 
 
+def predict_cost_focus(query, support, values, params):
+    prior_weights_for_query = (prior_weights(query, support, group_strength=32)
+                               if params['task_quality'] else uniform_weights(query, support))
+    score = prior_weights_for_query @ values[:, :, 0]
+    style_scale = np.maximum(support.style.std(axis=0), 0.5)
+    gram = structured_kernel(support, support, style_scale, gamma=0)
+    edges = structured_kernel(query, support, style_scale, gamma=0)
+    costs = values[:, :, 1]
+    mean = costs.mean(axis=1, keepdims=True)
+    predicted_mean = kernel_regression(gram, edges, mean, ridge=1)
+    contrast = costs - mean
+    if params['text_graph']:
+        gram += (0.55 * extra_view_kernel(support, support, 'lexical')
+                 + 0.45 * extra_view_kernel(support, support, 'body'))
+        edges += (0.55 * extra_view_kernel(query, support, 'lexical')
+                  + 0.45 * extra_view_kernel(query, support, 'body'))
+    predicted_contrast = kernel_regression(gram, edges, contrast, params['cost_ridge'])
+    center = contrast.mean(axis=0)
+    cost = predicted_mean + center + (predicted_contrast - center) @ action_smoother(0.35)
+    return np.stack((score, cost), axis=-1)
+
+
+def predict_hierarchical(query, support, values, params):
+    score, deviation = contextual_quality(query, support, values[:, :, 0], params['strength'])
+    if params['lexical']:
+        similarity = query.views.lexical @ support.views.lexical.T
+        similarity += 0.12 * (query.group[:, None] == support.group)
+        score += 0.3 * smooth(neighbor_weights(similarity, 24, 0.1), deviation)
+    scale = np.maximum(support.style.std(axis=0), 0.5)
+    gram = structured_kernel(support, support, scale, gamma=0)
+    edges = structured_kernel(query, support, scale, gamma=0)
+    cost = kernel_regression(gram, edges, values[:, :, 1], ridge=1)
+    return np.stack((score, cost), axis=-1)
+
+
+def predict_kernel_mix(query, support, outcomes, params):
+    scale = np.maximum(support.style.std(axis=0), 0.5)
+    task_gram = query_kernel(support, support, gamma=0)
+    task_edges = query_kernel(query, support, gamma=0)
+    style_gram = structured_kernel(support, support, scale, gamma=0)
+    style_edges = structured_kernel(query, support, scale, gamma=0)
+    kernels = [(task_gram, task_edges), (style_gram, style_edges)]
+    if params['semantic']:
+        for geometry in ('body', 'lexical'):
+            kernels.append((style_gram + extra_view_kernel(support, support, geometry),
+                            style_edges + extra_view_kernel(query, support, geometry)))
+    score, _ = fit_mix(kernels, outcomes.score, ridge=6, regularization=params['shrink'],
+                       contrasts=params['contrast'])
+    cost, _ = fit_mix(kernels, np.log(outcomes.cost), ridge=1, regularization=params['shrink'],
+                      contrasts=params['contrast'])
+    norm = outcomes.normalizer()
+    return np.stack(((score - norm.p[0]) / (norm.p[1] - norm.p[0]),
+                     (cost - norm.c[0]) / (norm.c[1] - norm.c[0])), axis=-1)
+
+
+def retrieval_kernel(query, support, view):
+    x, y = query.retrieval[:, view], support.retrieval[:, view]
+    return np.exp(3 * (x @ y.T - 1)).astype(np.float64)
+
+
+def predict_retrieval(query, support, values, params):
+    scale = np.maximum(support.style.std(axis=0), 0.5)
+    gram = structured_kernel(support, support, scale, gamma=0)
+    edges = structured_kernel(query, support, scale, gamma=0)
+    cost = kernel_regression(gram, edges, values[:, :, 1], ridge=1)
+    view = params['view']
+    if view is not None:
+        gram += retrieval_kernel(support, support, view)
+        edges += retrieval_kernel(query, support, view)
+    score = kernel_regression(gram, edges, values[:, :, 0], params['score_ridge'])
+    center = values[:, :, 0].mean(axis=0)
+    score = center + (score - center) @ action_smoother(0.5)
+    return np.stack((score, cost), axis=-1)
+
+
+def spectral_features(query, support, geometry, dimensions):
+    if geometry == 'minilm':
+        train, target = support.views.body, query.views.body
+    else:
+        train, target = support.retrieval[:, 1], query.retrieval[:, 1]
+    adjacency = train @ train.T
+    np.fill_diagonal(adjacency, -np.inf)
+    adjacency = neighbor_weights(adjacency, 24, temperature=0.08)
+    adjacency = (adjacency + adjacency.T) / 2
+    degree = np.sqrt(adjacency.sum(axis=1))
+    eigenvalues, eigenvectors = np.linalg.eigh(adjacency / degree[:, None] / degree)
+    basis = eigenvectors[:, -(dimensions + 1):-1] / degree[:, None]
+    normalized_values = np.maximum(eigenvalues[-(dimensions + 1):-1], 0.2)
+    query_edges = neighbor_weights(target @ train.T, 24, temperature=0.08)
+    embedded = (query_edges @ basis) / normalized_values
+    center = basis.mean(axis=0)
+    variance = np.maximum(basis.std(axis=0), 1e-6)
+    return (basis - center) / variance, (embedded - center) / variance
+
+
+def predict_spectral(query, support, values, params):
+    scale = np.maximum(support.style.std(axis=0), 0.5)
+    gram = structured_kernel(support, support, scale, gamma=0)
+    edges = structured_kernel(query, support, scale, gamma=0)
+    cost = kernel_regression(gram, edges, values[:, :, 1], ridge=1)
+    if params['graph']:
+        train, target = spectral_features(query, support, params['graph'], params['components'])
+        gram += 0.5 * train @ train.T / train.shape[1]
+        edges += 0.5 * target @ train.T / train.shape[1]
+    score = kernel_regression(gram, edges, values[:, :, 0], ridge=params['ridge'])
+    return np.stack((score, cost), axis=-1)
+
+
 def take_actions(predicted_outcomes):
     rewards = predicted_outcomes @ COEFFICIENTS.T
     return np.stack([data.best(rewards[:, :, j], predicted_outcomes[:, :, 1])
@@ -395,6 +525,99 @@ def choose_actions(predicted, support_y, params):
     rewards = predicted @ COEFFICIENTS.T
     advantages = picked_values(rewards, choices) - rewards[:, baseline, np.arange(len(SETTINGS))]
     return np.where(advantages > margin, choices, baseline)
+
+
+def policy_tree_actions(query, support, support_y, params):
+    def static_features(features):
+        category = features.dataset[:, None] == np.unique(support.dataset)
+        return np.column_stack((category, features.style[:, [0, 2, 4, 5, 6, 10]]))
+
+    x_train, x_query = static_features(support), static_features(query)
+    if params['graph']:
+        raw = np.stack((support_y.score, np.log(support_y.cost)), axis=-1)
+        graph = params['graph']
+        x_train = np.column_stack((x_train, cross_fitted_neighborhoods(support, raw, graph)))
+        x_query = np.column_stack((x_query, local_outcomes(query, support, raw, graph)))
+    r = reward_cube(support_y, support_y.normalizer())
+    trees = [fit_policy_tree(x_train, r[:, :, i], 24 * r[:, :, i].mean(axis=0), params['depth'],
+                             params['min_leaf'], penalty=0.006)
+             for i in range(len(SETTINGS))]
+    return np.stack([tree.predict(x_query) for tree in trees], axis=1)
+
+
+def paired_gate_actions(query, support, support_y, params):
+    weights = prior_weights(query, support, group_strength=25)
+    geometry = params['graph']
+    if geometry is not None:
+        if geometry == 'minilm':
+            affinity = similarity(query, support, task_bonus=0.07)
+        else:
+            affinity = query.retrieval[:, 1] @ support.retrieval[:, 1].T
+            affinity += 0.07 * (query.group[:, None] == support.group)
+        weights = 0.55 * neighbor_weights(affinity, 32, temperature=0.08) + 0.45 * weights
+    normative = support_y.normalized(support_y.normalizer())
+    r = normative @ COEFFICIENTS.T
+    base = take_actions(normative.mean(axis=0, keepdims=True))[0]
+    difference = r - r[:, base, np.arange(len(base))][:, None, :]
+    estimate = smooth(weights, difference)
+    squared_weights = weights ** 2
+    mass = squared_weights.sum(axis=1)[:, None, None]
+    variance = smooth(squared_weights, difference ** 2)
+    variance -= 2 * estimate * smooth(squared_weights, difference)
+    variance += mass * estimate ** 2
+    adjusted = estimate - params['penalty'] * np.sqrt(np.maximum(variance, 0) / (1 - mass))
+    cost = smooth(weights, normative[:, :, 1])
+    return np.stack([data.best(adjusted[:, :, j], cost) for j in range(len(SETTINGS))], axis=1)
+
+
+def dueling_actions(query, support, support_y, params):
+    def descriptors(features):
+        dataset = features.dataset[:, None] == np.unique(support.dataset)
+        task = features.group[:, None] == np.unique(support.group)
+        scale = np.maximum(support.style.std(axis=0), 0.5)
+        style = (features.style - support.style.mean(axis=0)) / scale
+        return np.column_stack((dataset, 0.8 * task, 0.45 * style))
+
+    x, x_query = descriptors(support), descriptors(query)
+    if params['graph']:
+        raw = np.stack((support_y.score, np.log(support_y.cost)), axis=-1)
+        x_local = cross_fitted_neighborhoods(support, raw, 'semantic')
+        q_local = local_outcomes(query, support, raw, 'semantic')
+        center = x_local.mean(axis=0)
+        scale = np.maximum(x_local.std(axis=0), np.tile([0.08, 0.25], len(ACTION_NAMES) + 1))
+        x = np.column_stack((x, 0.35 * (x_local - center) / scale))
+        x_query = np.column_stack((x_query, 0.35 * (q_local - center) / scale))
+    y = support_y.normalized(support_y.normalizer())
+    baseline = take_actions(y.mean(axis=0, keepdims=True))[0]
+    difference = y[:, :, 0, None] - y[:, baseline, 0][:, None, :]
+    if params['mode'] == 'logit':
+        win_loss = np.stack((np.maximum(difference, 0), np.maximum(-difference, 0)), axis=-1)
+        fit = contrast_logits(x, x_query, win_loss.reshape(len(x), -1), params['ridge'])
+        fit = fit.reshape(len(x_query), *win_loss.shape[1:])
+        fit /= np.maximum(fit.sum(axis=-1, keepdims=True), 1)
+        predicted_quality = fit[:, :, :, 0] - fit[:, :, :, 1]
+    else:
+        fit = linear_contrast(x, x_query, difference.reshape(len(x), -1), params['ridge'])
+        predicted_quality = fit.reshape(len(x_query), *difference.shape[1:])
+    cost_scale = np.maximum(support.style.std(axis=0), 0.5)
+    gram = structured_kernel(support, support, cost_scale, gamma=0)
+    links = structured_kernel(query, support, cost_scale, gamma=0)
+    costs = kernel_regression(gram, links, y[:, :, 1], ridge=1)
+    cost_difference = costs[:, :, None] - costs[:, baseline][:, None, :]
+    expected = predicted_quality * COEFFICIENTS[:, 0] + cost_difference * COEFFICIENTS[:, 1]
+    expected[:, baseline, np.arange(len(SETTINGS))] = 0
+    picks = np.stack([data.best(expected[:, :, j], costs) for j in range(len(SETTINGS))], axis=1)
+    return np.where(picked_values(expected, picks) > params['margin'], picks, baseline)
+
+
+def actions_for_query(query, support, support_y, params):
+    if params['family'] == 'policy_tree':
+        return policy_tree_actions(query, support, support_y, params)
+    if params['family'] == 'paired_gate':
+        return paired_gate_actions(query, support, support_y, params)
+    if params['family'] == 'dueling':
+        return dueling_actions(query, support, support_y, params)
+    return choose_actions(predict(query, support, support_y, params), support_y, params)
 
 
 def reward_cube(outcomes, norm):
@@ -472,6 +695,49 @@ def candidates(stage):
                        for score in (6, 24) for margin in (0.015, 0.03)]
                 for name, mode in [('confidence_graph', 'rbf'), ('confidence_linear', 'linear'),
                                    ('surprisal_graph', 'body'), ('confidence_ablation', None)]}
+    if stage == 'cost_focus':
+        return {name: [{'family': 'global'}] + [dict(family='cost_focus', text_graph=graph, task_quality=task,
+                                                      cost_ridge=ridge, margin=margin)
+                                                for task in (False, True) for ridge in (0.5, 3)
+                                                for margin in (0, 0.015)]
+                for name, graph in [('cost_edges', True), ('cost_structure_only', False)]}
+    if stage == 'policy_tree':
+        return {name: [{'family': 'global'}] + [dict(family='policy_tree', graph=graph, depth=depth, min_leaf=leaf)
+                                                for depth in (1, 2) for leaf in (36, 64)]
+                for name, graph in [('reward_tree_semantic', 'semantic'), ('reward_tree_style', 'style'),
+                                    ('reward_tree_ablation', None)]}
+    if stage == 'hierarchical':
+        return {name: [{'family': 'global'}] + [dict(family='hierarchical', strength=strength,
+                                                      lexical=lexical, margin=margin)
+                                                for strength in (0.5, 1.5) for margin in (0.0, 0.015)]
+                for name, lexical in [('hierarchical_prior', False), ('hierarchical_lexical', True)]}
+    if stage == 'kernel_mix':
+        return {name: [{'family': 'global'}] + [dict(family='kernel_mix', semantic=semantic, contrast=contrast,
+                                                      shrink=shrink, margin=margin)
+                                                for shrink in (0.002, 0.015) for margin in (0.01, 0.03)]
+                for name, semantic, contrast in [('loo_mix_contrast', True, True), ('loo_mix_absolute', True, False),
+                                                 ('loo_mix_ablation', False, True)]}
+    if stage == 'retrieval':
+        return {name: [{'family': 'global'}] + [dict(family='retrieval', view=view, score_ridge=score, margin=margin)
+                                                for score in (6, 24) for margin in (0.015, 0.03)]
+                for name, view in [('retrieval_topic', 0), ('retrieval_reasoning', 1), ('retrieval_ablation', None)]}
+    if stage == 'paired_gate':
+        return {name: [{'family': 'global'}] + [dict(family='paired_gate', graph=mode, penalty=penalty)
+                                                for penalty in (0.65, 1.25, 1.75)]
+                for name, mode in [('paired_minilm', 'minilm'), ('paired_retrieval', 'retrieval'),
+                                   ('paired_task_prior', None)]}
+    if stage == 'dueling':
+        return {name: [{'family': 'global'}] + [dict(family='dueling', graph=has_graph, mode=mode,
+                                                      ridge=ridge, margin=margin)
+                                                for ridge in (5, 18) for margin in (0.015, 0.03)]
+                for name, has_graph, mode in [('pair_logit_graph', True, 'logit'), ('pair_ridge_graph', True, 'ridge'),
+                                               ('pair_logit_ablation', False, 'logit')]}
+    if stage == 'spectral':
+        return {name: [{'family': 'global'}] + [dict(family='spectral', graph=graph, components=dimensions,
+                                                      ridge=ridge, margin=0.03)
+                                                for dimensions in ((8, 16) if graph else (0,)) for ridge in (6, 24)]
+                for name, graph in [('spectral_minilm', 'minilm'), ('spectral_retrieval', 'retrieval'),
+                                    ('spectral_ablation', None)]}
     raise ValueError(f'Unknown stage: {stage}')
 
 
@@ -492,8 +758,7 @@ def cross_validate(split, params, seeds):
             support = split.train.take(support_rows)
             query = split.train.take(query_rows)
             support_y = split.train_y.take(support_rows)
-            predicted = predict(query, support, support_y, params)
-            picks = choose_actions(predicted, support_y, params)
+            picks = actions_for_query(query, support, support_y, params)
             rewards[query_rows] = picked_values(
                 reward_cube(split.train_y.take(query_rows), support_y.normalizer()), picks)
             all_picks[query_rows] = picks
@@ -502,49 +767,53 @@ def cross_validate(split, params, seeds):
     return metrics(np.concatenate(repeated)), picks_by_seed
 
 
-def run_stage(split, stage, out, seeds):
+def run_stage(split, stage, out, seeds, train_only=False):
     results = {}
     search = {}
-    cube = reward_cube(split.valid_y, split.train_y.normalizer())
+    cube = None if train_only else reward_cube(split.valid_y, split.train_y.normalizer())
     for name, configs in candidates(stage).items():
         rows = []
         for params in configs:
             cv, oof_picks = cross_validate(split, params, seeds)
             rows.append({'params': params, 'cv': cv, 'oof_picks': oof_picks})
         search[name] = [{'params': row['params'], 'cv': row['cv']} for row in rows]
-        if stage in ('structure', 'calibration', 'views', 'signal'):
+        if stage not in ('neighbors', 'diffusion'):
             chosen = [max(rows, key=lambda row: row['cv'][setting]) for setting in SETTINGS]
             params = {setting: row['params'] for setting, row in zip(SETTINGS, chosen)}
             cv = {setting: row['cv'][setting] for setting, row in zip(SETTINGS, chosen)}
             cv['composite'] = sum(cv.values()) / len(SETTINGS)
             oof = [np.stack([row['oof_picks'][i][:, j] for j, row in enumerate(chosen)], axis=1)
                    for i in range(len(seeds))]
-            picks = np.stack([validation_actions(split, params[setting])[:, j]
-                              for j, setting in enumerate(SETTINGS)], axis=1)
         else:
             chosen = max(rows, key=lambda row: row['cv']['composite'])
             params, cv, oof = chosen['params'], chosen['cv'], chosen['oof_picks']
-            picks = validation_actions(split, params)
-        validation = metrics(picked_values(cube, picks))
-        results[name] = {'params': params, 'cv': cv, 'metrics': validation,
-                         'picks': picks.tolist(),
-                         'oof_picks': [p.tolist() for p in oof]}
-        print(name, params, 'CV', cv, 'validation', validation, flush=True)
+        row = {'params': params, 'cv': cv, 'oof_picks': [p.tolist() for p in oof]}
+        if not train_only:
+            if 'family' in params:
+                picks = validation_actions(split, params)
+            else:
+                picks = np.stack([validation_actions(split, params[setting])[:, j]
+                                  for j, setting in enumerate(SETTINGS)], axis=1)
+            row.update(metrics=metrics(picked_values(cube, picks)), picks=picks.tolist())
+        results[name] = row
+        print(name, params, 'CV', cv, 'validation', row.get('metrics'), flush=True)
     payload = {'stage': stage, 'created_utc': datetime.now(timezone.utc).isoformat(),
                'manifest_sha256': hashlib.sha256(MANIFEST.read_bytes()).hexdigest(),
                'settings': SETTINGS, 'actions': ACTION_NAMES, 'cv_seeds': seeds,
                'train_ids': split.train_ids, 'validation_ids': split.valid_ids,
-               'validation_trials': len(results), 'results': results, 'cv_search': search}
-    if stage == 'views':
+               'validation_trials': 0 if train_only else len(results), 'results': results, 'cv_search': search}
+    if stage in VIEW_STAGES:
         payload['query_views_sha256'] = hashlib.sha256(VIEW_FILE.read_bytes()).hexdigest()
-    if stage == 'signal':
+    if stage in SIGNAL_STAGES:
         payload['query_signal_sha256'] = hashlib.sha256(SIGNAL_FILE.read_bytes()).hexdigest()
-    dumps(out / f'{stage}.json', payload)
+    if stage in RETRIEVAL_STAGES:
+        payload['qwen_embeddings_sha256'] = hashlib.sha256(RETRIEVAL_FILE.read_bytes()).hexdigest()
+    filename = f'analysis_{stage}_cv.json' if train_only else f'{stage}.json'
+    dumps(out / filename, payload)
 
 
 def validation_actions(split, params):
-    predicted = predict(split.valid, split.train, split.train_y, params)
-    return choose_actions(predicted, split.train_y, params)
+    return actions_for_query(split.valid, split.train, split.train_y, params)
 
 
 def verify(split):
@@ -580,16 +849,18 @@ def verify(split):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=('verify', 'neighbors', 'diffusion', 'structure', 'calibration', 'views', 'signal'))
+    parser.add_argument('stage', choices=('verify', *STAGES))
     parser.add_argument('--output', type=Path, default=OUTPUT)
+    parser.add_argument('--train-only', action='store_true')
     args = parser.parse_args()
-    split = load_split(with_views=args.stage == 'views', with_signal=args.stage == 'signal')
+    split = load_split(with_views=args.stage in VIEW_STAGES, with_signal=args.stage in SIGNAL_STAGES,
+                       with_retrieval=args.stage in RETRIEVAL_STAGES)
     if args.stage == 'verify':
         result = verify(split)
         dumps(args.output / 'verification.json', result)
         print(json.dumps({k: v['metrics'] for k, v in result['references'].items()}, indent=2))
     else:
-        run_stage(split, args.stage, args.output, CV_SEEDS)
+        run_stage(split, args.stage, args.output, CV_SEEDS, train_only=args.train_only)
 
 
 if __name__ == '__main__':

@@ -1,4 +1,6 @@
 """Plot saved checkpoint validation rewards and the three-objective composite."""
+import argparse
+import io
 import json
 import os
 from pathlib import Path
@@ -12,7 +14,11 @@ from matplotlib.lines import Line2D
 
 
 def main():
-    source = ROOT / 'runs/router/graph_mlp_full380_seed0/checkpoint_evaluation.json'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source', type=Path, default=ROOT / 'runs/router/graph_mlp_full380_seed0/checkpoint_evaluation.json')
+    parser.add_argument('--svg', type=Path, help='Save an SVG without updating the existing report or figures.')
+    args = parser.parse_args()
+    source = args.source
     payload = json.loads(source.read_text())
     out = ROOT / 'reports/figures'
     out.mkdir(exist_ok=True)
@@ -58,6 +64,14 @@ def main():
     fig.suptitle('GNN + MLP head: validation reward vs. training epoch', fontsize=18, fontweight='bold', y=.99)
     fig.text(.5, .955, '380 training / 100 validation questions | seed 0 | saved checkpoints every 100 epochs', ha='center', color='#555555')
     fig.text(.06, .035, 'Stars: best available checkpoint per curve. Dashed lines: best fixed configuration for that metric.', fontsize=10)
+    if args.svg:
+        args.svg.parent.mkdir(parents=True, exist_ok=True)
+        svg = io.StringIO()
+        with matplotlib.rc_context({'svg.fonttype': 'none', 'svg.hashsalt': 'effortgraph'}):
+            fig.savefig(svg, format='svg', metadata={'Date': None})
+        args.svg.write_text('\n'.join(line.rstrip() for line in svg.getvalue().splitlines()) + '\n')
+        print(args.svg)
+        return
     fig.text(.06, .014, 'Partial curves show completed checkpoints only; composite requires all three settings at the same epoch.', fontsize=10, color='#555555')
     fig.tight_layout(rect=(0, .055, 1, .90), h_pad=2, w_pad=2)
     fig.savefig(out / 'graph_mlp_checkpoint_curves.png', dpi=180)

@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-05T09:43:32.219481+00:00",
-  "current_branch": "G · train-only diagnostics",
+  "updated_utc": "2026-12-05T10:11:51.838916+00:00",
+  "current_branch": "T · 96-repeat nested robustness with fixed quality and cost",
   "target_composite": 0.3,
   "completed_experiments": [
     {
@@ -15,16 +15,76 @@
       "train_cv_candidates": 24
     },
     {
+      "stage": "consensus",
+      "artifact": "consensus.json",
+      "validation_trials": 3,
+      "train_cv_candidates": 12
+    },
+    {
+      "stage": "consensus_ablation",
+      "artifact": "consensus_ablation.json",
+      "validation_trials": 1,
+      "train_cv_candidates": 4
+    },
+    {
+      "stage": "continuous_gnn",
+      "artifact": "continuous_gnn.json",
+      "validation_trials": 2,
+      "train_cv_candidates": 26
+    },
+    {
+      "stage": "cost_focus",
+      "artifact": "cost_focus.json",
+      "validation_trials": 2,
+      "train_cv_candidates": 18
+    },
+    {
       "stage": "diffusion",
       "artifact": "diffusion.json",
       "validation_trials": 3,
       "train_cv_candidates": 18
     },
     {
+      "stage": "dueling",
+      "artifact": "dueling.json",
+      "validation_trials": 3,
+      "train_cv_candidates": 15
+    },
+    {
+      "stage": "hierarchical",
+      "artifact": "hierarchical.json",
+      "validation_trials": 2,
+      "train_cv_candidates": 10
+    },
+    {
+      "stage": "kernel_mix",
+      "artifact": "kernel_mix.json",
+      "validation_trials": 3,
+      "train_cv_candidates": 15
+    },
+    {
       "stage": "neighbors",
       "artifact": "neighbors.json",
       "validation_trials": 3,
       "train_cv_candidates": 28
+    },
+    {
+      "stage": "paired_gate",
+      "artifact": "paired_gate.json",
+      "validation_trials": 3,
+      "train_cv_candidates": 12
+    },
+    {
+      "stage": "policy_tree",
+      "artifact": "policy_tree.json",
+      "validation_trials": 3,
+      "train_cv_candidates": 15
+    },
+    {
+      "stage": "retrieval",
+      "artifact": "retrieval.json",
+      "validation_trials": 3,
+      "train_cv_candidates": 15
     },
     {
       "stage": "signal",
@@ -43,24 +103,55 @@
       "artifact": "views.json",
       "validation_trials": 4,
       "train_cv_candidates": 16
+    },
+    {
+      "stage": "analysis_sample_size",
+      "artifact": "analysis_sample_size.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_spectral_cv",
+      "artifact": "analysis_spectral_cv.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_stability_stratified",
+      "artifact": "analysis_stability_stratified.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_stability_task_blocked",
+      "artifact": "analysis_stability_task_blocked.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_training",
+      "artifact": "analysis_training.json",
+      "validation_trials": 0
+    },
+    {
+      "stage": "analysis_validation",
+      "artifact": "analysis_validation.json",
+      "validation_trials": 0
     }
   ],
-  "validation_trials": 21,
-  "train_cv_candidates": 165,
+  "validation_trials": 46,
+  "unique_validation_prediction_matrices": 40,
+  "train_cv_candidates": 307,
   "best_validation": {
-    "stage": "views",
-    "policy": "body_graph",
+    "stage": "consensus",
+    "policy": "median",
     "metrics": {
       "quality": 0.7706277777777778,
-      "balanced": 0.15602792656989872,
+      "balanced": 0.1574312273314509,
       "cost": -0.10915179687103609,
-      "composite": 0.2725013024922135
+      "composite": 0.27296906941273086
     },
     "train_cv": {
       "quality": 0.7869377001115226,
-      "balanced": 0.1444075531649785,
+      "balanced": 0.1469736583976399,
       "cost": -0.11944517867045873,
-      "composite": 0.2706333582020141
+      "composite": 0.2714887266129013
     }
   },
   "best_train_cv": {

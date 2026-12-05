@@ -8,7 +8,8 @@
         "balanced": 0.15386317123986515,
         "cost": -0.10915179687103606,
         "composite": 0.2709463840488689
-      }
+      },
+      "engine": "numpy"
     },
     {
       "stage": "calibration",
@@ -18,7 +19,8 @@
         "balanced": 0.14042021993846146,
         "cost": -0.10915179687103606,
         "composite": 0.2614654002817344
-      }
+      },
+      "engine": "numpy"
     },
     {
       "stage": "calibration",
@@ -28,7 +30,96 @@
         "balanced": 0.150900411138781,
         "cost": -0.10915179687103606,
         "composite": 0.2674587973485075
-      }
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "consensus",
+      "policy": "median",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.15743122733145096,
+        "cost": -0.10915179687103606,
+        "composite": 0.27296906941273086
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "consensus",
+      "policy": "mean_agreement",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.14577746720759913,
+        "cost": -0.10915179687103606,
+        "composite": 0.26908448270478025
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "consensus",
+      "policy": "single_cv",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.15053177857918618,
+        "cost": -0.10915179687103606,
+        "composite": 0.27066925316197593
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "consensus_ablation",
+      "policy": "median",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.14643484887622202,
+        "cost": -0.10915179687103606,
+        "composite": 0.26930360992765456
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "continuous_gnn",
+      "policy": "outcome_edges",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.1448170605451955,
+        "cost": -0.10915179687103606,
+        "composite": 0.26876434715064573
+      },
+      "engine": "cuda_pyg"
+    },
+    {
+      "stage": "continuous_gnn",
+      "policy": "self_only",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.13204835475131874,
+        "cost": -0.10915179687103606,
+        "composite": 0.26450811188602014
+      },
+      "engine": "cuda_pyg"
+    },
+    {
+      "stage": "cost_focus",
+      "policy": "cost_edges",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.14672850740890633,
+        "cost": -0.10915179687103606,
+        "composite": 0.26940149610521597
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "cost_focus",
+      "policy": "cost_structure_only",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.14234263918820267,
+        "cost": -0.10915179687103606,
+        "composite": 0.2679395400316481
+      },
+      "engine": "numpy"
     },
     {
       "stage": "diffusion",
@@ -38,7 +129,8 @@
         "balanced": 0.15648968836591357,
         "cost": -0.10947026000777711,
         "composite": 0.269215735378638
-      }
+      },
+      "engine": "numpy"
     },
     {
       "stage": "diffusion",
@@ -48,7 +140,8 @@
         "balanced": 0.14102342969243295,
         "cost": -0.10915179687103606,
         "composite": 0.26083313686639154
-      }
+      },
+      "engine": "numpy"
     },
     {
       "stage": "diffusion",
@@ -58,7 +151,96 @@
         "balanced": 0.1423362055399864,
         "cost": -0.10915179687103606,
         "composite": 0.261270728815576
-      }
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "dueling",
+      "policy": "pair_logit_graph",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.15167351696403983,
+        "cost": -0.10915179687103606,
+        "composite": 0.27104983262359383
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "dueling",
+      "policy": "pair_ridge_graph",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.14552687162784234,
+        "cost": -0.10915179687103606,
+        "composite": 0.2690009508448613
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "dueling",
+      "policy": "pair_logit_ablation",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.14540597134311692,
+        "cost": -0.10915179687103606,
+        "composite": 0.26896065074995285
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "hierarchical",
+      "policy": "hierarchical_prior",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.14672850740890633,
+        "cost": -0.10915179687103606,
+        "composite": 0.26940149610521597
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "hierarchical",
+      "policy": "hierarchical_lexical",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.1539189806027498,
+        "cost": -0.10915179687103606,
+        "composite": 0.2717983205031638
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "kernel_mix",
+      "policy": "loo_mix_contrast",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.15038198716510354,
+        "cost": -0.10915179687103606,
+        "composite": 0.27061932269061506
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "kernel_mix",
+      "policy": "loo_mix_absolute",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.14992239245515415,
+        "cost": -0.10915179687103606,
+        "composite": 0.2704661244539653
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "kernel_mix",
+      "policy": "loo_mix_ablation",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.15192255535409804,
+        "cost": -0.10915179687103606,
+        "composite": 0.2711328454202799
+      },
+      "engine": "numpy"
     },
     {
       "stage": "neighbors",
@@ -68,7 +250,8 @@
         "balanced": 0.14552687162784234,
         "cost": -0.10915179687103606,
         "composite": 0.2690009508448613
-      }
+      },
+      "engine": "numpy"
     },
     {
       "stage": "neighbors",
@@ -78,7 +261,8 @@
         "balanced": 0.14704146539734475,
         "cost": -0.10915179687103606,
         "composite": 0.2670058154346954
-      }
+      },
+      "engine": "numpy"
     },
     {
       "stage": "neighbors",
@@ -88,7 +272,107 @@
         "balanced": 0.146811026578352,
         "cost": -0.10915179687103606,
         "composite": 0.26609566916169786
-      }
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "paired_gate",
+      "policy": "paired_minilm",
+      "metrics": {
+        "quality": 0.7606277777777777,
+        "balanced": 0.1538657551763959,
+        "cost": -0.1104667821093565,
+        "composite": 0.2680089169482724
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "paired_gate",
+      "policy": "paired_retrieval",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.1521032921340221,
+        "cost": -0.10915179687103606,
+        "composite": 0.2711930910135879
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "paired_gate",
+      "policy": "paired_task_prior",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.14672850740890633,
+        "cost": -0.10915179687103606,
+        "composite": 0.26940149610521597
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "policy_tree",
+      "policy": "reward_tree_semantic",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.14552687162784234,
+        "cost": -0.10915179687103606,
+        "composite": 0.2690009508448613
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "policy_tree",
+      "policy": "reward_tree_style",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.14552687162784234,
+        "cost": -0.10915179687103606,
+        "composite": 0.2690009508448613
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "policy_tree",
+      "policy": "reward_tree_ablation",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.14552687162784234,
+        "cost": -0.10915179687103606,
+        "composite": 0.2690009508448613
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "retrieval",
+      "policy": "retrieval_topic",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.15551910751129092,
+        "cost": -0.10915179687103606,
+        "composite": 0.2723316961393442
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "retrieval",
+      "policy": "retrieval_reasoning",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.15551910751129092,
+        "cost": -0.10915179687103606,
+        "composite": 0.2723316961393442
+      },
+      "engine": "numpy"
+    },
+    {
+      "stage": "retrieval",
+      "policy": "retrieval_ablation",
+      "metrics": {
+        "quality": 0.7706277777777777,
+        "balanced": 0.15658942185580338,
+        "cost": -0.10915179687103606,
+        "composite": 0.272688467587515
+      },
+      "engine": "numpy"
     },
     {
       "stage": "signal",
@@ -98,7 +382,8 @@
         "balanced": 0.1594227555823745,
         "cost": -0.10915179687103606,
         "composite": 0.2677995788297054
-      }
+      },
+      "engine": "numpy"
     },
     {
       "stage": "signal",
@@ -108,7 +393,8 @@
         "balanced": 0.1638773281969839,
         "cost": -0.1104667821093565,
         "composite": 0.268846107955135
-      }
+      },
+      "engine": "numpy"
     },
     {
       "stage": "signal",
@@ -118,7 +404,8 @@
         "balanced": 0.15745978587680143,
         "cost": -0.10915179687103606,
         "composite": 0.26714525559451435
-      }
+      },
+      "engine": "numpy"
     },
     {
       "stage": "signal",
@@ -128,7 +415,8 @@
         "balanced": 0.14912880123997144,
         "cost": -0.10915179687103606,
         "composite": 0.264368260715571
-      }
+      },
+      "engine": "numpy"
     },
     {
       "stage": "structure",
@@ -138,7 +426,8 @@
         "balanced": 0.14672850740890633,
         "cost": -0.10915179687103606,
         "composite": 0.2627348294385493
-      }
+      },
+      "engine": "numpy"
     },
     {
       "stage": "structure",
@@ -148,7 +437,8 @@
         "balanced": 0.14822252249376233,
         "cost": -0.10848927074152502,
         "composite": 0.2667870098433383
-      }
+      },
+      "engine": "numpy"
     },
     {
       "stage": "structure",
@@ -158,7 +448,8 @@
         "balanced": 0.14686512540743535,
         "cost": -0.11016473990448511,
         "composite": 0.2691093877602426
-      }
+      },
+      "engine": "numpy"
     },
     {
       "stage": "structure",
@@ -168,7 +459,8 @@
         "balanced": 0.1502024737165876,
         "cost": -0.1077211212392017,
         "composite": 0.2710363767517212
-      }
+      },
+      "engine": "numpy"
     },
     {
       "stage": "views",
@@ -178,7 +470,8 @@
         "balanced": 0.15602792656989872,
         "cost": -0.10915179687103606,
         "composite": 0.27250130249221344
-      }
+      },
+      "engine": "numpy"
     },
     {
       "stage": "views",
@@ -188,7 +481,8 @@
         "balanced": 0.15580989444669363,
         "cost": -0.10915179687103606,
         "composite": 0.27242862511781174
-      }
+      },
+      "engine": "numpy"
     },
     {
       "stage": "views",
@@ -198,7 +492,8 @@
         "balanced": 0.1509439988184818,
         "cost": -0.10915179687103606,
         "composite": 0.2708066599084078
-      }
+      },
+      "engine": "numpy"
     },
     {
       "stage": "views",
@@ -208,12 +503,23 @@
         "balanced": 0.15459651202449373,
         "cost": -0.10915179687103606,
         "composite": 0.2720241643104118
-      }
+      },
+      "engine": "numpy"
     }
   ],
-  "changed_outcome_rows": 420,
   "manifest_sha256": "e3bbefa4363d1acbab00f0042a3b59a8a9e33ad3a9f912773b9431da8e297048",
+  "changed_outcome_rows": 420,
+  "fold_checks": {
+    "oof_holdout_perturbation": "passed for semantic and style neighborhood features",
+    "analytic_loo_explicit_fits": 30
+  },
   "poisoning": "all validation and excluded outcomes replaced",
   "original_predictions_equal": true,
-  "poisoned_predictions_equal": true
+  "poisoned_predictions_equal": true,
+  "query_subset_predictions_equal": true,
+  "source_sha256": {
+    "questions": "d95f4522809781fafdc4d49c500569ea7ee840bcf63fcb7b8c9cff710199edb8",
+    "scores": "6d2c9c3d00bc53899df0abf096d95b62af5d6f18e625f8060eaacaf9ac87d4b9",
+    "embeddings": "dbab573b5c3c4c212cdc6fc3a6d23b5bdd817a10585b6efcdae178db02373538"
+  }
 }

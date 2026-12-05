@@ -18,6 +18,8 @@ runs/**/status.json
 runs/**/launcher.json
 runs/**/runner.lock
 runs/router/sol_3h_20261205/query_views.npz
+runs/router/sol_3h_20261205/qwen_embeddings.npz
+runs/router/sol_3h_20261205/gnn_assets/*.npz
 reports/milestone/*.aux
 reports/milestone/*.log
 reports/milestone/*.out

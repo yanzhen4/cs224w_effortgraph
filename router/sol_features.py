@@ -21,11 +21,13 @@ class Features:
     style: np.ndarray
     views: 'QueryViews | None' = None
     signal: np.ndarray | None = None
+    retrieval: np.ndarray | None = None
 
     def take(self, rows):
         return Features(self.dataset[rows], self.group[rows], self.query[rows], self.subtype[rows],
                         self.style[rows], self.views.take(rows) if self.views is not None else None,
-                        self.signal[rows] if self.signal is not None else None)
+                        self.signal[rows] if self.signal is not None else None,
+                        self.retrieval[rows] if self.retrieval is not None else None)
 
 
 @dataclass(frozen=True)
