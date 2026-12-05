@@ -30,4 +30,4 @@ The prepared scores and frozen embeddings avoid paid model calls. Expected compo
 - `baseline/`: original LM evaluation and grading tools.
 - `runs/`: saved evaluation records and predictions; download model weights from the [checkpoint release](https://github.com/yanzhen4/cs224w_effortgraph/releases/tag/effortgraph-checkpoints-v1).
 
-JSONL and Parquet files use Git LFS. [Data structure](data/README_STRUCTURE.md) · [Historical sampling statistics](data/README_STATISTICS.md).
+JSONL and Parquet files use Git LFS. [Data structure](data/README_STRUCTURE.md) · [Dataset statistics](data/README_STATISTICS.md).

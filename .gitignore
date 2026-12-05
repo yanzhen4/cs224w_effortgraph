@@ -17,13 +17,20 @@ runs/**/process.json
 runs/**/status.json
 runs/**/launcher.json
 runs/**/runner.lock
-runs/router/sol_3h_20261205/query_views.npz
-runs/router/sol_3h_20261205/qwen_embeddings.npz
-runs/router/sol_3h_20261205/gnn_assets/*.npz
-runs/router/sol_3h_20261205/query_segments.npz
 
 # Downloaded release assets
 checkpoints/
 
 # Generated notebook evaluation and training outputs
 runs/colab/
+
+# Local legacy experiments and temporary reproduction checks
+runs/router/graph_mlp_full380_seed0/
+runs/router/graph_capacity_seed0/
+runs/router/graph_mlp_full380_smoke/
+runs/router/graph_mlp_head_seed0/
+runs/router/graph_mlp_head_smoke/
+runs/router/expanded613_split2_v1_preparation_failed/
+runs/router/reproduction/
+runs/**/queue.lock
+tmp/
