@@ -1,0 +1,33 @@
+{
+  "output": "l4_fixed_380_100_seed0",
+  "seed": 0,
+  "epochs": 50,
+  "frozen_epochs": 1000,
+  "settings": [
+    "quality",
+    "balanced",
+    "cost"
+  ],
+  "device": "NVIDIA L4",
+  "split": "data/sampled_v4_balance/fixed_380_100",
+  "split_sha256": "e3bbefa4363d1acbab00f0042a3b59a8a9e33ad3a9f912773b9431da8e297048",
+  "torch": "2.10.0+cu128",
+  "transformers": "5.6.0",
+  "numpy": "2.5.4",
+  "effective_batch": 32,
+  "microbatch": 8,
+  "max_length": 256,
+  "precision": "float32",
+  "full_optimizer": "AdamW",
+  "encoder_lr": 2e-05,
+  "head_lr": 0.0001,
+  "weight_decay": 0.01,
+  "frozen_optimizer": "Adam",
+  "frozen_lr": 0.001,
+  "selection": "final epoch, no test-based checkpoint selection",
+  "code_sha256": {
+    "router/run_l4_fixed.py": "66cc6a6b28249d6285fc96efad421293d691998f91e59c7d9e6e908bab66655f",
+    "router/mlp.py": "d3bf741e8326d126172e5fbed5b90e13bfdfb807fc1b6942756f5dca32d50ae5",
+    "router/finetune_full.py": "62d8fd301d5aaadda598430d8830569c907f0b1e885292e4b51d20bd29b2c5ed"
+  }
+}
