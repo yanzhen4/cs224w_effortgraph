@@ -1,4 +1,6 @@
 """Question and task text formatting, shared by all retained encoders."""
+import os
+REVISION = os.environ.get('EFFORTGRAPH_MINILM_REVISION')
 MODEL='sentence-transformers/all-MiniLM-L6-v2'
 DATASET_NAMES={'mmlu_pro':'MMLU-Pro','supergpqa':'SuperGPQA','livebench':'LiveBench'}
 def query_text(row):

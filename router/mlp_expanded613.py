@@ -74,7 +74,7 @@ def main():
     index = {q:i for i,q in enumerate(table.ids)}
     z=np.load(ROOT/'data/expanded613_split2_v1/embeddings.npz'); assert list(z['ids'])==table.ids
     xq,xt=torch.tensor(z['x'][:,:384]),torch.tensor(z['x'][:,384:])
-    tokenizer = AutoTokenizer.from_pretrained(embed.MODEL, local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(embed.MODEL, revision=embed.REVISION, local_files_only=True)
     rows = expanded_rows()
     groups = sorted(set(table.group))
     group_ids = [groups.index(g) for g in table.group]

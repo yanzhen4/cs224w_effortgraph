@@ -1,0 +1,6 @@
+# Keep Colab's preinstalled CUDA-enabled PyTorch.
+torch-geometric==2.8.1
+transformers==5.22.2
+huggingface-hub==2.4.0
+safetensors==0.8.0
+certifi>=2024.2.2

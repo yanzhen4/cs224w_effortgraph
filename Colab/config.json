@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/yanzhen4/cs224w_effortgraph.git",
+  "branch": "experiments/sol-3h-20261205",
+  "minilm_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "minilm_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "release_url": "https://github.com/yanzhen4/cs224w_effortgraph/releases/download/effortgraph-checkpoints-v1/",
+  "assets": {
+    "effortgraph-checkpoint.zip": "63ed2f38dbb62f989d1af3426ebd87f32a789c43d764465e0b773e7c7d8b0b9d",
+    "mlp-checkpoints.zip": "2de750c6a5b2100ce3db3775fda4df996074ea485da765550c4a15d3a697be9f"
+  }
+}

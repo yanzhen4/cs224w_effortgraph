@@ -6,7 +6,7 @@ import embed,mlp
 class FullRouter(torch.nn.Module):
     def __init__(self):
         super().__init__()
-        self.encoder = AutoModel.from_pretrained(embed.MODEL, local_files_only=True,
+        self.encoder = AutoModel.from_pretrained(embed.MODEL, revision=embed.REVISION, local_files_only=True,
                                                 add_pooling_layer=False, attn_implementation='sdpa')
         self.router = mlp.MLPRouter(384)
 
