@@ -1,6 +1,6 @@
 # 一键复现主实验表
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yanzhen4/cs224w_effortgraph/blob/experiments/sol-3h-20261205/Colab/EffortGraph_Main_Table.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yanzhen4/cs224w_effortgraph/blob/main/Colab/EffortGraph_Main_Table.ipynb)
 
 打开 notebook 后，选择 **Runtime → Run all**。默认使用 CPU，自动下载代码、613/96 数据、文本缓存和检查点，执行模型推理并生成全部 12 行主表结果。
 

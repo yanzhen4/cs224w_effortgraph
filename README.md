@@ -1,6 +1,6 @@
 # EffortGraph
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yanzhen4/cs224w_effortgraph/blob/experiments/sol-3h-20261205/Colab/EffortGraph_Main_Table.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yanzhen4/cs224w_effortgraph/blob/main/Colab/EffortGraph_Main_Table.ipynb)
 
 Run all notebook cells to reproduce every main-table method. Choose checkpoint evaluation or full retraining. [Instructions](Colab/README.md).
 

@@ -245,7 +245,7 @@ TA 可直接使用 [Colab 主表 notebook](../Colab/README.md)，选择检查点
 
 ```bash
 git lfs install
-git clone --branch experiments/sol-3h-20261205 https://github.com/yanzhen4/cs224w_effortgraph.git
+git clone --branch main https://github.com/yanzhen4/cs224w_effortgraph.git
 cd cs224w_effortgraph
 git lfs pull
 python -m pip install -r router/requirements.txt
