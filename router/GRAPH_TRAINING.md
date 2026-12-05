@@ -32,3 +32,15 @@ cd /home/ubuntu/CS224W/EffortGraph
 本轮使用一个训练 seed 比较宽度；后续在多个划分上验证选中配置的稳定性。与已有 MLP 比较时，本版本同时加入图结构、任务描述和候选描述；图结构的独立收益可通过保持相同描述的无图消融实验测量。
 
 参考：[论文](https://arxiv.org/abs/2410.03834)、[官方代码](https://github.com/ulab-uiuc/GraphRouter)、[PyG GATConv](https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.nn.conv.GATConv.html)。
+
+## MLP 打分头对照
+
+`graph_mlp_head.py` 复用上述训练流程，只把 query-task decoder 和点积打分替换为 `[h_query; h_task; h_config] → Linear(192,64) → ReLU → Linear(64,1)`。九个配置共享打分头。
+
+两种打分头下的整网均为 179,649 个可训练参数，已逐项验证相同 seed 下 GNN 的初始权重一致。使用相同的 304/76 验证划分与 380/100 最终划分、seed=0、1,000 epochs；暂不加入额外正则化。
+
+```bash
+../.venvs/effortgraph/bin/python -u router/graph_mlp_head.py
+```
+
+结果写入 `runs/router/graph_mlp_head_seed0/`，`head_variant.json` 记录打分结构及两份代码的校验值。后续过拟合实验优先检查验证曲线，再测试早停、dropout 和 weight decay。
