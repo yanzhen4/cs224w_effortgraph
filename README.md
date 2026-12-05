@@ -7,6 +7,7 @@ CS224W final project: joint model and reasoning effort selection with graph neur
 - [Data structure and reproduction](data/README_STRUCTURE.md)
 - [Dataset statistics and sampling decisions](data/README_STATISTICS.md)
 - [GPT-5 baseline report](reports/baseline_report.md): 800-question v2 set (`data/sampled_v2`), 9 configurations (gpt-5-nano / gpt-5-mini / gpt-5 x low / medium / high), responses and scores in `runs/`, MLP router baseline.
+- [Data expansion round 1](reports/data_expansion_report.md): 1,000 new questions (800 training candidates / 200 fixed reference test), two-end screening, nine-configuration completion, retests and gold labels; data in [`data/expansion_1000`](data/expansion_1000/README.md).
 - [Balance router comparison](reports/router_reward_comparison.md): original versus balanced training data; [CPU training and environment](router/TRAINING.md).
 
 ## Current results

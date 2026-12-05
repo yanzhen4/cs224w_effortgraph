@@ -4,6 +4,8 @@
 
 历史固定划分：[sampled_v3_fixed](sampled_v3_fixed/README.md)，320 题训练、160 题测试。
 
+数据扩充第一轮：[expansion_1000](expansion_1000/README.md)，1,000 道新题（800 训练候选 / 200 参考测试），初筛、九配置补齐、复测和 gold label。
+
 新增实验数据：`sampled_v2_balance/` 保存三个 setting 的 balance 训练划分、原测试划分和抽样代码，见 [Balance 数据说明](sampled_v2_balance/README.md)。
 
 ```text
