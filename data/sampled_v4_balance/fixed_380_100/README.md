@@ -7,4 +7,4 @@
 - 测试：LiveBench 31、SuperGPQA 38、MMLU-Pro 31。
 - Reward 归一化参数仅使用这 380 道训练题计算。
 - `train.jsonl`、`test.jsonl` 保存题目；`manifest.json` 保存标签和统计。
-- 复现：`python data/sampled_v4_balance/split_fixed.py`。此前五折保留作历史划分。
+- 复现：`python data/sampled_v4_balance/split_fixed.py`。

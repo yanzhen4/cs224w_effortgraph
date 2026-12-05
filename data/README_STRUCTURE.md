@@ -1,10 +1,8 @@
 # 文件结构
 
-当前实验划分：[fixed_380_100](sampled_v4_balance/fixed_380_100/README.md)，从统一筛选后的 480 题中固定取 380 题训练、100 题测试，所有 setting 和 router 共用。
+当前实验使用 `expanded613_split2_v1/`：613 道训练题、96 道测试题、完整配置评分、文本缓存及 manifest。方法与复现步骤见 [Report/METHOD.md](../Report/METHOD.md)。
 
-历史固定划分：[sampled_v3_fixed](sampled_v3_fixed/README.md)，320 题训练、160 题测试。
-
-新增实验数据：`sampled_v2_balance/` 保存三个 setting 的 balance 训练划分、原测试划分和抽样代码，见 [Balance 数据说明](sampled_v2_balance/README.md)。
+以下为原始数据来源目录。
 
 ```text
 data/

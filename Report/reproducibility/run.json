@@ -4,6 +4,5 @@
   "train_questions": 613,
   "test_questions": 96,
   "selection_note": "Split 2 and seed 1 were selected post hoc after observing message-passing gains. These tables report a selected single run. Prior multi-run evaluations remain in version history and runs/router.",
-  "archive_path": "/Users/yanzhenshen/Desktop/CS224W/.cache/effortgraph_report_archive_20261205",
   "source_commit": "ac01542"
 }

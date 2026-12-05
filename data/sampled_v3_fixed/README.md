@@ -17,15 +17,12 @@
 - 沿用原 640 题训练候选池的归一化参数，记录在 `manifest.json`。
 - `split` 字段标记本次 train/test；`fold` 字段保留原 v2 元数据。
 - 原始 800 题与历史实验保留。移除题目的 ID 记录在 manifest 中。
-- 后续评估在固定 160 题上进行；已有主表记录的是五折共 800 题的历史结果。
 
 ## 文件与复现
 
 - `train.jsonl`、`test.jsonl`：完整题目记录。
 - `manifest.json`：训练、测试、移除 ID，各 setting 的训练标签，统计、归一化参数和文件校验值。
-- `sample.py`：从原始题库、评分和已冻结的 quality/fold_0 抽样记录生成本划分。
 
-在项目根目录运行：`python3 data/sampled_v3_fixed/sample.py`。
 
 MLP：`../.venvs/effortgraph/bin/python router/mlp.py --fixed-split --seeds 1 --workers 3`
 
