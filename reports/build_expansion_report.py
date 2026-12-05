@@ -74,6 +74,12 @@ def main():
     amps_cost = sum(cost('gpt-5-mini', c['usage']) for calls in amps.values() for c in calls)
     total = sum(s['cost_usd'] for s in main_scores + retest_scores) + amps_cost
     c = completion['counts']
+    # Screen-gap questions that the first rule (gain >= 0.5) had already selected or drawn as controls.
+    first_gap_kept = sum(rows[i]['pool'] == 'train' and by_key[i, *SCREEN[1]]['score'] - by_key[i, *SCREEN[0]]['score']
+                         >= 0.5 for i in completion['train_screen_gap'])
+    first_gap_kept += c['control_drawn'] - c['train_control']
+    jobs = {(j['sample_id'], j['model'], j['effort']) for j in read_jsonl(OUT / 'retest_jobs.jsonl')}
+    unused_retests = sum((s['sample_id'], s['model'], s['effort']) not in jobs for s in retest_scores)
     out = []
     w = out.append
 
@@ -88,22 +94,24 @@ def main():
     w(f"- **初筛差异题**：800 道训练候选里 {pct(gap_train, 800)} 是 nano low 答错、gpt-5 high 答对；"
       f"200 道参考测试题里 {pct(sum(flags[i]['screen_gap'] for i in rows if rows[i]['pool'] == 'test'), 200)}。")
     w(f"- **完整九配置**：{len(full9)} 道（参考测试 {len(test9)}，训练候选 {len(train9)}：初筛差异 {gap_train}、"
-      f"对照 {c['train_control']}）。其余 {c['screen_only']} 道训练候选只有初筛的两个配置。")
-    w(f"- **差异训练池**：{len(diff_pool)} 道训练候选在九配置中出现模型升级或 effort 升级带来的提升；"
-      f"复测后至少一个关键配置对仍有提升的 {pct(stable, len(diff_pool))}。")
+      f"对照 {c['train_control']}、首版规则多补 {c['train_round1_gap']} 道）。"
+      f"其余 {c['screen_only']} 道训练候选只有初筛的两个配置。")
+    w(f"- **差异训练池**：{len(diff_pool)} 道训练候选在九配置中出现换更大模型或提高 effort 后从答错变答对；"
+      f"复测后至少一个关键配置对仍是答错变答对的 {pct(stable, len(diff_pool))}。")
     w(f"- **总费用**：初筛 {money(sum(s['cost_usd'] for s in screen_calls))}，补齐 "
       f"{money(sum(s['cost_usd'] for s in completion_calls))}，复测 {money(sum(s['cost_usd'] for s in retest_scores))}，"
       f"AMPS 等价判断 {money(amps_cost)}。\n")
 
     w('## 定义\n')
     w('- 得分在 0 到 1 之间。**答对**：得分 ≥ 0.5（选择题即答对；LiveBench 部分给分的任务至少拿一半）。'
-      '**有提升**：目标配置比源配置高 ≥ 0.5 分（0/1 计分时即从错到对）。')
-    w('- **初筛差异**：gpt-5 high 比 nano low 高 ≥ 0.5 分。')
-    w('- **模型升级有效**：同一 effort 下，换更大的模型有提升。**effort 升级有效**：同一模型下，开更高的 effort 有提升。')
+      '**nano low 可解**：nano low 答对。')
+    w('- **初筛差异**：nano low 答错、gpt-5 high 答对。')
+    w('- **模型升级有效**：同一 effort 下，较小模型答错、更大的模型答对。**effort 升级有效**：同一模型下，'
+      '较低 effort 答错、更高 effort 答对。')
     w('- **关键配置对**：符合条件的配置对里，取目标配置最便宜的一对（按 800 题旧实验里每题平均花费排序），'
       '再取离目标最近、仍然答错的源配置。')
     w('- **差异训练池**：有完整九配置、且模型或 effort 升级有效的训练候选。对每道题的关键配置对（模型、effort 各一对，'
-      '重复的配置只测一次）各复测一次；复测仍有提升记为**稳定**。复测结果单独保存，不参与 gold label。')
+      '重复的配置只测一次）各复测一次；复测仍是源配置答错、目标配置答对记为**稳定**。复测结果单独保存，不参与 gold label。')
     w('- **Gold label**：沿用现有收益 r = α·p − β·c，p、log c 做 min-max 归一化，参数只用有完整九配置的训练候选的'
       '首次作答计算；平局取更便宜的回答。\n')
 
@@ -143,7 +151,17 @@ def main():
         ['**合计**', '', len(main_scores) + len(retest_scores) + sum(map(len, amps.values())), trunc, money(total)]],
         ['---', '---:', '---:', '---:', '---:']))
     w(f"\n- 完整九配置的组成：参考测试 {c['test']}，训练初筛差异 {gap_train}，训练对照 {c['train_control']}"
-      f"（从其余训练候选中按题组、再按初筛结果分层抽取）。")
+      f"（从其余训练候选中按题组、再按初筛结果分层抽取），以及首版规则多补的 {c['train_round1_gap']} 道。"
+      f"首版选题规则是 gpt-5 high 比 nano low 高 ≥ 0.5 分，与“nano low 答错、gpt-5 high 答对”只在 LiveBench "
+      f"部分给分的题上不同：按首版规则漏掉的 {c['train_screen_gap'] - first_gap_kept} 道已补齐；"
+      f"nano low 恰好 0.5 分的 {c['train_round1_gap']} 道按现定义不算差异，结果保留。"
+      f"对照题沿用首版抽取的 {c['control_drawn']} 道，其中 {c['control_drawn'] - c['train_control']} 道按现定义"
+      f"属于初筛差异，计入差异题。")
+    if unused_retests:
+        left = len({s['sample_id'] for s in retest_scores} - set(diff_pool))
+        w(f"- 复测共 {len(retest_scores)} 次调用、{len({s['sample_id'] for s in retest_scores})} 道题，其中 "
+          f"{unused_retests} 次是首版规则下的关键配置对，现定义下不再使用（含 {left} 道现已不在差异训练池的题；"
+          f"结果仍保留在复测目录中）。")
     w(f"- 调用失败后在后续轮次重试：主实验 {fail_main} 次调用曾失败，最终仍缺 {lost_main} 次；复测 {fail_re} 次曾失败，"
       f"最终仍缺 {lost_re} 次。截断的回答保留，按官方规则计分（通常为 0）。\n")
 
@@ -155,7 +173,7 @@ def main():
         hi = [by_key[i, *SCREEN[1]]['score'] for i in ids]
         cells = collections.Counter((a >= 0.5, b >= 0.5) for a, b in zip(lo, hi))
         srows.append([dn, len(ids), f'{sum(lo) / len(ids):.3f}', f'{sum(hi) / len(ids):.3f}',
-                      pct(sum(b - a >= 0.5 for a, b in zip(lo, hi)), len(ids)), cells[True, True], cells[False, False],
+                      pct(cells[False, True], len(ids)), cells[True, True], cells[False, False],
                       cells[True, False]])
     w(table(['数据集', '题数', 'nano low 得分', 'gpt-5 high 得分', '初筛差异', '两者都对', '两者都错', '只有 nano low 对'],
             srows))
@@ -199,7 +217,7 @@ def main():
         top = collections.Counter(f"{p['source']} → {p['target']}" for p in pairs).most_common(3)
         rrows.append([an, len(pairs), pct(sum(p['retest']['stable'] for p in pairs), len(pairs)),
                       '；'.join(f'{k_}（{n}）' for k_, n in top).replace('gpt-5-nano', 'nano').replace('gpt-5-mini', 'mini')])
-    w(table(['关键配置对', '题数', '复测仍有提升', '最常见的配置对'], rrows, ['---', '---:', '---:', '---']))
+    w(table(['关键配置对', '题数', '复测仍答错变答对', '最常见的配置对'], rrows, ['---', '---:', '---:', '---']))
     w('\n复测只答一次，单次作答的随机性仍在；“不稳定”的题保留在数据里，是否纳入训练由训练方决定。\n')
 
     w('## 文件\n')

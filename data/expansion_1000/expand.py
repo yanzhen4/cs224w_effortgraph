@@ -19,14 +19,19 @@ Stages, in order (each one reads the previous stage's files and the scored runs)
 
 Definitions (all on the benchmark score in [0, 1]):
   solved              score >= 0.5 (correct for multiple choice; at least half credit for partial-credit LiveBench tasks)
-  gap                 score(target) - score(source) >= DELTA = 0.5 (wrong -> right for 0/1 scores)
-  screen_gap          gap from gpt-5-nano low to gpt-5 high in the screening run
-  model_upgrade       some same-effort pair (smaller -> larger model) has a gap
-  effort_upgrade      some same-model pair (lower -> higher effort) has a gap
+  improves            the source configuration is not solved and the target configuration is solved (wrong -> right)
+  screen_gap          gpt-5-nano low wrong and gpt-5 high right in the screening run
+  model_upgrade       some same-effort pair (smaller -> larger model) improves
+  effort_upgrade      some same-model pair (lower -> higher effort) improves
   key pair            among the qualifying pairs, the one whose target is cheapest (by mean cost per question in
                       runs/full), then whose source is closest to the target (largest failing model / highest
                       failing effort)
-  stable (retest)     the key pair's retest responses still show the gap
+  stable (retest)     the key pair's retest responses still improve
+
+Controls were drawn when the completion run started, under the first version of the screening rule (a score gain of at
+least 0.5, which differs from screen_gap only on partial-credit LiveBench tasks). The draw is kept so that every
+completed result stays valid: drawn controls that meet screen_gap count as screen_gap, and the training candidates
+that only the first rule selected (gpt-5-nano low at exactly 0.5, gpt-5 high 1.0) are kept as train_round1_gap.
 """
 import collections
 import hashlib
@@ -46,9 +51,10 @@ SEED = 224
 N_NEW, N_TEST, N_CONTROL = 1000, 200, 200
 DATASETS = ['livebench', 'supergpqa', 'mmlu_pro']
 SIMILAR = 0.9          # char 8-gram Jaccard at or above which two question texts count as the same content
-DELTA = 0.5
 SOLVED = 0.5
+ROUND1_DELTA = 0.5     # first version of the screening rule (score gain); only used to reproduce the control draw
 SCREEN = [('gpt-5-nano', 'low'), ('gpt-5', 'high')]
+COMPLETION_REASONS = ('test', 'train_screen_gap', 'train_control', 'train_round1_gap')
 CONFIGS = [(m, e) for m in MODELS for e in EFFORTS]
 SETTINGS = {'quality': [1, 0], 'balanced': [0.5, 0.5], 'cost': [0.2, 0.8]}
 RUN, RETEST_RUN = 'expand1000', 'expand1000_retest'
@@ -285,6 +291,11 @@ def name(config):
     return f'{config[0]}/{config[1]}'
 
 
+def improves(source_score, target_score):
+    """Wrong -> right: the source is not solved and the target is."""
+    return source_score < SOLVED <= target_score
+
+
 def key_pair(s, axis, rank):
     """The key pair (source, target, gain) of one upgrade axis for a question's nine scores s, or None."""
     pairs = []
@@ -299,7 +310,7 @@ def key_pair(s, axis, rank):
             for i, low in enumerate(EFFORTS):
                 for high in EFFORTS[i + 1:]:
                     pairs.append(((m, low), (m, high), i))
-    qualifying = [(src, tgt, closeness) for src, tgt, closeness in pairs if s[tgt] - s[src] >= DELTA]
+    qualifying = [(src, tgt, closeness) for src, tgt, closeness in pairs if improves(s[src], s[tgt])]
     if not qualifying:
         return None
     src, tgt, _ = min(qualifying, key=lambda p: (rank[p[1]], -p[2]))
@@ -317,37 +328,47 @@ def select():
     screen = {i: (scores[i, *SCREEN[0]]['score'], scores[i, *SCREEN[1]]['score']) for i in rows}
     test = sorted(i for i, r in rows.items() if r['pool'] == 'test')
     train = [i for i, r in rows.items() if r['pool'] == 'train']
-    gap = sorted(i for i in train if screen[i][1] - screen[i][0] >= DELTA)
+    gap = sorted(i for i in train if improves(*screen[i]))
 
     def outcome(i):
         lo, hi = screen[i]
         return f"nano_low_{'solved' if lo >= SOLVED else 'failed'}/gpt5_high_{'solved' if hi >= SOLVED else 'failed'}"
 
-    rest = [i for i in train if i not in set(gap)]
+    # The control draw as made when the completion run started (first rule: gain >= 0.5); see the module docstring.
+    round1_gap = {i for i in train if screen[i][1] - screen[i][0] >= ROUND1_DELTA}
+    rest = [i for i in train if i not in round1_gap]
     by_group = collections.defaultdict(list)
     for i in rest:
         by_group[rows[i]['task_group']].append(i)
-    control = []
+    drawn = []
     for g, quota in sorted(allocate({g: len(v) for g, v in by_group.items()}, N_CONTROL).items()):
         cells = collections.defaultdict(list)
         for i in by_group[g]:
             cells[outcome(i)].append(i)
         for cell, k in sorted(allocate({c: len(v) for c, v in cells.items()}, quota).items()):
-            control += random.Random(f'{SEED}/control/{g}/{cell}').sample(sorted(cells[cell]), k)
-    control = sorted(control)
-    complete = test + gap + control
+            drawn += random.Random(f'{SEED}/control/{g}/{cell}').sample(sorted(cells[cell]), k)
+    control = sorted(set(drawn) - set(gap))
+    extra = sorted(round1_gap - set(gap))
+    complete = test + gap + control + extra
     assert len(set(complete)) == len(complete)
     (OUT / 'complete_ids.txt').write_text(''.join(i + '\n' for i in complete))
     summary = {
-        'definition': {'screen_gap': f'score(gpt-5 high) - score(gpt-5-nano low) >= {DELTA} in the screening run',
-                       'control': f'{N_CONTROL} training candidates without a screening gap, allocated over task '
-                                  f'groups in proportion to their count, then over screening outcomes '
-                                  f'(nano low / gpt-5 high solved or failed, solved = score >= {SOLVED}); seeded draw'},
+        'definition': {
+            'solved': f'score >= {SOLVED}',
+            'train_screen_gap': 'training candidates with gpt-5-nano low wrong and gpt-5 high right in the screening run',
+            'train_control': f'{N_CONTROL} training candidates drawn when the completion run started from those '
+                             f'without a screening score gain of at least {ROUND1_DELTA} (first version of the rule), '
+                             f'allocated over task groups in proportion to their count, then over screening outcomes '
+                             f'(nano low / gpt-5 high solved or failed); seeded draw. Drawn controls that meet the '
+                             f'screen_gap rule are listed under train_screen_gap instead',
+            'train_round1_gap': f'training candidates completed under the first rule (gain >= {ROUND1_DELTA}) that do '
+                                f'not meet screen_gap (gpt-5-nano low exactly {SOLVED}); results kept'},
         'counts': {'test': len(test), 'train_screen_gap': len(gap), 'train_control': len(control),
+                   'train_round1_gap': len(extra), 'control_drawn': len(drawn),
                    'complete': len(complete), 'screen_only': len(rows) - len(complete)},
         'screen_outcomes': {pool: dict(collections.Counter(outcome(i) for i in ids))
                             for pool, ids in [('test', test), ('train', train)]},
-        'test': test, 'train_screen_gap': gap, 'train_control': control,
+        'test': test, 'train_screen_gap': gap, 'train_control': control, 'train_round1_gap': extra,
         'scores_sha256': sha256(RUNS / RUN / 'scores.jsonl')}
     (OUT / 'completion.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary['counts'], indent=2))
@@ -358,7 +379,7 @@ def select():
 
 def flags_for(rows, scores, completion, rank):
     """Per-question flags from the main run (screening for every question; upgrades only with nine configs)."""
-    reason = {i: k for k in ('test', 'train_screen_gap', 'train_control') for i in completion[k]}
+    reason = {i: k for k in COMPLETION_REASONS for i in completion[k]}
     out = {}
     for i, r in rows.items():
         have = [c for c in CONFIGS if (i, *c) in scores]
@@ -367,8 +388,10 @@ def flags_for(rows, scores, completion, rank):
         f = {'sample_id': i, 'dataset': r['dataset'], 'task_group': r['task_group'], 'pool': r['pool'],
              'completion': reason.get(i, 'screen_only'), 'configs_answered': len(have), 'full9': len(have) == 9,
              'screen': {'nano_low': lo, 'gpt5_high': hi}, 'nano_low_solved': lo >= SOLVED,
-             'screen_gap': hi - lo >= DELTA}
-        if f['full9']:
+             'screen_gap': improves(lo, hi)}
+        if not f['full9']:  # upgrades need all nine configurations
+            f.update({'model_upgrade': None, 'effort_upgrade': None, 'difference_pool': False})
+        else:
             f['scores'] = {name(c): s[c] for c in CONFIGS}
             f['best_score'] = max(s.values())
             f['solved_by_none'] = f['best_score'] < SOLVED
@@ -389,7 +412,7 @@ def retest():
     completion = json.loads((OUT / 'completion.json').read_text())
     order, _ = cost_order()
     rank = {c: k for k, c in enumerate(order)}
-    missing = [(i, name(c)) for k in ('test', 'train_screen_gap', 'train_control') for i in completion[k]
+    missing = [(i, name(c)) for k in COMPLETION_REASONS for i in completion[k]
                for c in CONFIGS if (i, *c) not in scores]
     if missing:
         raise SystemExit(f'{len(missing)} completion responses missing, e.g. {missing[:3]}')
@@ -445,7 +468,7 @@ def finalize():
                 continue
             src = retests[f['sample_id'], *pair['source'].split('/')]['score']
             tgt = retests[f['sample_id'], *pair['target'].split('/')]['score']
-            pair['retest'] = {'source_score': src, 'target_score': tgt, 'gain': tgt - src, 'stable': tgt - src >= DELTA}
+            pair['retest'] = {'source_score': src, 'target_score': tgt, 'gain': tgt - src, 'stable': improves(src, tgt)}
         if f.get('difference_pool'):
             f['difference_stable'] = any((f.get(f'{a}_pair') or {}).get('retest', {}).get('stable')
                                          for a in ('model', 'effort'))
