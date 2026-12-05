@@ -50,5 +50,14 @@
     "commit": "492df11",
     "metric_parity_for_saved_policies": 47,
     "actions_and_fit_choices_exact": true
+  },
+  "clean_full_pipeline": {
+    "commit": "3213f24",
+    "cpu_policies_retrained_exactly": 45,
+    "cpu_policies_with_exact_oof_predictions": 44,
+    "cuda_checkpoint_replays_exact": 2,
+    "training_and_replay_completed_utc": "2026-12-05T11:56:27.597501+00:00",
+    "cv_candidate_rewards_and_parameters_exact": true,
+    "saved_validation_actions_and_metrics_exact": true
   }
 }
