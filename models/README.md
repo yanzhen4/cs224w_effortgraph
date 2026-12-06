@@ -7,4 +7,4 @@ Input shape: `[batch, 2048]`, concatenating frozen question and task-category em
 
 Output shape: `[batch, 9, 2]`. The channels are normalized quality and normalized log-cost. Training updates the text projection, configuration projection, and output head. The text encoder remains frozen.
 
-Train with `python main_experiments/train_effortgraph.py`. The [Colab notebook](../Colab/EffortGraph.ipynb) shows graph construction, intermediate tensors, and training separately.
+Train with `python main_experiments/train_effortgraph.py`. The [Colab notebook](../Colab/EffortGraph.ipynb) shows the PyG message-passing code and forward pass in one modeling cell, followed by the training loop.

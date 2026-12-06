@@ -141,4 +141,4 @@ Each encoding pipeline is evaluated with graph and Direct-Self models. The compa
 
 ## Reproduction entry points
 
-The [root README](../README.md) covers installation. The [experiment guide](../main_experiments/README.md) documents main-table evaluation, retraining, ablations, and encoder comparisons. The [notebook](../Colab/EffortGraph.ipynb) demonstrates data loading, graph construction, intermediate representations, optimization, and evaluation in separate cells. Models are in `models/`, baselines in `baselines/`, entry points in `main_experiments/`, and shared utilities in `common/`.
+The [root README](../README.md) covers installation. The [experiment guide](../main_experiments/README.md) documents main-table evaluation, retraining, ablations, and encoder comparisons. The [notebook](../Colab/EffortGraph.ipynb) follows data loading, PyG modeling, training, and main-table evaluation, with one optional graph-ablation section. Models are in `models/`, baselines in `baselines/`, entry points in `main_experiments/`, and shared utilities in `common/`.

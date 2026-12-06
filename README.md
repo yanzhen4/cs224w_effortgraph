@@ -6,7 +6,7 @@ CS224W final project: joint language-model and reasoning-effort selection with a
 
 ## Start here
 
-The notebook walks through the data, graph construction, PyG model, training loop, routing decisions, main table, graph ablations, and encoder comparisons. Each stage has its own explanation and executable cells. **Runtime → Run all** uses cached text embeddings and published baseline weights; it also trains EffortGraph, the small RouteLLM router, and the analysis models on CPU. No paid language-model calls are needed.
+The notebook follows one workflow: prepared data → PyG model and training → evaluation → the complete main table. One optional section runs graph ablations. **Runtime → Run all** uses cached embeddings and released MLP weights, trains EffortGraph and RouteLLM, and computes the results on CPU. No paid language-model calls are needed.
 
 | Component | Location |
 |---|---|
