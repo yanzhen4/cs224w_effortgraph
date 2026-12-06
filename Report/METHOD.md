@@ -1,6 +1,6 @@
 # EffortGraph: method and experimental settings
 
-This guide explains the model and the settings needed to reproduce the report. See [results](README.md), the [experiment guide](../main_experiments/README.md), and the [step-by-step notebook](../Colab/EffortGraph_Main_Table.ipynb).
+This guide explains the model and the settings needed to reproduce the report. See [results](README.md), the [experiment guide](../main_experiments/README.md), and the [step-by-step notebook](../Colab/EffortGraph.ipynb).
 
 ## Architecture
 
@@ -141,4 +141,4 @@ Each encoding pipeline is evaluated with graph and Direct-Self models. The compa
 
 ## Reproduction entry points
 
-The [root README](../README.md) covers installation. The [experiment guide](../main_experiments/README.md) documents main-table evaluation, retraining, ablations, and encoder comparisons. The [notebook](../Colab/EffortGraph_Main_Table.ipynb) demonstrates data loading, graph construction, intermediate representations, optimization, and evaluation in separate cells. Models are in `models/`, baselines in `baselines/`, entry points in `main_experiments/`, and shared utilities in `common/`.
+The [root README](../README.md) covers installation. The [experiment guide](../main_experiments/README.md) documents main-table evaluation, retraining, ablations, and encoder comparisons. The [notebook](../Colab/EffortGraph.ipynb) demonstrates data loading, graph construction, intermediate representations, optimization, and evaluation in separate cells. Models are in `models/`, baselines in `baselines/`, entry points in `main_experiments/`, and shared utilities in `common/`.

@@ -1,6 +1,6 @@
 # EffortGraph: executable tutorial and reproduction notebook
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yanzhen4/cs224w_effortgraph/blob/main/Colab/EffortGraph_Main_Table.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yanzhen4/cs224w_effortgraph/blob/main/Colab/EffortGraph.ipynb)
 
 Open the notebook and select **Runtime → Run all**. Its 31 cells separate method explanations, model construction, optimization, evaluation, and analysis. The default workflow is suitable for CPU and needs no API key or paid model calls.
 
