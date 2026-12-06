@@ -3,7 +3,7 @@
 The oracle picks, for each question, the cheapest configuration among those with the question's best score
 (RouterBench's oracle); it bounds what any router can reach on these responses.
 
-    python baseline/analyze.py --run pilot
+    python baselines/analyze.py --run pilot
 """
 import argparse
 import collections

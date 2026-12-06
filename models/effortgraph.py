@@ -1,9 +1,15 @@
 """Current EffortGraph with PyG mean aggregation and checkpoint-compatible weights."""
+
+import sys as _sys
+from pathlib import Path as _Path
+if __package__ in (None, ""):
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
 import torch
 from torch import nn
 from torch.nn import functional as F
 from torch_geometric.nn import MessagePassing
-from model_common import SimplifiedRouter
+from models.reference import SimplifiedRouter
 
 
 class SameModelMean(MessagePassing):

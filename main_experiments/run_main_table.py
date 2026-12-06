@@ -1,4 +1,10 @@
 """Replay published checkpoints or retrain all learned methods, then score the main table."""
+
+import sys as _sys
+from pathlib import Path as _Path
+if __package__ in (None, ""):
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
 import argparse
 import csv
 import hashlib
@@ -20,13 +26,14 @@ import numpy as np
 import torch
 from huggingface_hub import snapshot_download
 from transformers import AutoTokenizer
-import data
-import embed
-from mlp import MLPRouter
-from mlp_encoder import FullRouter
-from mlp_expanded613 import load_expanded, expanded_rows
-from pyg_effortgraph import PyGEffortGraph
-from experiment_utils import route
+from common import data as data
+from common import embed as embed
+from baselines.fixed import fixed_actions
+from baselines.mlp import MLPRouter
+from baselines.mlp_encoder import FullRouter
+from common.dataset import load_expanded, expanded_rows
+from models.effortgraph import PyGEffortGraph
+from common.training import route
 
 SETTINGS = ('quality', 'balanced', 'cost')
 
@@ -114,9 +121,8 @@ def score(actions):
     assert table.ids == manifest['train_ids'] + manifest['test_ids']
     assert len(set(table.ids)) == 709
     norm = data.Normalizer(table.P[:613], table.C[:613])
-    ordered = {f'{model} {effort}': np.full((96, 3), i, dtype=int)
-               for i, (model, effort) in enumerate(data.CONFIGS)}
-    ordered.update({name: actions[name] for name in ('MLP Frozen', 'MLP Two-Stage', 'EffortGraph')})
+    ordered = fixed_actions(96)
+    ordered.update({name: actions[name] for name in ('MLP Frozen', 'MLP Two-Stage', 'RouteLLM', 'EffortGraph')})
     metrics = {}
     for name, picks in ordered.items():
         assert picks.shape == (96, 3) and np.all((picks >= 0) & (picks < 9))
@@ -149,15 +155,23 @@ def main():
     if args.mode == 'train':
         graph_dir, mlp_dir = args.output / 'effortgraph', args.output / 'mlp'
         if not (graph_dir / 'result.json').exists():
-            subprocess.run([sys.executable, str(ROOT / 'router/reproduce_main.py'),
+            subprocess.run([sys.executable, str(ROOT / 'main_experiments/train_effortgraph.py'),
                             '--output', str(graph_dir)], cwd=ROOT, check=True)
-        subprocess.run([sys.executable, str(ROOT / 'router/mlp_expanded613.py'),
+        subprocess.run([sys.executable, str(ROOT / 'baselines/train_mlp.py'),
                         '--device', device, '--output', str(mlp_dir)], cwd=ROOT, check=True)
         graph_path = graph_dir / 'checkpoint.pt'
     else:
         graph_path, mlp_dir = fetch_checkpoints(args.assets, config)
     # CPU inference provides a consistent default for checking the published table.
     actions, predictions = infer(graph_path, mlp_dir, 'cpu', trained=args.mode == 'train')
+    # The small MF adaptation is retrained on CPU in both modes.
+    mf_dir = args.output / 'routellm_mf'
+    subprocess.run([sys.executable, str(ROOT / 'baselines/routellm.py'),
+                    '--output', str(mf_dir)], cwd=ROOT, check=True)
+    mf_result = json.loads((mf_dir / 'result.json').read_text())
+    manifest = json.loads((ROOT / 'data/expanded613_split2_v1/manifest.json').read_text())
+    assert mf_result['test_ids'] == manifest['test_ids']
+    actions['RouteLLM'] = np.array(mf_result['picks'])
     metrics = score(actions)
     reference = json.loads((ROOT / 'Report/data/results.json').read_text())['main']
     difference = {name: (np.array(value) - reference[name]).tolist() for name, value in metrics.items()}
@@ -172,7 +186,7 @@ def main():
         writer = csv.writer(f); writer.writerow(headers)
         writer.writerows([[k, *v] for k,v in metrics.items()])
     lines = ['| ' + ' | '.join(headers) + ' |', '|---|---:|---:|---:|---:|']
-    lines += ['| ' + name + ' | ' + ' | '.join(f'{x:.5f}' for x in v) + ' |' for name,v in metrics.items()]
+    lines += ['| ' + name + ' | ' + ' | '.join(f'{100*x:.1f}%' for x in v) + ' |' for name,v in metrics.items()]
     (args.output / 'main_table.md').write_text('\n'.join(lines) + '\n')
     print('\n'.join(lines), flush=True)
     print(f'Largest absolute difference from report: {maximum:.8f}', flush=True)

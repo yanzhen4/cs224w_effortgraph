@@ -1,0 +1,67 @@
+{
+  "seed": 1,
+  "effortgraph_epochs": 12,
+  "ablations": {
+    "same_effort": {
+      "epochs": 48
+    },
+    "both_relations": {
+      "epochs": 48
+    },
+    "duplicate_self64": {
+      "epochs": 12
+    },
+    "random_2241205": {
+      "epochs": 48
+    },
+    "random_2241206": {
+      "epochs": 12
+    },
+    "random_2241207": {
+      "epochs": 12
+    },
+    "full_graph": {
+      "epochs": 12
+    },
+    "direct_self32": {
+      "epochs": 48
+    }
+  },
+  "encoders": {
+    "MiniLM": {
+      "cache": "data/expanded613_split2_v1/embeddings.npz",
+      "epochs": {
+        "graph": 12,
+        "self": 48
+      }
+    },
+    "Qwen": {
+      "cache": "runs/router/strong_encoder613_qwen_v1/embeddings.npz",
+      "epochs": {
+        "graph": 12,
+        "self": 48
+      }
+    },
+    "bert_base": {
+      "cache": "runs/router/bert_family613_v1/bert_base/embeddings.npz",
+      "epochs": {
+        "graph": 48,
+        "self": 48
+      }
+    },
+    "roberta_base": {
+      "cache": "runs/router/bert_family613_v1/roberta_base/embeddings.npz",
+      "epochs": {
+        "graph": 12,
+        "self": 12
+      }
+    },
+    "distilbert_base": {
+      "cache": "runs/router/bert_family613_v1/distilbert_base/embeddings.npz",
+      "epochs": {
+        "graph": 12,
+        "self": 48
+      }
+    }
+  }
+}

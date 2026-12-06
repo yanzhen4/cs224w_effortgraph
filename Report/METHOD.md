@@ -63,7 +63,7 @@ flowchart TD
 - 不拼接答案、评分、历史问题结果，也不添加额外检索instruction。
 - 最长256个token。不同编码器使用各自tokenizer，因此相同token上限可能保留不同数量的原始字符。
 
-文本格式代码见 [embed.py](../router/embed.py)。
+文本格式代码见 [embed.py](../common/embed.py)。
 
 ### 3.2 最终编码器
 
@@ -114,7 +114,7 @@ z_i = concat(h_i, m_i)                  # 64维
 
 PyG使用`MessagePassing(aggr="mean", flow="source_to_target", node_dim=1)`，输入形状为`[batch,9,32]`，`edge_index[0]`为源节点、`edge_index[1]`为目标节点。批次中各问题独立聚合。
 
-模型代码：[pyg_effortgraph.py](../router/pyg_effortgraph.py)。
+模型代码：[pyg_effortgraph.py](../models/effortgraph.py)。
 
 ### 5.3 学习的参数与结构大小
 
@@ -157,26 +157,11 @@ loss = mean((prediction - [p, c_norm])²)
 
 评价时，用所选配置的真实得分和真实成本计算reward。综合reward为三个目标的等权平均。跨benchmark复用同一套训练归一化边界，不在各测试子集内重新归一化。
 
-## 7. 训练和选参设置
+## 7. 固定训练配置
 
-| 项目 | 设置 |
-|---|---|
-| Optimizer | AdamW |
-| Learning rate | 0.001 |
-| Weight decay | 0.01 |
-| Batch size | 32道题，每题9配置 |
-| Loss | 两个回归通道上的MSE |
-| 候选训练轮数 | 12、48、144 |
-| 内部验证 | 613题内按task group分层的3折，划分seed=224 |
-| 内部训练初始化 | seed 0、1 |
-| 选择规则 | 汇总内部验证的综合reward；并列选较早轮数 |
-| 最终训练初始化 | 固定初始化，见复现配置 |
-| 最终EffortGraph轮数 | 12 |
-| Qwen直接自身对照轮数 | 48 |
+主表展示一次固定运行。EffortGraph 使用 AdamW（学习率 0.001、weight decay 0.01）、batch size 32、MSE，训练 12 轮。图消融与编码器比较使用已经确定的各自训练轮数。完整配置见 [config.json](../main_experiments/config.json)。当前复现入口直接读取这些配置，不重新搜索超参数。
 
-每个消融单独用相同的内部验证流程选轮数。固定训练集中的96道测试题不参与本轮epoch选择。图预测器使用单线程CPU、float32参数及确定性算法；标签边界计算使用float64。
-
-PyG复现保持初始化顺序与原Qwen实验相同。代码中的临时768→32投影随后被2048→32投影替换，是为保留原随机数消耗顺序；实际模型只有最终2048→32投影。复现已经验证：初始参数、前向输出、梯度、重训后的预测和路由动作都与原实现完全一致。
+训练使用单线程 CPU、float32 参数和确定性算法，标签归一化边界以 float64 计算。模型初始化顺序保持与现有 checkpoint 一致。
 
 ## 8. Baseline 设置
 
@@ -204,7 +189,7 @@ PyG复现保持初始化顺序与原Qwen实验相同。代码中的临时768→3
 
 MLP是MiniLM分类router，EffortGraph是Qwen连续回归router。受控的图贡献比较应引用相同Qwen编码器、相同回归目标下的无消息传递对照。
 
-代码：[mlp.py](../router/mlp.py)、[mlp_encoder.py](../router/mlp_encoder.py)、[mlp_expanded613.py](../router/mlp_expanded613.py)。
+代码：[mlp.py](../baselines/mlp.py)、[mlp_encoder.py](../baselines/mlp_encoder.py)、[mlp_expanded613.py](../baselines/train_mlp.py)。
 
 ## 9. 报告保留的图消融
 
@@ -213,13 +198,13 @@ MLP是MiniLM分类router，EffortGraph是Qwen连续回归router。受控的图�
 | 同模型邻居 | 最终方法，每节点2个邻居 |
 | 同effort邻居 | 相同effort、不同模型，每节点2个邻居 |
 | 两类边合并 | 同模型边与同effort边取并集，每节点4个邻居统一平均，预测头仍为64→2 |
-| 随机连接 | 对同模型图做固定节点置换，保留度数和拓扑；置换seed为2241205、2241206、2241207 |
+| 随机连接 | 对同模型图做固定节点置换，保留度数和拓扑；三份置换见配置文件 |
 | 直接自身32→2 | 完全移除邻居输入，自身表示经单层头预测 |
 | 自身复制拼接64→2 | 使用[h_i,h_i]替代[h_i,m_i]，保留输出头尺寸和参数量；两个输入块是同一表示 |
 
 报告中的随机图一行对三个预先固定图取平均，每份图使用同一个训练初始化。文本消融已从报告展示移除，历史数据仍保留。
 
-代码：[four_ablations613.py](../router/four_ablations613.py)。
+代码：[run_analysis.py](../main_experiments/run_analysis.py)。
 
 ## 10. 编码器实验
 
@@ -239,82 +224,16 @@ BERT家族的问题与任务拼接为1536维，投影至32维；MiniLM为768→3
 
 ## 11. 复现入口与目录
 
-TA 可直接使用 [Colab 主表 notebook](../Colab/README.md)，选择检查点评测或从头训练，运行全部单元格即可生成主表。
+[根目录 README](../README.md) 提供安装和主表命令；[主实验说明](../main_experiments/README.md) 提供完整主表、模型训练、图消融和编码器比较入口；[Baseline 说明](../baselines/README.md) 说明固定配置、MLP 与 RouteLLM。
 
-安装Git LFS，检出本报告所在分支，下载LFS数据，再安装依赖：
+主模型在 `models/effortgraph.py`，全部 baseline 在 `baselines/`，实验运行入口在 `main_experiments/`，共享数据与训练工具在 `common/`。当前训练和测试题目分别为 613 和 96 道。精确运行设置保存在配置文件中。
 
-```bash
-git lfs install
-git clone --branch main https://github.com/yanzhen4/cs224w_effortgraph.git
-cd cs224w_effortgraph
-git lfs pull
-python -m pip install -r router/requirements.txt
-```
+### RouteLLM
 
-`requirements.txt`记录本次实际环境的顶层版本。PyTorch安装需匹配CPU／CUDA运行环境，课程Colab需另外验证其Python与设备兼容性。
-
-### 11.1 最终模型从头训练与测试
+使用官方矩阵分解结构，基于冻结 Qwen 问题表示和配置间质量比较学习偏好，在 GPT-5-nano low 与 GPT-5 high 之间路由。训练池内 490 题用于拟合、123 题用于选轮数和各目标阈值。输入编码、监督来源与候选配置采用本项目数据；测试集与其他 baseline 相同。
 
 ```bash
-python router/reproduce_main.py --seed 1 --output runs/router/reproduction/main_seed1
+python baselines/routellm.py
 ```
 
-使用已发布的冻结Qwen缓存、相同训练配方与锁定12轮。无需调用任何付费LLM API；运行会生成checkpoint、预测、配置选择和reward。预期综合reward：`0.2821101344001052`。输出目录已有结果时会停止，换新目录即可保留旧结果。
-
-### 11.2 MLP baseline
-
-先确保MiniLM模型文件已在Hugging Face缓存中。缓存根目录默认为仓库上级的`.cache/huggingface`，也可通过`HF_HOME`指定。
-
-```bash
-HF_HOME=../.cache/huggingface python -c "from huggingface_hub import snapshot_download; snapshot_download('sentence-transformers/all-MiniLM-L6-v2')"
-python router/mlp_expanded613.py --device cpu --output runs/router/reproduction/mlp_seed1
-```
-
-支持`--device mps`或`--device cuda`。依次训练三个Frozen模型，再训练对应Two-Stage模型，记录各目标结果。CPU全量微调会比较慢；模型训练可保存进度并恢复。
-
-### 11.3 图消融
-
-```bash
-EFFORTGRAPH_ABLATION_DIR=runs/router/reproduction/graph_ablations python router/four_ablations613.py
-```
-
-原始完整实验存于`runs/router/four_ablations613_v1/`。不同输出目录保留所有旧结果。原文件中的文本消融结果是历史记录，报告只采用第9节列出的图相关版本。
-
-### 11.4 三个BERT家族编码器
-
-```bash
-mkdir -p runs/router/reproduction/bert_family
-cp runs/router/bert_family613_v1/protocol.json runs/router/reproduction/bert_family/protocol.json
-EFFORTGRAPH_BERT_RUN_DIR=runs/router/reproduction/bert_family python router/run_bert_family613.py
-```
-
-先复制实验配置，再运行。会下载所需模型、生成文本缓存、内部选参、训练两种结构的五个种子并汇总结果。日志和状态文件位于各模型输出目录。
-
-### 11.5 只重建报告图表
-
-```bash
-python router/build_three_tables.py
-python Report/scripts/plot_benchmarks.py
-```
-
-第二条命令仅依赖`Report/data/results.json`与NumPy、Matplotlib，不需要模型权重。第一条命令从评分和保存的动作重新计算表格，输出`Report/data/results.json`。
-
-### 11.6 文件分工
-
-| 路径 | 用途 |
-|---|---|
-| Report/README.md | 实验结果、表格、图、编码器比较 |
-| Report/METHOD.md | 本文，方法与设置 |
-| router/pyg_effortgraph.py | 最终PyG模型 |
-| router/model_common.py | 检查点兼容的稠密参考模型 |
-| router/experiment_utils.py | 归一化、路由、选参划分、训练与保存 |
-| router/reproduce_main.py | 最终模型最短复现入口 |
-| router/mlp_expanded613.py | Frozen／Two-Stage baseline |
-| router/four_ablations613.py | 图消融及benchmark分析 |
-| router/run_bert_family613.py | 三种BERT家族编码器实验入口 |
-| router/strong_encoder613.py | 原Qwen编码、选参和五种子实验实现 |
-| router/verify_*.py | 已保存实验的独立评分检查 |
-| data/expanded613_split2_v1/ | 准备好的训练／测试题、评分、MiniLM缓存、manifest |
-| runs/router/ | 实验protocol、选参、预测、缓存和结果 |
-
-模型checkpoint通过 [GitHub Release](https://github.com/yanzhen4/cs224w_effortgraph/releases/tag/effortgraph-checkpoints-v1) 提供；下载与加载说明见 [检查点说明](reproducibility/CHECKPOINTS.md)。旧研究入口已从router目录移除，原始数据、必要评分工具和历史结果记录保留。当前代码清理后的主模型重训已与清理前逐项预测精确一致。
+输出包含配置、模型、验证阈值、逐题动作和四项 reward；综合 reward 为 26.7%。

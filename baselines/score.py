@@ -6,7 +6,7 @@ and an answer whose scoring raised is not cached, so the next scoring run retrie
 tiebreaker goes over TRAPI; run this only when no run is using gpt-5-mini, or pass --no-llm-equiv to leave those
 answers unscored for now.
 
-    python baseline/score.py --run pilot
+    python baselines/score.py --run pilot
 """
 import argparse
 import collections

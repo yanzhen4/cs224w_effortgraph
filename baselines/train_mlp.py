@@ -1,4 +1,10 @@
-"""Frozen + Two-Stage, locked 613/96 split and seed 1; inherited baseline hyperparameters."""
+"""Frozen and Two-Stage baselines on the fixed 613/96 split."""
+
+import sys as _sys
+from pathlib import Path as _Path
+if __package__ in (None, ""):
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
 import argparse
 import fcntl
 import hashlib
@@ -14,23 +20,14 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 from transformers import AutoTokenizer
-import data
-import embed
-import mlp
-from mlp_encoder import FullRouter
-from experiment_utils import save, write_json
+from common import data as data
+from common import embed as embed
+from baselines import mlp as mlp
+from baselines.mlp_encoder import FullRouter
+from common.training import save, write_json
 
 
-def expanded_rows():
-    folder=ROOT/'data/expanded613_split2_v1'
-    return [json.loads(l) for name in ('train','test') for l in (folder/(name+'.jsonl')).read_text().splitlines()]
-
-def load_expanded():
-    rows=expanded_rows();ids=[r['sample_id'] for r in rows]
-    lookup={(r['sample_id'],r['model'],r['effort']):r for l in (ROOT/'data/expanded613_split2_v1/scores.jsonl').read_text().splitlines() if (r:=json.loads(l))}
-    p=np.array([[lookup[q,m,e]['score'] for m,e in data.CONFIGS] for q in ids]);c=np.array([[lookup[q,m,e]['cost_usd'] for m,e in data.CONFIGS] for q in ids])
-    assert np.isfinite(p).all() and (c>0).all()
-    return data.Table(ids,np.array([r['dataset'] for r in rows]),np.array([r['task_group'] for r in rows]),np.zeros(len(ids)),p,c)
+from common.dataset import expanded_rows, load_expanded
 
 def prepare_frozen(table,xq,xt,out):
     torch.set_num_threads(1)
@@ -59,7 +56,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--device', choices=['cpu','mps','cuda'], default='mps')
     ap.add_argument('--smoke', action='store_true')
-    ap.add_argument('--output', type=Path, default=ROOT/'runs/router/reproduction/mlp_expanded613_seed1')
+    ap.add_argument('--output', type=Path, default=ROOT/'runs/reproduction/mlp')
     ap.add_argument('--epochs', type=int, default=50)
     args = ap.parse_args()
     torch.set_num_threads(4)

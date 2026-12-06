@@ -4,8 +4,8 @@ One process, one thread pool per model deployment (each has its own quota, lock 
 appended to runs/<run>/responses.jsonl as they finish; a rerun skips configurations already answered, so failed calls
 are simply retried by running the same command again. Exit status 3 means a TRAPI block or the 429 breaker stopped it.
 
-    python baseline/run.py --run pilot --pilot            # first 10 questions of each group
-    python baseline/run.py --run smoke --per-group 1 --models gpt-5-nano --efforts low
+    python baselines/run.py --run pilot --pilot            # first 10 questions of each group
+    python baselines/run.py --run smoke --per-group 1 --models gpt-5-nano --efforts low
 """
 import argparse
 import concurrent.futures

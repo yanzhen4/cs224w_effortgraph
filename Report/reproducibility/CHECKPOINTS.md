@@ -19,11 +19,9 @@ unzip checkpoints/mlp-checkpoints.zip -d checkpoints/mlp
 加载最终模型：
 
 ```python
-import sys
 import numpy as np
 import torch
-sys.path.insert(0, 'router')
-from pyg_effortgraph import PyGEffortGraph
+from models.effortgraph import PyGEffortGraph
 
 model = PyGEffortGraph().eval()
 model.load_state_dict(torch.load('checkpoints/effortgraph/effortgraph.pt',
@@ -34,4 +32,4 @@ with torch.no_grad():
     predictions = model(x)  # [96, 9, 2]: normalized quality and log-cost
 ```
 
-冻结的 Qwen 编码器权重通过 Hugging Face 下载，精确 revision 见包内 `encoder_protocol.json`；仓库缓存足以复现当前测试集。新问题的文本处理、预测归一化和配置选择规则见 [方法说明](../METHOD.md)。MLP 权重为包含 `state_dict` 的字典，模型类分别为 `router/mlp.py` 和 `router/mlp_encoder.py` 中定义的类；构建方式见 `router/mlp_expanded613.py`。
+冻结的 Qwen 编码器权重通过 Hugging Face 下载，精确 revision 见包内 `encoder_protocol.json`；仓库缓存足以复现当前测试集。新问题的文本处理、预测归一化和配置选择规则见 [方法说明](../METHOD.md)。MLP 权重为包含 `state_dict` 的字典，模型类分别为 `baselines/mlp.py` 和 `baselines/mlp_encoder.py` 中定义的类；构建方式见 `baselines/train_mlp.py`。

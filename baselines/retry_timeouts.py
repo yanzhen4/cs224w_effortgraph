@@ -8,7 +8,7 @@ runs/<run>/responses.retry.jsonl and failures.retry.jsonl instead of the run's o
 to responses.jsonl once run.py has exited (before rerunning it, which would otherwise retry these calls again).
 Each call is tried at most twice, and the TRAPI hold is checked before each one.
 
-    python baseline/retry_timeouts.py --run full
+    python baselines/retry_timeouts.py --run full
 """
 import argparse
 import hashlib

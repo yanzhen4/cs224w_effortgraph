@@ -1,7 +1,13 @@
 """Frozen MLP baseline architecture."""
+
+import sys as _sys
+from pathlib import Path as _Path
+if __package__ in (None, ""):
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
 import torch
 from torch import nn
-import data
+from common import data as data
 HIDDEN=32
 MODEL_INDEX=torch.tensor([list(data.MODELS).index(m) for m,_ in data.CONFIGS])
 EFFORT_INDEX=torch.tensor([data.EFFORTS.index(e) for _,e in data.CONFIGS])

@@ -1,12 +1,18 @@
 """Shared deterministic training and evaluation, independent of historical experiments."""
-import json,time
+
+import sys as _sys
+from pathlib import Path as _Path
+if __package__ in (None, ""):
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
+import json
+import time
 from pathlib import Path
 import numpy as np
 import torch
 ROOT=Path(__file__).resolve().parents[1]
 ACTIONS=[(m,e) for m in ('gpt-5-nano','gpt-5-mini','gpt-5') for e in ('low','medium','high')]
 COEFF=np.array([[1.,0.],[.5,-.5],[.2,-.8]])
-EPOCHS=(12,48,144)
 DirectSelf=None
 LOSS_FUNCTION=lambda prediction,target:(prediction-target).square().mean()
 def write(path, obj):
@@ -14,20 +20,6 @@ def write(path, obj):
     tmp = path.with_suffix(path.suffix + '.tmp')
     tmp.write_text(json.dumps(obj, indent=2, allow_nan=False) + '\n')
     tmp.replace(path)
-
-
-def inner_folds(groups):
-    # The original project's task-stratified rotating-offset rule.
-    rng = np.random.default_rng(224)
-    groups = np.asarray(groups)
-    labels = np.empty(len(groups), dtype=int)
-    offset = 0
-    for g in np.unique(groups):
-        ix = rng.permutation(np.flatnonzero(groups == g))
-        labels[ix] = (np.arange(len(ix)) + offset) % 3
-        offset = (offset + len(ix)) % 3
-    for k in range(3):
-        yield np.flatnonzero(labels != k), np.flatnonzero(labels == k)
 
 
 def bounds(y):

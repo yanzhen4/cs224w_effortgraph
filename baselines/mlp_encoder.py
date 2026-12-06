@@ -1,8 +1,15 @@
 """Trainable MiniLM encoder plus the MLP routing head for Two-Stage."""
+
+import sys as _sys
+from pathlib import Path as _Path
+if __package__ in (None, ""):
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
 import torch
 import torch.nn.functional as F
 from transformers import AutoModel
-import embed,mlp
+from common import embed as embed
+from baselines import mlp as mlp
 class FullRouter(torch.nn.Module):
     def __init__(self):
         super().__init__()

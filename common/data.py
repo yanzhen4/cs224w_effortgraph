@@ -1,4 +1,10 @@
 """Nine-action routing table and train-only reward normalization."""
+
+import sys as _sys
+from pathlib import Path as _Path
+if __package__ in (None, ""):
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
 from dataclasses import dataclass
 from pathlib import Path
 import numpy as np

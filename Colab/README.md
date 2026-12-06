@@ -2,7 +2,7 @@
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yanzhen4/cs224w_effortgraph/blob/main/Colab/EffortGraph_Main_Table.ipynb)
 
-打开 notebook 后，选择 **Runtime → Run all**。默认使用 CPU，自动下载代码、613/96 数据、文本缓存和检查点，执行模型推理并生成全部 12 行主表结果。
+打开 notebook 后，选择 **Runtime → Run all**。默认使用 CPU，自动下载代码、613/96 数据、文本缓存和检查点，执行模型推理并生成全部 13 行主表结果。
 
 ## 两种运行方式
 
@@ -28,14 +28,16 @@
 本地运行相同入口：
 
 ```bash
-python router/run_main_table.py --mode checkpoints --output runs/colab/checkpoints
-python router/run_main_table.py --mode train --device auto --output runs/colab/train
+python main_experiments/run_main_table.py --mode checkpoints --output runs/colab/checkpoints
+python main_experiments/run_main_table.py --mode train --device auto --output runs/colab/train
 ```
 
 ## 消融实验
 
-图消融的运行命令、结构差异和设置见 [方法说明](../Report/METHOD.md#113-图消融)。主表 notebook 专注于九个固定配置、MLP Frozen、MLP Two-Stage 和 EffortGraph。
+图消融的运行命令、结构差异和设置见 [方法说明](../main_experiments/README.md#图消融)。主表 notebook 专注于九个固定配置、MLP Frozen、MLP Two-Stage、RouteLLM 和 EffortGraph。
 
 ## 验证范围
 
-Notebook 已在全新本地目录中执行全部单元格，完成公开下载、安装依赖、推理评测及结果导出；全部 12 行、48 个指标与报告一致。训练入口已通过三个目标的完整 Frozen 训练与单轮 Two-Stage 训练、保存和重载检查。Google Colab 托管运行环境中的端到端执行仍待验证。
+当前目录结构下，主表入口已通过公开 checkpoint 下载、真实模型推理和 RouteLLM 训练，全部 13 行、52 个指标与报告一致。EffortGraph、图消融和编码器比较已重新运行并核对。Google Colab 托管环境中的端到端执行仍待验证。
+
+RouteLLM在两种模式下均使用 CPU 从头训练，随后加入主表。它使用缓存的 Qwen 问题表示，训练内部验证集选择轮数和阈值；无需下载额外权重。

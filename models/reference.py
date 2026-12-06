@@ -2,6 +2,12 @@
 
 Initialization order and state-dict keys match the saved experiments.
 """
+
+import sys as _sys
+from pathlib import Path as _Path
+if __package__ in (None, ""):
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
 import torch
 from torch import nn
 from torch.nn import functional as F

@@ -1,0 +1,23 @@
+{
+  "seed": 1,
+  "latent_dim": 128,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "max_epochs": 100,
+  "patience": 15,
+  "batch_size": 32,
+  "validation_fraction": 0.2,
+  "validation_strata": "dataset",
+  "encoder": "Qwen3-Embedding-0.6B, question-only 1024 dimensions",
+  "weak": [
+    "gpt-5-nano",
+    "low"
+  ],
+  "strong": [
+    "gpt-5",
+    "high"
+  ],
+  "supervision": "all 36 quality comparisons per question; ties target 0.5",
+  "selection": "validation pairwise BCE for epoch; validation reward for thresholds",
+  "source": "https://github.com/lm-sys/RouteLLM/blob/main/routellm/routers/matrix_factorization/model.py"
+}

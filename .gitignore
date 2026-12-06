@@ -34,3 +34,6 @@ runs/router/expanded613_split2_v1_preparation_failed/
 runs/router/reproduction/
 runs/**/queue.lock
 tmp/
+
+# Reproduction outputs
+runs/reproduction/
