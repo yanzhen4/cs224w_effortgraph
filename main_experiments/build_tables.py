@@ -41,4 +41,11 @@ for name in ['same_effort','both_relations','duplicate_self64']:
  ablation[name]=score_record(R/f'four_ablations613_v1/{name}/outer/s1.json')
 ablation['random_graph_mean3']=np.mean([score_record(R/f'four_ablations613_v1/random_{s}/outer/s1.json') for s in [2241205,2241206,2241207]],0).tolist()
 
+from common.dataset import load_expanded
+from common.data import Normalizer, SETTINGS
+_table = load_expanded()
+_norm = Normalizer(_table.P[:613], _table.C[:613])
+_oracle = [float(_norm.reward(_table.P[613:], _table.C[613:], *w).max(axis=1).mean()) for w in SETTINGS]
+main['Oracle'] = _oracle + [float(np.mean(_oracle))]
+
 result={'setting':'Qwen+PyG, fixed run, train613 / test96','selection_note':'The evaluation split and run were selected after observing message-passing gains; see Report/reproducibility/run.json','main':main,'ablation':ablation,'datasets':datasets};Path('Report/data/results.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))

@@ -4,7 +4,7 @@ Run commands from the repository root. `config.json` fixes initialization and tr
 
 | File | Purpose | Output |
 |---|---|---|
-| `run_main_table.py` | Evaluate or retrain all 13 main-table methods | CSV, Markdown, actions, and differences from the report |
+| `run_main_table.py` | Evaluate or retrain 13 methods and compute the Oracle upper bound | CSV, Markdown, actions, and differences from the report |
 | `train_effortgraph.py` | Train EffortGraph from scratch | Checkpoint, predictions, and four rewards |
 | `run_analysis.py` | Graph ablations and frozen-encoder comparisons | Checkpoints, actions, and metrics for each setting |
 | `build_tables.py` | Rebuild report data from saved per-question records | `Report/data/results.json` |

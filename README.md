@@ -30,7 +30,7 @@ python -m pip install -r Colab/requirements.txt
 python main_experiments/run_main_table.py --mode checkpoints
 ```
 
-Checkpoint mode downloads the released EffortGraph and MLP weights, executes inference, trains RouteLLM on CPU, and recomputes all **13 methods × 4 metrics** from measured outcomes. It checks the results against the report. Outputs in `runs/colab/main/` include `main_table.csv`, `main_table.md`, and `results.json`. Expected composite rewards: EffortGraph **28.2%**, RouteLLM **26.7%**.
+Checkpoint mode downloads the released EffortGraph and MLP weights, executes inference, trains RouteLLM on CPU, and recomputes all **14 rows × 4 metrics (including Oracle)** from measured outcomes. It checks the results against the report. Outputs in `runs/colab/main/` include `main_table.csv`, `main_table.md`, and `results.json`. Expected composite rewards: EffortGraph **28.2%**, RouteLLM **26.7%**.
 
 Install PyTorch first if your environment does not already provide it. `Colab/requirements.txt` preserves Colab's preinstalled CUDA-enabled PyTorch; `requirements.txt` records the exact local reproduction environment.
 

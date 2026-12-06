@@ -40,3 +40,9 @@ def best(R, C):
     """Per row, the highest-reward configuration; ties go to the cheaper response, then the earlier configuration."""
     k = np.arange(R.shape[1])
     return np.array([np.lexsort((k, c, -r))[0] for r, c in zip(R, C)])
+
+
+def oracle_actions(P, C, normalizer):
+    """Hindsight upper bound: maximize measured reward per question/objective."""
+    return np.column_stack([best(normalizer.reward(P, C, *weights), C)
+                            for weights in SETTINGS])

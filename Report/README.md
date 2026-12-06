@@ -25,6 +25,9 @@ The tables present one selected run; [selection and configuration](reproducibili
 | MLP Two-Stage | 60.5% | 11.1% | -13.8% | 19.2% |
 | RouteLLM | 79.1% | 10.5% | -9.7% | 26.7% |
 | EffortGraph | 79.1% | 15.2% | -9.7% | 28.2% |
+| Oracle | 91.8% | 29.4% | -6.4% | 38.3% |
+
+Oracle selects the highest measured reward among the nine configurations for each test question and objective. It is a hindsight upper bound; its composite averages the three objective-specific maxima.
 
 RouteLLM learns quality preferences from frozen Qwen question embeddings and selects GPT-5-nano low or GPT-5 high. Its 490/123 internal training/validation partition selects the model and thresholds. Under Balanced, it selects the stronger configuration on 30 test questions and the weaker configuration on 66. See [baseline details](METHOD.md#baselines).
 

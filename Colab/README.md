@@ -6,7 +6,7 @@ Select **Runtime → Run all**. The notebook has 14 cells, including 8 executabl
 
 1. **Setup and data:** load the 613/96 split and cached Qwen features.
 2. **Build and train:** inspect the PyG message-passing code and forward pass, then run the explicit 12-epoch training loop.
-3. **Main results:** evaluate the trained model and reproduce all 13 main-table methods with four metrics.
+3. **Main results:** evaluate the trained model and reproduce all 13 main-table methods and the Oracle upper bound with four metrics.
 4. **Optional graph ablation:** compare edge relations and self-only controls.
 5. **Export:** download computed tables, decisions, and enabled ablation summaries.
 

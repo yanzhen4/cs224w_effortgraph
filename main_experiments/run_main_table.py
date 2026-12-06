@@ -123,6 +123,7 @@ def score(actions):
     norm = data.Normalizer(table.P[:613], table.C[:613])
     ordered = fixed_actions(96)
     ordered.update({name: actions[name] for name in ('MLP Frozen', 'MLP Two-Stage', 'RouteLLM', 'EffortGraph')})
+    ordered['Oracle'] = data.oracle_actions(table.P[613:], table.C[613:], norm)
     metrics = {}
     for name, picks in ordered.items():
         assert picks.shape == (96, 3) and np.all((picks >= 0) & (picks < 9))
@@ -187,6 +188,7 @@ def main():
         writer.writerows([[k, *v] for k,v in metrics.items()])
     lines = ['| ' + ' | '.join(headers) + ' |', '|---|---:|---:|---:|---:|']
     lines += ['| ' + name + ' | ' + ' | '.join(f'{100*x:.1f}%' for x in v) + ' |' for name,v in metrics.items()]
+    lines += ['', 'Oracle selects the highest measured reward per test question and objective; it is a hindsight upper bound over the nine configurations.']
     (args.output / 'main_table.md').write_text('\n'.join(lines) + '\n')
     print('\n'.join(lines), flush=True)
     print(f'Largest absolute difference from report: {maximum:.8f}', flush=True)
