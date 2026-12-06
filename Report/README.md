@@ -1,24 +1,16 @@
-# EffortGraph 实验报告
+# EffortGraph experimental results
 
-本文汇总主实验、图结构消融、跨 benchmark 表现及编码器比较。模型公式、训练设置和复现步骤见 [方法说明](METHOD.md)。
+This report covers the main comparison, graph ablations, benchmark breakdown, and frozen-encoder comparisons. See the [method](METHOD.md) for model equations and settings, and the [Colab guide](../Colab/README.md) for a step-by-step executable tutorial.
 
-[一键在 Colab 运行全部主表实验](../Colab/README.md)。
+## Evaluation setting
 
-## 实验设置
+The training pool contains 613 questions: 384 original training questions and 229 additional questions with configuration-dependent outcomes. The test set contains 96 questions: 30 LiveBench, 30 MMLU-Pro, and 36 SuperGPQA. An additional fixed pool of 200 questions remains unused here.
 
-- 训练集：613 题，由原 split 2 的 384 道训练题和 229 道新增差异训练题组成。
-- 测试集：原 split 2 的 96 题；LiveBench 30、MMLU-Pro 30、SuperGPQA 36。新增 200 道参考测试题尚未用于这些结果。
-- 学习方法采用相同的一次初始化。EffortGraph 使用冻结的 Qwen3-Embedding-0.6B 和 PyG；MLP Frozen / Two-Stage 使用 MiniLM。
-- 三个目标分别为质量优先、均衡、省钱优先；reward = α × 归一化质量 − β × 归一化 log-cost，权重分别为 (1, 0)、(0.5, 0.5)、(0.2, 0.8)。归一化参数只由训练集计算，跨 benchmark 使用同一套参数。
-- 综合 reward 为三个目标 reward 的等权平均。所有指标越高越好，保留负值。
+The tables present one selected run; [selection and configuration](reproducibility/run.json) are recorded for reproducibility. EffortGraph uses frozen Qwen embeddings and PyG; MLP baselines use MiniLM. Quality-first, Balanced, and Cost-first reward quality and penalize normalized log-cost with weights `(1,0)`, `(0.5,0.5)`, and `(0.2,0.8)`. Normalization uses training data only. Composite reward averages the three objectives. Higher is better; percentages equal reward × 100.
 
-运行配置及案例选择过程见 [复现记录](reproducibility/run.json)。
+## Table 1: Main comparison
 
-## 表 1：主实验结果
-
-包含全部九个 LM 固定配置、两个 MLP baseline、RouteLLM和 EffortGraph。
-
-| 方法 | 质量优先 | 均衡 | 省钱优先 | 综合 reward |
+| Method | Quality-first | Balanced | Cost-first | Composite |
 |---|---:|---:|---:|---:|
 | gpt-5-nano low | 43.3% | 10.2% | -9.7% | 14.6% |
 | gpt-5-nano medium | 59.2% | 11.6% | -17.0% | 17.9% |
@@ -34,38 +26,36 @@
 | RouteLLM | 79.1% | 10.5% | -9.7% | 26.7% |
 | EffortGraph | 79.1% | 15.2% | -9.7% | 28.2% |
 
-RouteLLM 使用冻结的 Qwen 问题表示，在 GPT-5-nano low 与 GPT-5 high 之间路由。613 道训练题划分为 490 道拟合题和 123 道验证题；验证集选择训练轮数及三个目标的阈值。均衡目标选择强配置 30 次、弱配置 66 次。具体适配与复现步骤见 [方法说明](METHOD.md#routellm)。
+RouteLLM learns quality preferences from frozen Qwen question embeddings and selects GPT-5-nano low or GPT-5 high. Its 490/123 internal training/validation partition selects the model and thresholds. Under Balanced, it selects the stronger configuration on 30 test questions and the weaker configuration on 66. See [baseline details](METHOD.md#baselines).
 
-## 表 2：图结构与消息传递消融
+## Table 2: Graph ablations
 
-所有版本使用相同的 Qwen 编码器、训练／测试划分和训练初始化；仅展示综合 reward。
+All variants use the same Qwen features, question split, and training initialization.
 
-| 版本 | 综合 reward |
+| Variant | Composite reward |
 |---|---:|
-| **EffortGraph：同模型邻居** | **0.28211** |
-| 仅同 effort 邻居 | 0.26402 |
-| 同模型＋同 effort 邻居 | 0.27620 |
-| 随机连接，三份固定图平均 | 0.27835 |
-| 无消息传递：自身32→2 | 0.26905 |
-| 无消息传递：自身复制拼接64→2 | 0.27819 |
+| EffortGraph: same-model neighbors | 0.28211 |
+| Same-effort neighbors | 0.26402 |
+| Both relations | 0.27620 |
+| Random-Graph: mean of three fixed graphs | 0.27835 |
+| Direct-Self: 32 → 2 | 0.26905 |
+| Duplicate-Self: 64 → 2 | 0.27819 |
 
-随机连接使用预先固定的三份节点置换，保留每个节点的度数与原图拓扑；表中报告三份图的平均值。自身复制拼接对照将自身32维表示复制为64维，使用与 EffortGraph 相同尺寸的单层预测头。文本消融未列入本报告。
+Random graphs preserve topology and node degree through fixed node permutations. Duplicate-Self repeats the own-node state to match EffortGraph's head size and parameter count. The matched controls show a smaller graph gain than the comparison with Direct-Self alone.
 
-## 图 3：不同 benchmark 上的表现
+## Figure 3: Performance across benchmarks
 
-四个子图分别展示质量优先、均衡、省钱优先和综合 reward。每个 benchmark 内比较最小配置（GPT-5-nano low）、最大配置（GPT-5 high）、MLP Two-Stage 和 EffortGraph。
+Four panels show Quality-first, Balanced, Cost-first, and Composite. Each benchmark compares the smallest configuration, largest configuration, MLP Two-Stage, and EffortGraph.
 
-![EffortGraph 在三个 benchmark 上的四项表现](figures/benchmarks.png)
+![Four routing objectives on three benchmarks](figures/benchmarks.png)
 
-[PDF 矢量版](figures/benchmarks.pdf) · [SVG 矢量版](figures/benchmarks.svg)
+[Vector PDF](figures/benchmarks.pdf) · [Vector SVG](figures/benchmarks.svg)
 
-## 编码器比较
+## Encoder comparisons
 
-新增三个 BERT 家族模型：BERT-base、RoBERTa-base、DistilBERT-base，并与 MiniLM、Qwen3-Embedding-0.6B 比较。冻结编码器，统一613/96划分；每种编码器分别训练有／无消息传递版本。
+Each frozen encoder is evaluated with graph and Direct-Self models on the shared 613/96 split.
 
-以下展示与主实验使用相同初始化的单次运行结果。
-
-| 编码器 | 有消息传递 | 无消息传递 | 相对增益 |
+| Encoder | Graph | Direct-Self | Relative gain |
 |---|---:|---:|---:|
 | MiniLM-L6-v2 | 0.28133 | 0.26946 | +4.40% |
 | BERT-base | 0.27473 | 0.27523 | -0.18% |
@@ -73,30 +63,18 @@ RouteLLM 使用冻结的 Qwen 问题表示，在 GPT-5-nano low 与 GPT-5 high �
 | DistilBERT-base | 0.28307 | 0.27675 | +2.28% |
 | Qwen3-Embedding-0.6B | 0.28211 | 0.26905 | +4.86% |
 
-当前报告选择 Qwen 作为最终编码器；DistilBERT 在该次运行中的综合 reward 最高。不同编码器的预训练目标、池化方式和输入投影参数量均有差异，这组实验比较的是完整编码配置。
+Relative gain is `(Graph / Direct-Self − 1) × 100%`, computed before rounding. Qwen has the largest relative gain; DistilBERT has the highest composite reward. Encoders differ in pretraining, pooling, and projection size, so this comparison measures complete encoding pipelines.
 
-## 写作口径与结果来源
+## Data and figure generation
 
-- 消息传递的相对增益 = (有消息传递 reward − 无消息传递 reward) / 无消息传递 reward。
-- 表格采用同一选定运行，精确设置见复现记录。
-- 图消融只有边与自身对照，不展示文本消融。
-- benchmark 图比较最终模型与baseline，不展示每个benchmark的图消融。
-- PyG复现综合reward为0.2821101344001052；逐项预测与原PyTorch版本完全一致。
-- [编码器精确数值](data/encoder_results.json)；[主表、消融与benchmark精确数值](data/results.json)。
-
-## 文件与图表重建
-
-[检查点下载与加载](reproducibility/CHECKPOINTS.md)
-
-
-- `data/results.json`：两张表及 benchmark 图使用的未舍入数值，含各消融的完整指标供核对。
-- `figures/`：PNG、PDF、SVG 图文件。
-- `scripts/plot_benchmarks.py`：从本目录数据重建四子图，不需要重新训练模型。
-
-在安装 NumPy 和 Matplotlib 的 Python 环境中，从仓库根目录运行：
+- [Full-precision main, ablation, and benchmark results](data/results.json).
+- [Full-precision encoder results](data/encoder_results.json).
+- [Checkpoint download and loading](reproducibility/CHECKPOINTS.md).
+- `figures/`: PNG, PDF, and SVG exports.
+- `scripts/plot_benchmarks.py`: regenerates the four-panel benchmark figure from report data.
 
 ```bash
 python Report/scripts/plot_benchmarks.py
 ```
 
-PyG 版本已经通过从头训练复现，逐项预测及配置选择与原 PyTorch 实现完全一致。图消融的检查点重载、独立评分和子集加权汇总检查均已通过。
+The final PyG model was retrained and matched the reference predictions and choices. Main-table evaluation, graph ablations, and all encoder/model combinations were checked after reorganizing the experiment entry points. The notebook exposes these computations and their differences from the report.

@@ -1,35 +1,31 @@
-# Baseline 代码与复现
+# Baselines
 
-所有 baseline 使用与 EffortGraph 相同的 96 道测试题，结果由共享主表评价器计算。
+All baselines are evaluated on the same 96 test questions using the shared main-table evaluator.
 
-| Baseline | 文件 | 方法 |
+| Baseline | Files | Method |
 |---|---|---|
-| 九个固定 LM 配置 | `fixed.py`；原始评分工具为 `run.py`、`score.py` | 每题始终选择同一 model/effort 配置 |
-| MLP Frozen | `mlp.py`、`train_mlp.py` | 冻结 MiniLM，针对三个目标分别学习配置分类器 |
-| MLP Two-Stage | `mlp_encoder.py`、`train_mlp.py` | 从 Frozen checkpoint 开始，联合微调编码器与分类器 |
-| RouteLLM | `routellm.py` | 矩阵分解学习配置质量偏好，在 GPT-5-nano low 和 GPT-5 high 之间路由 |
+| Nine fixed LM configurations | `fixed.py` | Always choose one model/effort configuration |
+| MLP Frozen | `mlp.py`, `train_mlp.py` | Train an objective-specific routing head on frozen MiniLM features |
+| MLP Two-Stage | `mlp_encoder.py`, `train_mlp.py` | Jointly fine-tune MiniLM and the head from the Frozen checkpoint |
+| RouteLLM | `routellm.py` | Learn quality preferences with matrix factorization and route between GPT-5-nano low and GPT-5 high |
 
-## 运行
-
-在仓库根目录安装依赖、拉取 Git LFS 数据后：
+## Run from the repository root
 
 ```bash
-# 完整主表，包括所有 baseline 与 EffortGraph
+# All baselines and EffortGraph, using published weights where available.
 python main_experiments/run_main_table.py --mode checkpoints
 
-# 训练 MLP Frozen 与 Two-Stage
+# Train both MLP baselines; cpu and mps are also supported.
 python baselines/train_mlp.py --device cuda --output runs/reproduction/mlp
 
-# 单独训练并评估 RouteLLM（CPU）
+# Train and evaluate RouteLLM on CPU.
 python baselines/routellm.py --output runs/reproduction/routellm
 ```
 
-MLP 命令支持 `--device cpu` 或 `--device mps`。其输出按三个目标保存 Frozen 与 Two-Stage checkpoint、逐题选择和 reward。
+MLP outputs are organized by routing objective and include checkpoints, per-question choices, and rewards. RouteLLM uses frozen Qwen question embeddings and pairwise benchmark-quality labels. Of the 613 training questions, 490 fit the model and 123 select the epoch and objective-specific thresholds. The checkpoint and thresholds are saved before test evaluation. Its structure follows the [official RouteLLM MF implementation](https://github.com/lm-sys/RouteLLM/blob/main/routellm/routers/matrix_factorization/model.py), with this project's encoder, supervision, and candidate configurations.
 
-RouteLLM 使用冻结的 Qwen 问题 embedding，以各配置的实际质量比较作为偏好标签。613 道训练题内部划分为 490 道拟合题与 123 道验证题，后者用于选择轮数与三个目标的路由阈值。保存模型及阈值后才评估测试题。结构依据 [官方 RouteLLM MF 实现](https://github.com/lm-sys/RouteLLM/blob/main/routellm/routers/matrix_factorization/model.py)，编码器、监督数据与强弱配置采用本项目设置。
+## Original response collection and grading
 
-## 原始 LM 数据采集和评分
+`run.py`, `retry_timeouts.py`, and `trapi.py` collect LM responses. `score.py`, `grade_mc.py`, and `grade_livebench.py` grade them; `analyze.py` summarizes raw runs. Collection requires the original service configuration and may incur API charges. Main-table reproduction uses the released measurements directly.
 
-`run.py`、`retry_timeouts.py`、`trapi.py` 用于收集模型回答；`score.py`、`grade_mc.py`、`grade_livebench.py` 用于评分；`analyze.py` 汇总原始运行。它们需要原项目的模型服务配置，可能产生 API 费用。复现主表直接读取已发布评分，不运行数据采集。
-
-离线检查：`python baselines/test_offline.py`。
+Offline prompt and grading checks: `python baselines/test_offline.py`.

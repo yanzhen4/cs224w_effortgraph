@@ -1,239 +1,144 @@
-# EffortGraph：方法、实验设置与复现说明
+# EffortGraph: method and experimental settings
 
-本文供队友撰写 CS224W final project 报告使用。结果表、图与编码器比较见 [实验结果 README](README.md)。当前最终方法为 **冻结 Qwen 编码器＋单层同模型消息传递＋线性质量／成本预测头**，使用 PyG 实现。
+This guide explains the model and the settings needed to reproduce the report. See [results](README.md), the [experiment guide](../main_experiments/README.md), and the [step-by-step notebook](../Colab/EffortGraph_Main_Table.ipynb).
 
-## 整体结构
+## Architecture
 
 ```mermaid
 flowchart TD
-    Q["题目文本"] --> E["共享冻结 Qwen 编码器<br/>两段文本分别编码，各 1024 维"]
-    T["任务类别文本"] --> E
-    E --> X["拼接 2048 维 → Linear → 32 维<br/>同一道题的九个节点共享"]
-    C["九个模型 × effort 配置<br/>配置、模型、effort 的 one-hot：15 维"] --> V["Linear → 32 维"]
-    X --> H["相加 + SiLU<br/>每个配置节点的自身表示 h：32 维"]
+    Q[Question text] --> E[Frozen shared Qwen encoder]
+    T[Task category text] --> E
+    E --> X[Concatenate two 1024-dimensional embeddings]
+    X --> U[Shared linear projection: 2048 to 32]
+    C[Configuration identity: 15 one-hot features] --> V[Shared linear projection: 15 to 32]
+    U --> H[Add and apply SiLU: 32-dimensional node state]
     V --> H
-    H --> M["PyG 同模型消息传递<br/>其余两个 effort 邻居取均值：32 维"]
-    H --> Z["自身 32 维 + 邻居 32 维<br/>拼接为 64 维"]
+    H --> M[PyG mean of two same-model neighbors]
+    H --> Z[Concatenate own state and neighbor mean: 64 dimensions]
     M --> Z
-    Z --> P["共享 Linear 64 → 2<br/>每个配置的预测质量与 log-cost"]
-    P --> R["按目标计算 α × 质量 − β × log-cost<br/>选择预测 reward 最高的配置"]
-    classDef frozen fill:#edf2f7,stroke:#718096,color:#1a202c
-    classDef trainable fill:#e3f3ef,stroke:#16836b,color:#163b32
-    classDef operation fill:#fff4df,stroke:#c58a26,color:#533d17
-    class E frozen
-    class X,V,P trainable
-    class H,M,Z,R operation
+    Z --> P[Shared linear head: quality and log-cost]
+    P --> R[Choose the highest predicted weighted reward]
 ```
 
-灰色为冻结编码器；绿色为可训练线性层；黄色为无可训练参数的运算。每道题对应九个节点，只连接同一模型的不同 effort。训练时，用九配置的真实质量与 log-cost 对预测值计算 MSE，更新三个线性层。
+Each question has an independent nine-node configuration graph. Training updates the text projection, identity projection, and output head using measured quality and log-cost. The text encoder is frozen.
 
-## 1. 问题定义与九个配置
+## Task and configuration nodes
 
-给定一个新问题及其任务类别，router 从三个语言模型、三个 reasoning effort 的笛卡尔积中选择一个配置。
+Given a question and its known task category, the router chooses a language model and reasoning effort.
 
-| 节点编号 | 模型 | effort |
-|---:|---|---|
-| 0–2 | GPT-5-nano | low / medium / high |
-| 3–5 | GPT-5-mini | low / medium / high |
-| 6–8 | GPT-5 | low / medium / high |
-
-训练数据为每道题在九个配置下的真实任务得分和调用成本。推理时输入题目文本与已知任务类别，输出推荐配置；输入不包含新题答案、九配置真实得分或真实成本。
-
-三个目标使用同一个 EffortGraph 预测模型，通过不同质量／成本权重完成路由。MLP baseline 则为每个目标单独训练一个分类模型。
-
-## 2. 数据、划分与筛选过程
-
-- 早期原始评测池：800题，每题九配置。经过outcome筛选保留480题。
-- 当前使用原split 2：384题训练、96题测试。
-- 新增评测中，从训练候选选择229道有完整九配置且存在“升级模型或effort后由错变对”的题；与原384题无重复，组成613题训练集。
-- 新增差异题的判定阈值为任务得分0.5：源配置 < 0.5，目标配置 ≥ 0.5。同模型提高effort、同effort提高模型等级，满足任意一类即可。
-- 229题中114题的关键配置对在一次复测后仍保留差异。训练使用全部229题的首次评测结果；复测结果用于记录稳定性，不替换训练标签。
-- 当前测试仍为原96题：LiveBench 30、MMLU-Pro 30、SuperGPQA 36。新增预先固定的200题尚未用于这里的模型结果。
-- 所有保留方法共享相同的训练／测试ID。输入文件：[训练题](../data/expanded613_split2_v1/train.jsonl)、[测试题](../data/expanded613_split2_v1/test.jsonl)、[九配置评分](../data/expanded613_split2_v1/scores.jsonl)、[划分与来源记录](../data/expanded613_split2_v1/manifest.json)。
-
-本报告展示选定的一次运行；具体初始化、划分及案例选择过程见 [复现记录](reproducibility/run.json)。
-
-## 3. 文本如何进入模型
-
-### 3.1 输入文本
-
-- MMLU-Pro、SuperGPQA：题干，再按A、B、C…拼接所有选项。
-- LiveBench：问题的第一个turn。
-- 任务描述：固定类别名称，例如 `SuperGPQA: Clinical Medicine`。同类别问题共享任务描述。
-- 不拼接答案、评分、历史问题结果，也不添加额外检索instruction。
-- 最长256个token。不同编码器使用各自tokenizer，因此相同token上限可能保留不同数量的原始字符。
-
-文本格式代码见 [embed.py](../common/embed.py)。
-
-### 3.2 最终编码器
-
-使用 `Qwen/Qwen3-Embedding-0.6B`。
-
-编码器冻结，采用左侧padding，取最后一个有效token的最后一层表示，并做L2归一化。问题与任务描述各生成1024维向量；拼接得到2048维输入。两类文本使用同一个编码器。编码在训练前完成并缓存，router训练不更新Qwen权重。
-
-```text
-题目文本 → 冻结Qwen → 1024维 ─┐
-                              ├─ 拼接2048维 → Linear(2048,32) → 文本表示
-任务名称 → 冻结Qwen → 1024维 ─┘
-```
-
-缓存位于 [embeddings.npz](../runs/router/strong_encoder613_qwen_v1/embeddings.npz)，其中`ids`固定样本顺序，`x`为709×2048矩阵：前613行为训练题，后96行为测试题。
-
-## 4. 配置节点的初始表示
-
-每个配置节点有15维身份特征：配置ID的9维one-hot、模型ID的3维one-hot、effort ID的3维one-hot，拼接后经过Linear(15,32)。这相当于学习配置、模型、effort三个身份项并求和，加上偏置。
-
-令问题与任务的拼接向量为x，配置特征为a_i：
-
-```text
-u   = W_text x + b_text                 # 32维
-v_i = W_config a_i + b_config           # 32维
-h_i = SiLU(u + v_i)                     # 32维
-```
-
-同一道题的九个节点共享文本项u，各自有不同配置项v_i。模型为每道题构建一份九节点图；不同问题之间没有边。
-
-## 5. 图、消息传递与预测头
-
-### 5.1 当前图结构
-
-只连接同一模型下的不同effort。例如，GPT-5-mini medium接收GPT-5-mini low和GPT-5-mini high的信息。
-
-- 9个节点，3个互不连接的三节点完全图。
-- 9条无向边，PyG中表示为18条有向边。
-- 无自环，每个节点接收两个邻居。
-- 无历史表示、无学习型邻居变换、无注意力权重。
-
-### 5.2 一层等权消息传递
-
-```text
-m_i = mean({h_j : j是i的同模型邻居})     # 32维
-z_i = concat(h_i, m_i)                  # 64维
-[p_hat_i, c_hat_i] = W_out z_i + b_out  # Linear(64,2)
-```
-
-PyG使用`MessagePassing(aggr="mean", flow="source_to_target", node_dim=1)`，输入形状为`[batch,9,32]`，`edge_index[0]`为源节点、`edge_index[1]`为目标节点。批次中各问题独立聚合。
-
-模型代码：[pyg_effortgraph.py](../models/effortgraph.py)。
-
-### 5.3 学习的参数与结构大小
-
-| 部分 | 维度 | 是否训练 |
+| Node IDs | Model | Effort levels |
 |---|---|---|
-| Qwen文本编码器 | 文本→1024 | 冻结 |
-| 文本投影 | 2048→32 | 是 |
-| 配置身份投影 | 15→32 | 是 |
-| SiLU | 逐元素 | 无参数 |
-| 邻居平均 | 2个32维邻居→32 | 无参数 |
-| 输出头 | 64→2 | 是 |
+| 0–2 | GPT-5-nano | low, medium, high |
+| 3–5 | GPT-5-mini | low, medium, high |
+| 6–8 | GPT-5 | low, medium, high |
 
-最终router共有66,210个可训练参数，不含冻结Qwen。直接自身32→2对照为66,146个；自身复制拼接64→2对照与完整模型同为66,210个。
+At inference, the router receives question/category text and configuration identities. Measured answers, quality, and costs serve as supervision and evaluation data. One EffortGraph model supports all three routing objectives through different quality/cost weights.
 
-## 6. 训练目标与路由规则
+## Data preparation and selection
 
-### 6.1 监督量与归一化
+The original pool contained 800 questions evaluated under all nine configurations. Outcome-based filtering retained 480 questions, split into 384 training and 96 test questions. An additional 229 training questions had complete outcomes and a quality change from below 0.5 to at least 0.5 when increasing model size at fixed effort or effort at fixed model. These questions were deduplicated against the original training set, giving 613 training questions.
 
-每个配置提供两个监督量：任务得分s、成本的自然对数log(c)。分别做min-max归一化，使用训练数据计算边界：
+Of the additional questions, 114 retained the relevant difference in a repeat measurement. Training uses the first measurements for all 229; repeats record stability without replacing labels. The test set contains 30 LiveBench, 30 MMLU-Pro, and 36 SuperGPQA questions. A separately fixed pool of 200 questions remains unused in the reported results.
+
+All methods share the released [training IDs](../data/expanded613_split2_v1/train.jsonl), [test IDs](../data/expanded613_split2_v1/test.jsonl), [outcomes](../data/expanded613_split2_v1/scores.jsonl), and [manifest](../data/expanded613_split2_v1/manifest.json). The reported evaluation split and run were selected after observing message-passing gains; the [reproduction record](reproducibility/run.json) documents that selection.
+
+## Text representations
+
+[Text formatting](../common/embed.py) uses the question stem followed by labeled answer options for MMLU-Pro and SuperGPQA, and the first turn for LiveBench. Task text is a category name such as `SuperGPQA: Clinical Medicine`. Questions and categories are encoded separately with the same encoder, without answer labels, historical outcomes, or an extra retrieval instruction. Each tokenizer truncates at 256 tokens.
+
+The final encoder is `Qwen/Qwen3-Embedding-0.6B`. With left padding, the last valid token's final-layer state is L2-normalized. Question and category each contribute 1,024 features, concatenated into a 2,048-dimensional vector. The released [Qwen cache](../runs/router/strong_encoder613_qwen_v1/embeddings.npz) contains `ids` and `x`; its 709 rows follow the manifest, with training questions first.
+
+## Node representations and message passing
+
+Each configuration has 15 identity features: nine configuration-ID indicators, three model-ID indicators, and three effort-ID indicators. Shared linear projections combine text and identity:
 
 ```text
-p = (s - s_min) / (s_max - s_min)
-c_norm = (log(c) - log(c)_min) / (log(c)_max - log(c)_min)
-loss = mean((prediction - [p, c_norm])²)
+u   = W_text x + b_text
+v_i = W_config a_i + b_config
+h_i = SiLU(u + v_i)                    # 32 dimensions
+m_i = mean(h_j for same-model neighbors j)
+z_i = concat(h_i, m_i)                 # 64 dimensions
+[p_hat_i, c_hat_i] = W_out z_i + b_out  # 2 predictions
 ```
 
-当前完整613题训练集边界：得分0到1；log-cost下界−10.612764115025957，跨度10.16694174814115。这与原384题训练集边界恰好一致。
+Same-model edges form three disjoint triangles. Every node receives messages from the other two effort settings of its model. Nine undirected edges become 18 directed PyG edges, with no self-loops. Questions remain separate graphs.
 
-继承实验中的训练配方：每个minibatch的归一化边界由本次训练池中除该batch以外的题目计算；验证／测试使用整个对应训练池的边界。此处训练池只用于归一化，模型不聚合其中的历史问题表示。
+[`SameModelMean`](../models/effortgraph.py) uses `MessagePassing(aggr="mean", flow="source_to_target", node_dim=1)`. Hidden states have shape `[batch, 9, 32]`; `edge_index[0]` gives sources and `edge_index[1]` destinations. Aggregation is an unweighted mean with no trainable message transform. The same linear output head is applied to every node.
 
-### 6.2 三个目标
+| Component | Shape | Trainable? |
+|---|---|---|
+| Text encoder | text → 1,024 | Frozen |
+| Text projection | 2,048 → 32 | Yes |
+| Identity projection | 15 → 32 | Yes |
+| SiLU and neighbor mean | 32-dimensional states | No parameters |
+| Output head | 64 → 2 | Yes |
 
-| 目标 | α | β |
+The router has 66,210 trainable parameters, excluding Qwen. Direct-Self has 66,146; Duplicate-Self matches the full model's 66,210 parameters. Checkpoint-compatible initialization is implemented in [`reference.py`](../models/reference.py).
+
+## Training targets and routing
+
+Each configuration supplies a measured quality score and the natural logarithm of its dollar cost. Both channels use min–max normalization:
+
+```text
+quality_norm = (quality - quality_min) / (quality_max - quality_min)
+cost_norm = (log(cost) - log_cost_min) / (log_cost_max - log_cost_min)
+loss = mean((prediction - [quality_norm, cost_norm]) ** 2)
+```
+
+For the full training pool, quality ranges from 0 to 1; log-cost has lower bound −10.612764115025957 and span 10.16694174814115. During training, each minibatch's normalization bounds use the other questions in the training pool. Evaluation uses the complete training pool's bounds. [`batch_inputs`](../common/training.py) implements this procedure; it does not aggregate historical question representations.
+
+| Objective | Quality weight α | Cost weight β |
 |---|---:|---:|
-| 质量优先 | 1.0 | 0.0 |
-| 均衡 | 0.5 | 0.5 |
-| 省钱优先 | 0.2 | 0.8 |
+| Quality-first | 1.0 | 0.0 |
+| Balanced | 0.5 | 0.5 |
+| Cost-first | 0.2 | 0.8 |
 
-推理时计算`predicted_reward = α * p_hat − β * c_hat`，选择预测reward最大的配置。并列时先选预测成本较低者，再选节点编号较小者。无手工切换阈值、固定动作回退或任务先验混合。
+The router maximizes `α * predicted_quality − β * predicted_log_cost`. Ties prefer lower predicted cost, then a lower node ID. Evaluation substitutes the selected configuration's measured normalized outcomes. Composite reward is the unweighted mean of the three objectives. All benchmark subsets use the same training-derived bounds. Percentage displays equal reward × 100 and may be negative.
 
-评价时，用所选配置的真实得分和真实成本计算reward。综合reward为三个目标的等权平均。跨benchmark复用同一套训练归一化边界，不在各测试子集内重新归一化。
+EffortGraph trains for 12 epochs with AdamW, learning rate 0.001, weight decay 0.01, batch size 32, and MSE. Reproduction uses fixed settings in [`config.json`](../main_experiments/config.json), single-threaded CPU execution, float32 parameters, and float64 normalization bounds. The model initialization order matches the released checkpoint.
 
-## 7. 固定训练配置
+## Baselines
 
-主表展示一次固定运行。EffortGraph 使用 AdamW（学习率 0.001、weight decay 0.01）、batch size 32、MSE，训练 12 轮。图消融与编码器比较使用已经确定的各自训练轮数。完整配置见 [config.json](../main_experiments/config.json)。当前复现入口直接读取这些配置，不重新搜索超参数。
+- **Fixed configurations:** each of the nine strategies always selects its corresponding model/effort pair.
+- **MLP Frozen:** freezes `sentence-transformers/all-MiniLM-L6-v2` and trains a separate classification router for each objective.
+- **MLP Two-Stage:** jointly fine-tunes MiniLM and the routing head from the corresponding Frozen checkpoint.
+- **RouteLLM:** uses matrix factorization to learn pairwise quality preferences from frozen Qwen question embeddings, then routes between GPT-5-nano low and GPT-5 high.
 
-训练使用单线程 CPU、float32 参数和确定性算法，标签归一化边界以 float64 计算。模型初始化顺序保持与现有 checkpoint 一致。
+The MLP encodes question and task into 384-dimensional mean-pooled, L2-normalized vectors. Each passes through an independent `384 → 32 → 32` ReLU network. Model and effort embeddings each have 32 dimensions. The concatenated 128 features pass through a `128 → 32 → 1` head to score each configuration. Frozen training uses a one-hot best-reward configuration label, binary cross-entropy with logits, Adam at 0.001, batch size 32, and 1,000 epochs. Label ties prefer lower measured cost, then node ID.
 
-## 8. Baseline 设置
+Two-Stage uses 50 epochs of AdamW with encoder learning rate 0.00002, head learning rate 0.0001, weight decay 0.01, effective batch size 32, microbatch size 8, and gradient clipping at 1.0. Both MLP variants use the final epoch. The original Two-Stage training used Apple MPS; CPU and CUDA are also supported.
 
-### 8.1 固定LM配置
+RouteLLM follows the [official MF architecture](https://github.com/lm-sys/RouteLLM/blob/main/routellm/routers/matrix_factorization/model.py), using this project's encoder, benchmark supervision, and candidate configurations. It trains on 490 questions and uses 123 held-out training-pool questions to select the epoch and objective-specific thresholds. Equal quality scores receive a neutral preference target of 0.5. Model and thresholds are saved before test evaluation. See [`baselines/`](../baselines/README.md) for commands.
 
-九个配置每个单独作为固定策略，所有题都选同一配置，直接用已保存的真实评分评价。没有router训练步骤。
+MLP and EffortGraph differ in both encoder and objective. The graph ablations below provide the matched comparison for message passing.
 
-### 8.2 MLP Frozen
+## Graph ablations
 
-冻结`sentence-transformers/all-MiniLM-L6-v2`。问题与任务各384维，使用attention-mask平均池化和L2归一化，最多256token。
-
-问题和任务各经过独立`Linear(384,32)→ReLU→Linear(32,32)`；模型ID与effort ID各查表生成32维向量。拼接四个32维向量得到128维，经`Linear(128,32)→ReLU→Linear(32,1)`为九配置打分。
-
-每个目标独立训练一个MLP。gold配置为训练集归一化后的真实reward最大者；平局按真实成本、配置编号排序。使用9维one-hot标签和BCEWithLogits loss，Adam、lr=0.001、batch=32、1000轮、固定初始化，使用最后一轮检查点。
-
-### 8.3 MLP Two-Stage
-
-从相应目标的Frozen检查点开始，同时微调MiniLM与MLP，50轮，最后一轮评价。
-
-- AdamW；encoder lr=2e-5，MLP lr=1e-4；weight decay=0.01。
-- 有效batch=32，microbatch=8，按实际样本数累积梯度。
-- 梯度范数裁剪1.0，float32，固定初始化。
-- 原结果在Apple MPS上训练；可选CPU／CUDA执行。跨硬件可能出现浮点差异。
-- Frozen与Two-Stage每个目标使用相同训练和测试ID。
-
-MLP是MiniLM分类router，EffortGraph是Qwen连续回归router。受控的图贡献比较应引用相同Qwen编码器、相同回归目标下的无消息传递对照。
-
-代码：[mlp.py](../baselines/mlp.py)、[mlp_encoder.py](../baselines/mlp_encoder.py)、[mlp_expanded613.py](../baselines/train_mlp.py)。
-
-## 9. 报告保留的图消融
-
-| 版本 | 与最终模型的差异 |
+| Variant | Change |
 |---|---|
-| 同模型邻居 | 最终方法，每节点2个邻居 |
-| 同effort邻居 | 相同effort、不同模型，每节点2个邻居 |
-| 两类边合并 | 同模型边与同effort边取并集，每节点4个邻居统一平均，预测头仍为64→2 |
-| 随机连接 | 对同模型图做固定节点置换，保留度数和拓扑；三份置换见配置文件 |
-| 直接自身32→2 | 完全移除邻居输入，自身表示经单层头预测 |
-| 自身复制拼接64→2 | 使用[h_i,h_i]替代[h_i,m_i]，保留输出头尺寸和参数量；两个输入块是同一表示 |
+| Same-model | Final graph; two neighbors per node |
+| Same-effort | Connect equal effort levels across models; two neighbors per node |
+| Both relations | Union of both edge types; four neighbors per node |
+| Random-Graph | Three fixed node permutations preserving topology and degree |
+| Direct-Self | Predict directly from the node's own 32-dimensional state |
+| Duplicate-Self | Replace `[h_i, m_i]` with `[h_i, h_i]`, preserving the 64-dimensional head and parameter count |
 
-报告中的随机图一行对三个预先固定图取平均，每份图使用同一个训练初始化。文本消融已从报告展示移除，历史数据仍保留。
+The random-graph result averages three fixed connectivity choices with the same training initialization. Per-variant epochs are fixed in the configuration. Run `python main_experiments/run_analysis.py --experiment ablations`.
 
-代码：[run_analysis.py](../main_experiments/run_analysis.py)。
+## Encoder comparisons
 
-## 10. 编码器实验
-
-| 编码器 | Hugging Face模型ID | 单文本维度 | 池化 |
+| Encoder | Hugging Face model | Dimensions per text | Pooling |
 |---|---|---:|---|
-| MiniLM | sentence-transformers/all-MiniLM-L6-v2 | 384 | 有效token平均＋L2 |
-| Qwen | Qwen/Qwen3-Embedding-0.6B | 1024 | 最后有效token＋L2 |
-| BERT | google-bert/bert-base-uncased | 768 | 有效token平均＋L2 |
-| RoBERTa | FacebookAI/roberta-base | 768 | 有效token平均＋L2 |
-| DistilBERT | distilbert/distilbert-base-uncased | 768 | 有效token平均＋L2 |
+| MiniLM | sentence-transformers/all-MiniLM-L6-v2 | 384 | Masked mean + L2 |
+| Qwen | Qwen/Qwen3-Embedding-0.6B | 1,024 | Last valid token + L2 |
+| BERT | google-bert/bert-base-uncased | 768 | Masked mean + L2 |
+| RoBERTa | FacebookAI/roberta-base | 768 | Masked mean + L2 |
+| DistilBERT | distilbert/distilbert-base-uncased | 768 | Masked mean + L2 |
 
-所有编码器冻结，输入相同的原始题目和任务名称，截断到各自tokenizer的256token；平均池化包含未被padding mask屏蔽的特殊token。每个编码器分别运行有／无消息传递版本，内部选参规则相同，报告同一初始化的结果。
+All encoders remain frozen and receive the same raw question/category text. Mean pooling includes unmasked special tokens. Each tokenizer applies a 256-token limit. The concatenated input sizes are 768 for MiniLM, 2,048 for Qwen, and 1,536 for the BERT family, with graph-router parameter counts of 25,250, 66,210, and 49,826 respectively.
 
-BERT家族的问题与任务拼接为1536维，投影至32维；MiniLM为768→32，Qwen为2048→32。相应图router参数量为49,826、25,250、66,210；各编码器内部的有／无图比较共享相同文本投影尺寸。
+Each encoding pipeline is evaluated with graph and Direct-Self models. The comparison covers pretrained representations, pooling, tokenization, and input-projection size together. Encoder experiments use the dense mean-aggregation reference; the final Qwen graph model has been reproduced with equivalent PyG propagation. Run `python main_experiments/run_analysis.py --experiment encoders`.
 
-结果见 [编码器结果](README.md#编码器比较)。原比较使用稠密邻接聚合；最终Qwen已经完成PyG精确等价复现。BERT家族权重、预训练目标、pooling和输入投影维度共同构成被比较的编码配置。
+## Reproduction entry points
 
-## 11. 复现入口与目录
-
-[根目录 README](../README.md) 提供安装和主表命令；[主实验说明](../main_experiments/README.md) 提供完整主表、模型训练、图消融和编码器比较入口；[Baseline 说明](../baselines/README.md) 说明固定配置、MLP 与 RouteLLM。
-
-主模型在 `models/effortgraph.py`，全部 baseline 在 `baselines/`，实验运行入口在 `main_experiments/`，共享数据与训练工具在 `common/`。当前训练和测试题目分别为 613 和 96 道。精确运行设置保存在配置文件中。
-
-### RouteLLM
-
-使用官方矩阵分解结构，基于冻结 Qwen 问题表示和配置间质量比较学习偏好，在 GPT-5-nano low 与 GPT-5 high 之间路由。训练池内 490 题用于拟合、123 题用于选轮数和各目标阈值。输入编码、监督来源与候选配置采用本项目数据；测试集与其他 baseline 相同。
-
-```bash
-python baselines/routellm.py
-```
-
-输出包含配置、模型、验证阈值、逐题动作和四项 reward；综合 reward 为 26.7%。
+The [root README](../README.md) covers installation. The [experiment guide](../main_experiments/README.md) documents main-table evaluation, retraining, ablations, and encoder comparisons. The [notebook](../Colab/EffortGraph_Main_Table.ipynb) demonstrates data loading, graph construction, intermediate representations, optimization, and evaluation in separate cells. Models are in `models/`, baselines in `baselines/`, entry points in `main_experiments/`, and shared utilities in `common/`.

@@ -1,10 +1,10 @@
-# 当前数据规模
+# Dataset statistics
 
-| 数据集 | 训练题数 | 测试题数 |
+| Benchmark | Training questions | Test questions |
 |---|---:|---:|
-| livebench | 238 | 30 |
-| mmlu_pro | 159 | 30 |
-| supergpqa | 216 | 36 |
-| 合计 | 613 | 96 |
+| LiveBench | 238 | 30 |
+| MMLU-Pro | 159 | 30 |
+| SuperGPQA | 216 | 36 |
+| Total | 613 | 96 |
 
-每道题均有九个模型／effort 配置的质量与成本测量。训练集由原 384 题和新增 229 题组成；测试集使用原 96 题。筛选过程与完整设置见 [方法说明](../Report/METHOD.md)。
+Each question has quality and cost measurements for nine model/effort configurations. The training pool combines 384 original training questions with 229 additional questions; evaluation uses the original 96 test questions. Selection and processing are described in the [method](../Report/METHOD.md).

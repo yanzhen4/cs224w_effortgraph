@@ -1,43 +1,47 @@
-# 一键复现主实验表
+# EffortGraph: executable tutorial and reproduction notebook
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yanzhen4/cs224w_effortgraph/blob/main/Colab/EffortGraph_Main_Table.ipynb)
 
-打开 notebook 后，选择 **Runtime → Run all**。默认使用 CPU，自动下载代码、613/96 数据、文本缓存和检查点，执行模型推理并生成全部 13 行主表结果。
+Open the notebook and select **Runtime → Run all**. Its 31 cells separate method explanations, model construction, optimization, evaluation, and analysis. The default workflow is suitable for CPU and needs no API key or paid model calls.
 
-## 两种运行方式
+## Notebook walkthrough
 
-| 模式 | 执行内容 | 运行环境 |
+| Section | What the reader learns | What executes |
 |---|---|---|
-| `checkpoints`（默认） | 对 EffortGraph 和两个 MLP baseline 执行推理，从逐题评分重新计算主表 | CPU 即可 |
-| `train` | 从头训练 EffortGraph；训练三个目标的 MLP Frozen，再分别微调 MiniLM 得到 MLP Two-Stage；随后执行推理并计算主表 | 推荐 GPU |
+| 1. Controls | Which experiments and training modes are enabled | Experiment switches |
+| 2. Setup | Repository layout, dependencies, and prepared data | Clone, Git LFS pull, dependency installation |
+| 3. Inputs | Question/category formatting and frozen embeddings | Check split IDs, shapes, and benchmark counts |
+| 4. Graph construction | Nine nodes, 15 identity features, 18 directed edges | Build tensors and draw three triangles |
+| 5. PyG model | Shared projections, mean propagation, and prediction head | Instantiate the real model and trace intermediate shapes |
+| 6. Training | MSE, normalization, minibatches, gradients, and AdamW | Explicit 12-epoch EffortGraph training loop and loss plot |
+| 7. Routing | Convert predicted quality/cost into choices | Score actual choices and inspect configuration frequencies |
+| 8. Main table | Fixed, MLP, RouteLLM, and graph baselines | Compute all 13 methods and display all four metrics |
+| 9. Graph ablations | Edge relations and matched self-only controls | Retrain variants and display their measured rewards |
+| 10. Encoders | Effects of frozen representation pipelines | Train graph/self models for five caches and plot paired results |
+| 11. Benchmark breakdown | Evaluate task subsets with common bounds | Recompute and plot four metrics across three benchmarks |
+| 12. Export | Locate and interpret generated artifacts | Zip tables, actions, summaries, and figures |
 
-九个固定 LM 配置直接使用公开的逐题质量与成本测量记录。无需 API key。冻结文本编码器的输出已缓存，因此无需下载 Qwen 编码器权重。MLP Two-Stage 使用原始题目文本进行训练与推理。
+## Controls and runtime
 
-点击运行后会依次完成数据准备、模型执行、指标计算和结果导出。主表包含质量优先、均衡、省钱优先和综合 reward，计算时使用训练集归一化参数。
+- `BASELINE_MODE="checkpoints"` loads published MLP/EffortGraph weights for the main-table runner and trains the small RouteLLM model on CPU.
+- `BASELINE_MODE="train"` retrains all learned main-table methods. MLP Frozen uses 1,000 epochs per objective, followed by 50 Two-Stage fine-tuning epochs. A GPU is recommended for this substantially longer mode.
+- `TRAIN_EFFORTGRAPH=True` runs the explicit tutorial training loop. Set it to false to load the published graph checkpoint in that section.
+- `RUN_ABLATIONS=True` and `RUN_ENCODERS=True` enable separate analysis cells. Both default to true. Turn either off for a shorter session.
 
-完整训练执行三个目标各自 1000 轮 Frozen 训练及 50 轮 Two-Stage 微调。微调每 5 轮保存恢复点；同一运行环境中重跑可继续。Colab 重置后本地文件会清空，需要自行保存训练目录。不同硬件上的重新训练可能产生不同结果；输出会显示与报告的逐项差值。
+The notebook uses prepared question/outcome records and cached frozen embeddings, avoiding paid LM calls and large encoder downloads. Analysis cells train the small routing models. Each cache is checked against the shared manifest. Actual runtimes depend on the machine and asset-download speed.
 
-## 输出
+## Outputs and verification
 
-- `main_table.csv`、`main_table.md`：本次实际计算的主表。
-- `results.json`：指标、配置选择、EffortGraph 预测与报告差值。
-- `main_table_results.zip`：可直接下载的结果包。
+Outputs are under `runs/colab/tutorial/`: the tutorial model checkpoint, loss curve, configuration graph, per-question decisions, main-table CSV/Markdown/JSON, ablation and encoder summaries/checkpoints, benchmark plot, and a compact results ZIP. The ZIP includes enabled experiment results and excludes model weights.
 
-结果来自本次模型执行。报告数值只用于最后核对；默认模式发现指标不一致时会报错并保留本次输出。
+Checkpoint-mode main-table evaluation fails if metrics differ from the report. Tutorial training and analysis cells show the computed differences. Reference metrics are used for comparison after evaluation. The report's selected-run provenance remains in `Report/reproducibility/run.json`.
 
-本地运行相同入口：
+## Local execution
 
-```bash
-python main_experiments/run_main_table.py --mode checkpoints --output runs/colab/checkpoints
-python main_experiments/run_main_table.py --mode train --device auto --output runs/colab/train
-```
+Install dependencies with PyTorch available, open the notebook, and run it from the repository root. It detects that checkout automatically. Alternatively set `EFFORTGRAPH_REPO` to an existing checkout. A fresh Colab session clones the public repository. An existing checkout is left intact.
 
-## 消融实验
+The equivalent command-line workflows are documented in [main_experiments](../main_experiments/README.md). The notebook uses the same implementation but exposes graph construction, the forward pass, and optimization as readable cells.
 
-图消融的运行命令、结构差异和设置见 [方法说明](../main_experiments/README.md#图消融)。主表 notebook 专注于九个固定配置、MLP Frozen、MLP Two-Stage、RouteLLM 和 EffortGraph。
+## Validation performed
 
-## 验证范围
-
-当前目录结构下，主表入口已通过公开 checkpoint 下载、真实模型推理和 RouteLLM 训练，全部 13 行、52 个指标与报告一致。EffortGraph、图消融和编码器比较已重新运行并核对。Google Colab 托管环境中的端到端执行仍待验证。
-
-RouteLLM在两种模式下均使用 CPU 从头训练，随后加入主表。它使用缓存的 Qwen 问题表示，训练内部验证集选择轮数和阈值；无需下载额外权重。
+All 18 code cells were executed in order in a local Jupyter kernel, with default training and both analysis sections enabled. The explicit training loop reproduced EffortGraph; all 52 main-table metrics, graph-ablation results, and 10 encoder/model combinations matched the report. Graphs and the results archive were inspected. Google Colab's hosted runtime has not yet been tested end to end.

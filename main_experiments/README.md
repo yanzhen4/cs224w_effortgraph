@@ -1,48 +1,48 @@
-# 主实验与复现入口
+# Experiments and reproduction
 
-所有命令均从仓库根目录执行。配置固定在 `config.json`，每个模型设置训练一次；复现不重新选择配置。
+Run commands from the repository root. `config.json` fixes initialization and training epochs for the reported run. Reproduction uses these settings directly.
 
-| 文件 | 用途 | 输出 |
+| File | Purpose | Output |
 |---|---|---|
-| `run_main_table.py` | 全部 13 个主表方法的推理、评价或重训 | CSV、Markdown、逐题动作、与报告的差值 |
-| `train_effortgraph.py` | 从头训练报告中的 EffortGraph | checkpoint、预测、四项 reward |
-| `run_analysis.py` | 图结构消融与五种冻结编码器比较 | 每个设置的 checkpoint、动作和指标 |
-| `build_tables.py` | 用保存的逐题结果重建报告数据 | `Report/data/results.json` |
-| `config.json` | 当前一次运行的初始化和各实验训练轮数 | 复现配置 |
+| `run_main_table.py` | Evaluate or retrain all 13 main-table methods | CSV, Markdown, actions, and differences from the report |
+| `train_effortgraph.py` | Train EffortGraph from scratch | Checkpoint, predictions, and four rewards |
+| `run_analysis.py` | Graph ablations and frozen-encoder comparisons | Checkpoints, actions, and metrics for each setting |
+| `build_tables.py` | Rebuild report data from saved per-question records | `Report/data/results.json` |
+| `config.json` | Fixed initialization and per-experiment training epochs | Reproduction settings |
 
-## 主表
+## Main table
 
 ```bash
 python main_experiments/run_main_table.py --mode checkpoints
 python main_experiments/run_main_table.py --mode train --device auto --output runs/colab/train
 ```
 
-Checkpoint 模式自动下载 EffortGraph 和 MLP 权重；RouteLLM 是小型 CPU 模型，会现场训练。两种模式都实际执行模型并根据同一份逐题质量/成本记录计分。checkpoint 模式核对报告数值，不匹配时保留输出并报错。
+Checkpoint mode downloads the released EffortGraph and MLP weights; both modes train the small RouteLLM model on CPU. Both execute the models and score their decisions using the same measured quality/cost records. Checkpoint mode raises an error on a mismatch with the report and keeps the computed outputs for inspection.
 
 ```bash
 python main_experiments/train_effortgraph.py --output runs/reproduction/effortgraph
 ```
 
-单模型入口使用冻结 Qwen 缓存训练 12 轮。已有结果目录不会被覆盖，可用 `--output` 指定新目录。
+This trains EffortGraph for 12 epochs using frozen Qwen features. It preserves existing result directories; choose a new `--output` path to run again.
 
-## 图消融
+## Graph ablations
 
 ```bash
 python main_experiments/run_analysis.py --experiment ablations
 ```
 
-运行同模型图、同 effort 图、两种关系、随机图、Direct-Self 和 Duplicate-Self。随机图采用三份固定连接并取平均；它比较不同图连接，训练初始化固定。输出位于 `runs/reproduction/analysis/ablations/`。
+Runs same-model edges, same-effort edges, both relations, random graphs, Direct-Self, and Duplicate-Self. Random-Graph averages three fixed connectivity permutations with the same training initialization. Outputs are in `runs/reproduction/analysis/ablations/`.
 
-## 编码器比较
+## Encoder comparisons
 
 ```bash
 python main_experiments/run_analysis.py --experiment encoders
 ```
 
-使用公开的 MiniLM、Qwen、BERT、RoBERTa、DistilBERT embedding 缓存，分别运行图模型与 Direct-Self。缓存中的题目 ID 必须与统一划分完全一致。输出位于 `runs/reproduction/analysis/encoders/`。
+Runs graph and Direct-Self models on released MiniLM, Qwen, BERT, RoBERTa, and DistilBERT embedding caches. Each cache must match the shared question IDs exactly. Outputs are in `runs/reproduction/analysis/encoders/`.
 
-## 评价协议
+## Evaluation protocol
 
-训练池 613 题、测试集 96 题；所有配置评分按题目共享划分。质量优先、均衡、省钱优先的权重分别为 `(1,0)`、`(0.5,0.5)`、`(0.2,0.8)`。质量与 log-cost 的归一化范围仅由训练数据计算；综合 reward 为三者平均。百分比显示为 reward × 100。
+The training pool contains 613 questions and the test set 96. All nine outcomes for a question share its split. Quality-first, Balanced, and Cost-first use quality/cost weights `(1,0)`, `(0.5,0.5)`, and `(0.2,0.8)`. Training-only bounds normalize quality and log-cost. Composite reward averages the three objectives; percentage displays multiply reward by 100.
 
-数据加载与归一化在 `common/dataset.py` 和 `common/data.py`，图模型训练与动作选择在 `common/training.py`。实际模型与 baseline 分别位于 `models/` 和 `baselines/`。
+Shared loading and normalization are in `common/dataset.py` and `common/data.py`; graph training and action selection are in `common/training.py`. Model implementations are in `models/` and `baselines/`. The notebook exposes these stages as separate executable cells.
